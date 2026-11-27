@@ -338,7 +338,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getE
 </script>
 <button id="installBtn" class="install-btn" type="button" aria-label="ثبّت الموقع كتطبيق على موبايلك">&#128242; ثبّت التطبيق</button>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 (function(){
   var btn=document.getElementById('installBtn');
   if(!btn)return;
