@@ -1,5 +1,5 @@
-const CACHE='iy-site-v2';
-const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','logo.jpg'];
+const CACHE='iy-site-v3';
+const SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','logo.jpg','app/','app/index.html'];
 // The /sascoffe/ subpath is a separate site (own manifest, icons and service worker at /sascoffe/sw.js).
 // Never intercept, serve or cache its traffic from this worker.
 function isSascoffe(pathname){ return pathname==='/sascoffe' || pathname.startsWith('/sascoffe/'); }
