@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إسلام ياسر — مخرج وكاتب أفلام</title>
+<meta name="description" content="أفلام قصيرة واسكتشات وإعلانات بروح مصرية، كتابة وإخراج إسلام ياسر تحت براند Islam Yasser Creative Films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0d; --surface:#131318; --surface2:#1b1b22; --line:#2a2a33;
+  --gold:#d8b45a; --gold-soft:#b89b54; --text:#f3efe6; --muted:#a79f92;
+  --wa:#25D366; --wa-dark:#1da851;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;line-height:1.7;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(10,10,13,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,180,90,.15)}
+.nav{display:flex;align-items:center;gap:18px;max-width:1100px;margin:0 auto;padding:12px 20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem}
+.nav .brand img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.nav .links{display:flex;gap:22px;margin-inline-start:auto;font-size:.95rem;color:var(--muted)}
+.nav .links a:hover{color:var(--gold)}
+.nav .wa-mini{background:var(--wa);color:#06280f;font-weight:700;padding:8px 18px;border-radius:999px;font-size:.9rem;display:flex;align-items:center;gap:7px;transition:background .2s}
+.nav .wa-mini:hover{background:var(--wa-dark)}
+@media(max-width:640px){.nav .links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,13,.97) 0%,rgba(10,10,13,.55) 45%,rgba(10,10,13,.35) 100%)}
+.hero .content{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:120px 20px 70px}
+.hero .kicker{color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:10px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;line-height:1.15;margin-bottom:14px}
+.hero p.sub{color:var(--muted);font-size:clamp(1rem,2.4vw,1.25rem);max-width:620px;margin-bottom:30px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:14px 30px;font-size:1.05rem;transition:transform .15s,background .2s;cursor:pointer;border:none;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#06280f}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.8rem;z-index:2;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* sections */
+section{padding:80px 0}
+.sec-label{color:var(--gold);font-weight:600;font-size:.9rem;letter-spacing:1px;margin-bottom:6px}
+.sec-title{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;margin-bottom:8px}
+.sec-sub{color:var(--muted);max-width:560px;margin-bottom:40px}
+
+/* works grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s;cursor:pointer}
+.card:hover{transform:translateY(-4px);border-color:var(--gold-soft)}
+.card .cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.card .cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .cover img{transform:scale(1.04)}
+.card .num{position:absolute;top:12px;right:12px;background:rgba(10,10,13,.8);color:var(--gold);font-weight:900;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(216,180,90,.35)}
+.card .playbadge{position:absolute;bottom:12px;left:12px;background:rgba(10,10,13,.8);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.card .body{padding:18px 18px 20px}
+.card .eyebrow{color:var(--gold-soft);font-size:.82rem;font-weight:600;margin-bottom:4px}
+.card h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+.card .blurb{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:.78rem;padding:4px 12px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,5,8,.92);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px}
+.modal.open{display:flex}
+.modal .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:860px;width:100%;padding:22px;position:relative}
+.modal .close{position:absolute;top:14px;left:14px;background:var(--surface2);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:12px;font-size:1.2rem;cursor:pointer;font-family:inherit}
+.modal .close:hover{border-color:var(--gold)}
+.modal h3{font-size:1.5rem;font-weight:900;margin-bottom:2px;padding-inline-end:40px}
+.modal .eyebrow{color:var(--gold-soft);font-size:.85rem;margin-bottom:14px}
+.modal video{width:100%;border-radius:14px;background:#000;max-height:70vh}
+.vlist{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.vlist button{background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:7px 16px;border-radius:999px;font-family:inherit;font-size:.85rem;cursor:pointer}
+.vlist button.active,.vlist button:hover{border-color:var(--gold);color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.gallery img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:10px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.about .logo-box{background:#000;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.about .logo-box img{max-width:230px;margin:0 auto 10px}
+.about .logo-box figcaption{color:var(--muted);font-size:.8rem}
+
+/* contact */
+.contact{background:linear-gradient(180deg,var(--surface) 0%,#0d1116 100%);border:1px solid var(--line);border-radius:24px;padding:50px 30px;text-align:center}
+.contact h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;margin-bottom:10px}
+.contact p{color:var(--muted);margin-bottom:26px}
+.contact .num{direction:ltr;display:inline-block;color:var(--gold);font-weight:700}
+footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.scroll-hint{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top"><img src="logo.jpg" alt="لوجو Islam Yasser Creative Films"> إسلام ياسر</a>
+    <div class="links">
+      <a href="#works">الأعمال</a>
+      <a href="#about">عن إسلام</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <a class="wa-mini" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      واتساب
+    </a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <video autoplay muted loop playsinline preload="auto" poster="film-1-poster.jpg" id="heroVideo">
+    <source src="hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="kicker">Islam Yasser Creative Films</div>
+    <h1>إسلام ياسر</h1>
+    <p class="sub">مخرج وكاتب أفلام قصيرة. أفلام واسكتشات وإعلانات بروح مصرية، من أول الفكرة لحد آخر كادر.</p>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        كلّمني على واتساب
+      </a>
+      <a class="btn btn-ghost" href="#works">شاهد الأعمال</a>
+    </div>
+  </div>
+  <div class="scroll-hint">لفّ لتحت</div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-label">مختارات</div>
+    <h2 class="sec-title">الأعمال</h2>
+    <p class="sec-sub">أفلام قصيرة، اسكتشات كوميدية، وحملات إعلانية. دوس على أي عمل تشوف الفيديو والصور.</p>
+    <div class="grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">الحكاية</div>
+    <h2 class="sec-title">عن إسلام</h2>
+    <div class="about">
+      <div>
+        <p>إسلام ياسر مخرج وكاتب مصري بيحكي قصص من قلب الشارع المصري: قهوة بلدي، حارة قديمة، وشخصيات قريبة من الناس.</p>
+        <p>وبنفس العين السينمائية بيخرج إعلانات لبراندات، من كافيهات لحد مطاعم وبراندات أكل. كل أعماله بتطلع تحت برانده Islam Yasser Creative Films، من أول الفكرة لحد آخر كادر.</p>
+      </div>
+      <figure class="logo-box">
+        <img src="logo.jpg" alt="لوجو Islam Yasser Creative Films بالأبيض على خلفية سوداء">
+        <figcaption>البراند الرسمي: Islam Yasser Creative Films</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="sec-label">للشغل والتعاون</div>
+      <h2>عندك مشروع أو فكرة؟</h2>
+      <p>كلّم إسلام مباشرة على واتساب على الرقم <span class="num">+20 100 211 4412</span></p>
+      <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        كلّم إسلام على واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  الأعمال والصور والفيديوهات من أرشيف إسلام ياسر — Islam Yasser Creative Films © 2026
+</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <button class="close" id="modalClose" aria-label="اقفل">✕</button>
+    <div class="eyebrow" id="mEyebrow"></div>
+    <h3 id="mTitle"></h3>
+    <div id="mVideoWrap"></div>
+    <div class="vlist" id="mVlist"></div>
+    <div class="gallery" id="mGallery"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox"><img id="lbImg" alt=""></div>
+
+<script>
+const WA = "https://wa.me/201002114412";
+const WORKS = [
+  {
+    n:1, title:"الورقة اللي متقلبتش", eyebrow:"فيلم قصير — الجزء الأول",
+    blurb:"أول أجزاء سلسلة الورقة. محمود قاعد على قهوته المعتادة، وورقة غامضة بتظهر قدامه وتقلب يومه كله. الدنيا بتتكتب قبل ما تحصل.",
+    facts:[["كتابة وإخراج","إسلام ياسر"],["النوع","دراما بلمسة فانتازيا"],["المكان","قهوة بلدي في القاهرة القديمة"]],
+    cover:"waraqa1-title.png",
+    videos:[{src:"film-1.mp4",poster:"film-1-poster.jpg",label:"الفيلم"}],
+    images:[["waraqa1-title.png","عنوان الفيلم"],["waraqa1-shot2.png","محمود والورقة المضيئة"],["waraqa1-shot3.png","الجرسون بيسلّم الورقة"],["waraqa1-shot5.png","محمود جنب الشباك"],["waraqa1-shot6.png","محمود بيبص من باب القهوة"],["waraqa1-shot-paper.jpg","إيد محمود على الورقة"],["waraqa1-shot-hug.jpg","محمود بيحضن أخته"],["waraqa1-shot-sunset.jpg","محمود وأخته وقت الغروب"]]
+  },
+  {
+    n:2, title:"الورقة اللي فضلت مقفولة", eyebrow:"فيلم قصير — الجزء التاني",
+    blurb:"الرحلة بتكمل. الورقة اللي لسه مقفولة بتفتح لمحمود باب جديد، والمرة دي أخته الصغيرة في قلب الحكاية.",
+    facts:[["كتابة وإخراج","إسلام ياسر"],["النوع","دراما عائلية"],["السلسلة","تكملة الورقة اللي متقلبتش"]],
+    cover:"waraqa2-poster.jpg",
+    videos:[],
+    images:[["waraqa2-poster.jpg","بوستر الجزء التاني"],["waraqa2-poster-alt.jpg","بوستر بديل"],["waraqa2-shot1.jpg","محمود بيقرأ الورقة"],["waraqa2-shot3.jpg","محمود بيعد الفلوس"]]
+  },
+  {
+    n:3, title:"اسكتشات بيه نظمي وإسلام", eyebrow:"سلسلة كوميدية",
+    blurb:"اسكتشات قصيرة من مواقف كل يوم: إسلام الشاب المستعجل وبيه نظمي صاحب الورق والختوم، وموقف رسمي من أي كارثة بسيطة.",
+    facts:[["بطولة","إسلام ياسر"],["النوع","كوميديا من الحارة المصرية"],["أول حلقة","شكوى النت اللي فصل"]],
+    cover:"nazmy-shot5.png",
+    videos:[],
+    images:[["nazmy-shot5.png","مشدّة كلام على الترابيزة"],["nazmy-shot1.png","بيه نظمي بيختم الورق"]]
+  },
+  {
+    n:4, title:"حملة sascoffe الإعلانية", eyebrow:"إعلانات تجارية — براند قهوة",
+    blurb:"حملة كاملة لبراند القهوة sascoffe عن الطلب أونلاين والتوصيل على الواتساب: أربعة بوسترات وثمانية فيديوهات، كل واحد بأسلوب مختلف من عالم الألعاب لحد الكوميديا الشعبية.",
+    facts:[["البراند","sascoffe"],["الشغل","أربعة بوسترات وثمانية فيديوهات إعلانية"],["الأساليب","ألعاب فيديو وسينمائي وكوميدي"]],
+    cover:"sascoffe-mission.jpg",
+    videos:[1,2,3,4,5,6,7,8].map(i=>({src:"sascoffe-"+i+".mp4",poster:"sascoffe-"+i+"-poster.jpg",label:"إعلان "+["١","٢","٣","٤","٥","٦","٧","٨"][i-1]})),
+    images:[["sascoffe-poster.jpg","بوستر الحملة"],["sascoffe-mission.jpg","بوستر اطلب أونلاين"],["sascoffe-kingo.jpg","بوستر كينجو كيوي مانجو"],["sascoffe-frenchpress.jpg","بوستر القهوة الفرنساوي"]]
+  },
+  {
+    n:5, title:"إعلانات Satico Fried Chicken", eyebrow:"إعلانات — براند فراخ مقلية",
+    blurb:"حملة لبراند الفراخ المقلية Satico Fried Chicken: أربعة بوسترات للفاميلي بوكس في مواقف مختلفة من لمّة العيلة لحد الجيم، وإعلان فيديو عائلي دافي.",
+    facts:[["البراند","Satico Fried Chicken"],["الشغل","أربعة بوسترات وإعلان فيديو"],["مدة الفيديو","٣٨ ثانية"]],
+    cover:"satico-poster-familybox.jpg",
+    videos:[{src:"satico.mp4",poster:"satico-poster.jpg",label:"الإعلان"}],
+    images:[["satico-poster-familybox.jpg","بوستر الفاميلي بوكس"],["satico-poster-gym.jpg","بوستر الجيم"],["satico-poster-familytable.jpg","بوستر سفرة العيلة"],["satico-poster-kids.jpg","بوستر الأطفال"]]
+  },
+  {
+    n:6, title:"إعلان كريببو وتش", eyebrow:"إعلان فيديو بأسلوب الألعاب",
+    blurb:"إعلان بروح ألعاب الفيديو الكلاسيكية: البطل بيتنقل جوه اللعبة مرحلة ورا مرحلة لحد ما يكسب كريب الفراولة والشوكولاتة.",
+    facts:[["البراند","كريببو وتش — أصل الكريب"],["النوع","إعلان فيديو"],["المدة","٤٠ ثانية"]],
+    cover:"crepe-product.jpg",
+    videos:[{src:"crepe.mp4",poster:"crepe-poster.jpg",label:"الإعلان"}],
+    images:[["crepe-tv.jpg","شاب قدام تلفزيون قديم"],["crepe-game.jpg","جوه لعبة المنصات"],["crepe-product.jpg","كريب الفراولة والشوكولاتة"]]
+  },
+  {
+    n:7, title:"حياتي ابتدت بلقاك", eyebrow:"فيديو بصري — تصميم ثابت",
+    blurb:"فيديو بتصميم بصري ثابت من أوله لآخره: هلال مزخرف وعبارة حياتي ابتدت بلقاك بخط عربي على خلفية سماوية هادية.",
+    facts:[["النوع","فيديو بخلفية فنية ثابتة"],["المدة","حوالي ٣ دقايق"]],
+    cover:"hayati-artwork.jpg",
+    videos:[{src:"hayati.mp4",poster:"hayati-poster.jpg",label:"الفيديو"}],
+    images:[["hayati-artwork.jpg","تصميم الهلال المزخرف"]]
+  }
+];
+
+const grid = document.getElementById('worksGrid');
+WORKS.forEach(w=>{
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="cover">
+      <img src="${w.cover}" alt="${w.title}">
+      <span class="num">${w.n}</span>
+      ${w.videos.length?`<span class="playbadge">▶ ${w.videos.length>1? w.videos.length+" فيديوهات" : "فيديو"}</span>`:""}
+    </div>
+    <div class="body">
+      <div class="eyebrow">${w.eyebrow}</div>
+      <h3>${w.title}</h3>
+      <p class="blurb">${w.blurb}</p>
+      <div class="chips">${w.facts.map(f=>`<span class="chip">${f[0]}: <b>${f[1]}</b></span>`).join('')}</div>
+    </div>`;
+  el.addEventListener('click',()=>openModal(w));
+  grid.appendChild(el);
+});
+
+const modal=document.getElementById('modal'), lb=document.getElementById('lightbox');
+let currentVideo=0;
+function openModal(w){
+  document.getElementById('mTitle').textContent=w.title;
+  document.getElementById('mEyebrow').textContent=w.eyebrow;
+  const vw=document.getElementById('mVideoWrap'), vl=document.getElementById('mVlist'), g=document.getElementById('mGallery');
+  vw.innerHTML=''; vl.innerHTML=''; g.innerHTML='';
+  if(w.videos.length){
+    const v=document.createElement('video');
+    v.controls=true; v.playsInline=true; v.preload='metadata';
+    v.poster=w.videos[0].poster; v.src=w.videos[0].src;
+    vw.appendChild(v);
+    if(w.videos.length>1){
+      w.videos.forEach((vid,i)=>{
+        const b=document.createElement('button');
+        b.textContent=vid.label; if(i===0)b.classList.add('active');
+        b.onclick=()=>{v.src=vid.src;v.poster=vid.poster;v.play();vl.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');};
+        vl.appendChild(b);
+      });
+    }
+  }
+  w.images.forEach(([src,alt])=>{
+    const im=document.createElement('img');
+    im.src=''+src; im.alt=alt; im.loading='lazy';
+    im.onclick=(e)=>{e.stopPropagation();document.getElementById('lbImg').src=im.src;lb.classList.add('open');};
+    g.appendChild(im);
+  });
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  modal.classList.remove('open');
+  document.body.style.overflow='';
+  const v=modal.querySelector('video'); if(v)v.pause();
+}
+document.getElementById('modalClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();lb.classList.remove('open');}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('heroVideo');h.removeAttribute('autoplay');h.pause();}
+</script>
+</body>
+</html>
