@@ -343,12 +343,16 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   var btn=document.getElementById('installBtn');
   if(!btn)return;
   if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone){btn.remove();return;}
+  if(window.self!==window.top){btn.remove();return;} // inside the /app/ shell: the shell shows its own install button
   var deferred=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.classList.add('show');});
+  // The installable app lives at /app/ (scope), so Chrome offers the prompt there, not on /.
+  // Keep the button visible anyway: without a prompt it routes to /app/ where installation works.
+  setTimeout(function(){btn.classList.add('show');},2500);
   btn.addEventListener('click',function(){
-    if(!deferred)return;
+    if(!deferred){location.href='/app/';return;}
     deferred.prompt();
-    deferred.userChoice.finally(function(){deferred=null;btn.classList.remove('show');});
+    deferred.userChoice.finally(function(){deferred=null;});
   });
   window.addEventListener('appinstalled',function(){btn.remove();});
 })();
