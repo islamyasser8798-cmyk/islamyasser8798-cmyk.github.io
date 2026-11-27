@@ -106,8 +106,20 @@ section{padding:80px 0}
 .contact p{color:var(--muted);margin-bottom:26px}
 .contact .num{direction:ltr;display:inline-block;color:var(--gold);font-weight:700}
 footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* install app button */
+.install-btn{position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;display:none;align-items:center;gap:8px;background:var(--gold);color:#231a05;font-weight:800;font-family:'Cairo',sans-serif;border:none;border-radius:999px;padding:13px 24px;font-size:1rem;box-shadow:0 8px 26px rgba(0,0,0,.5);cursor:pointer;transition:transform .15s}
+.install-btn:active{transform:scale(.96)}
+.install-btn.show{display:flex}
 @media (prefers-reduced-motion:reduce){.scroll-hint{animation:none}}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0a0a0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="إسلام ياسر">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -323,6 +335,23 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();lb.classList.remove('open');}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('heroVideo');h.removeAttribute('autoplay');h.pause();}
+</script>
+<button id="installBtn" class="install-btn" type="button" aria-label="ثبّت الموقع كتطبيق على موبايلك">&#128242; ثبّت التطبيق</button>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+(function(){
+  var btn=document.getElementById('installBtn');
+  if(!btn)return;
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone){btn.remove();return;}
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.classList.add('show');});
+  btn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.finally(function(){deferred=null;btn.classList.remove('show');});
+  });
+  window.addEventListener('appinstalled',function(){btn.remove();});
+})();
 </script>
 </body>
 </html>
