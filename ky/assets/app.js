@@ -363,6 +363,34 @@ function orderedWorks() {
   return ads.concat(films);
 }
 
+/* حالة موقع: موبايل بيفتح الموقع نفسه + زر طلب موقع جنبه */
+function siteCaseBlock() {
+  const list = (S.data && S.data.sites) || [];
+  if (!list.length) return '';
+  return `
+    <div class="section-head"><h2>${icon.spark} ${esc(KY_GROUP_LABEL.sites)} <span class="count">${list.length}</span></h2></div>
+    ${list.map(siteCase).join('')}`;
+}
+
+function siteCase(s) {
+  return `
+    <div class="site-case">
+      <a class="phone" href="${esc(s.url)}" target="_blank" rel="noreferrer" aria-label="${esc(s.title)} — افتح الموقع">
+        <span class="phone-bar"></span>
+        <img src="${esc(s.shot)}" alt="${esc(s.title)} على الموبايل" loading="lazy">
+      </a>
+      <div class="site-case-body">
+        <h3>${esc(s.title)}</h3>
+        <p>${rtl(s.blurb)}</p>
+        <a class="site-open" href="${esc(s.url)}" target="_blank" rel="noreferrer">افتح الموقع</a>
+        <button class="cta site-cta" data-request data-service="website">
+          <svg viewBox="0 0 24 24"><path d="M4 11.5 20 4l-3.5 16-5-5.5z"/><path d="M11.5 14.5 20 4"/></svg>
+          اطلب موقعك الآن
+        </button>
+      </div>
+    </div>`;
+}
+
 function worksPage() {
   const ads = S.data.works.filter((w) => kyGroupOf(w) === 'ads');
   const films = S.data.works.filter((w) => kyGroupOf(w) !== 'ads');
@@ -372,9 +400,10 @@ function worksPage() {
 
   return `
     <h1 class="page-title">مشاريعي</h1>
-    <p class="page-sub">إعلانات براندات وأفلام قصيرة — ${S.data.works.length} أعمال منشورة على الموقع.</p>
+    <p class="page-sub">إعلانات براندات وأفلام قصيرة ومواقع إلكترونية — ${S.data.works.length} أعمال منشورة على الموقع.</p>
     <div class="offline-note" id="offlineNote">مفيش نت دلوقتي — الفيديوهات هتشتغل أول ما النت يرجع.</div>
     ${block(KY_GROUP_LABEL.ads, ads)}
+    ${siteCaseBlock()}
     ${block(KY_GROUP_LABEL.films, films)}`;
 }
 

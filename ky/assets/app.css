@@ -275,6 +275,36 @@ input, textarea { font-family: inherit; }
 
 /* ---------- works grid ---------- */
 .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+/* ---------- site case (phone mockup) ---------- */
+.site-case {
+  display: flex; gap: 14px; align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+}
+.site-case .phone {
+  position: relative; flex: 0 0 118px; width: 118px; aspect-ratio: 9 / 19.2;
+  display: block; padding: 5px; border-radius: 20px; overflow: hidden;
+  background: #050405; border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.04);
+  transition: transform .16s, border-color .16s;
+}
+.site-case .phone:active { transform: scale(.97); border-color: rgba(224,31,45,.5); }
+.site-case .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 15px; display: block; }
+.site-case .phone .phone-bar {
+  position: absolute; top: 9px; inset-inline-start: 50%; transform: translateX(-50%);
+  width: 30px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.5); z-index: 2;
+}
+.site-case-body { flex: 1; min-width: 0; }
+.site-case-body h3 { font-size: .98rem; font-weight: 800; margin: 0 0 6px; }
+.site-case-body p { font-size: .76rem; color: var(--muted); line-height: 1.65; margin: 0 0 8px; }
+.site-case .site-open {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .76rem; font-weight: 700; color: #e6c9c6;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(230,201,198,.4);
+}
+.site-case .site-cta { margin-top: 10px; height: 46px; font-size: .88rem; border-radius: 13px; gap: 9px; padding: 0 14px; }
+.site-case .site-cta svg { width: 17px; height: 17px; }
 .work-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
   border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: pointer;

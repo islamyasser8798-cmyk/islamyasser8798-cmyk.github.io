@@ -119,9 +119,23 @@ const WORKS = [
   }
 ].map((w, i) => ({ ...w, n: i + 1, url: KY_SITE + '/projects/' + w.slug + '/' }));
 
+/* حالات المواقع اللي بناها الاستوديو: بتتعرض كموبايل بيفتح الموقع نفسه.
+   مش جزء من أعمال الفيديو، عشان كده ليها قسم لوحدها. */
+const SITE_CASES = [
+  {
+    slug: 'sascoffe-site',
+    title: 'موقع SASCOFFE',
+    eyebrow: 'موقع طلب أونلاين لمقهى',
+    blurb: 'موقع كامل لمقهى sascoffe: منيو بصور، سلة وطلب على واتساب، متجر بن بالكيلو، حجز مباريات وراديو — شغال لايف وبيستخدمه العملاء كل يوم.',
+    url: 'https://islamyasser8798-cmyk.github.io/sascoffe/',
+    shot: './assets/sascoffe-site-mobile.jpg',
+    facts: [['النوع', 'موقع طلب أونلاين'], ['الشغل', 'تصميم وتطوير الاستوديو'], ['الحالة', 'شغال لايف']]
+  }
+];
+
 /* الترتيب اللي طلبه: إعلانات البراندات الأول، وبعدها الأفلام القصيرة والسلاسل.
    التصنيف بيتحدد من نوع العمل نفسه، فلو اتضاف عمل جديد على الموقع بيتصنف لوحده. */
-const KY_GROUP_LABEL = { ads: 'إعلانات براندات', films: 'أفلام قصيرة وسلاسل' };
+const KY_GROUP_LABEL = { ads: 'إعلانات براندات', films: 'أفلام قصيرة وسلاسل', sites: 'مواقع إلكترونية' };
 function kyGroupOf(w) {
   if (w.group === 'ads' || w.group === 'films') return w.group;
   return /إعلان/.test(String(w.eyebrow || '')) ? 'ads' : 'films';
@@ -194,7 +208,7 @@ const SERVICES = [
   }
 ];
 
-const KY_DATA = { works: WORKS, services: SERVICES, whatsapp: KY_WHATSAPP, site: KY_SITE };
+const KY_DATA = { works: WORKS, sites: SITE_CASES, services: SERVICES, whatsapp: KY_WHATSAPP, site: KY_SITE };
 
 /* نقطة التبديل للباك-إند + قراءة الأعمال من الموقع الحالي نفسه */
 async function kyLoadData() {
@@ -206,6 +220,7 @@ async function kyLoadData() {
         if (d && Array.isArray(d.works) && d.works.length) {
           return {
             works: d.works.map((w, i) => ({ ...w, n: i + 1, url: w.url || (KY_SITE + '/projects/' + w.slug + '/') })),
+            sites: Array.isArray(d.sites) && d.sites.length ? d.sites : SITE_CASES,
             services: Array.isArray(d.services) && d.services.length ? d.services : SERVICES,
             whatsapp: KY_WHATSAPP,
             site: KY_SITE
@@ -223,11 +238,11 @@ async function kyLoadData() {
     if (r.ok) {
       const html = await r.text();
       const parsed = kyParseWorks(html);
-      if (parsed && parsed.length) return { ...KY_DATA, works: kyNormalize(parsed) };
+      if (parsed && parsed.length) return { ...KY_DATA, sites: SITE_CASES, works: kyNormalize(parsed) };
     }
   } catch (e) { /* أوفلاين أو الموقع مش متاح */ }
 
-  return { ...KY_DATA, works: kyNormalize(WORKS) };
+  return { ...KY_DATA, sites: SITE_CASES, works: kyNormalize(WORKS) };
 }
 
 function kyNormalize(list) {
