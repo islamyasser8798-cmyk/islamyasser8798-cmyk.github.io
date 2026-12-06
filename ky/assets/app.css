@@ -335,6 +335,7 @@ input, textarea { font-family: inherit; }
 .detail h1 { font-size: 1.35rem; margin: 18px 0 6px; font-weight: 900; line-height: 1.4; }
 .detail .eyebrow { color: #ff6b72; font-size: .8rem; font-weight: 700; }
 .detail .blurb { color: #c9bcba; font-size: .9rem; line-height: 1.9; margin: 12px 0 18px; }
+.detail .blurb bdi, .work-card .meta h3 bdi, .detail h1 bdi { white-space: nowrap; }
 .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 18px; }
 .facts .fact:last-child:nth-child(odd) { grid-column: span 2; }
 .fact { background: rgba(255, 255, 255, .04); border: 1px solid var(--line-soft); border-radius: 13px; padding: 11px 12px; }

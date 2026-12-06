@@ -3,7 +3,7 @@
    - صور الأعمال: cache-first مع تحديث في الخلفية
    - الفيديوهات: مش بتتخزن (حجم كبير) وبتشتغل من الشبكة
 */
-const VERSION = 'ky-v1';
+const VERSION = 'ky-v2';
 const SHELL = VERSION + '-shell';
 const IMGS = VERSION + '-img';
 
