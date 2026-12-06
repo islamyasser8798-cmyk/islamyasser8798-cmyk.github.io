@@ -31,7 +31,8 @@ const S = {
   favs: new Set(LS.get('ky.favs', [])),
   deferred: null,
   route: '#/home',
-  activeService: null
+  activeService: null,
+  workFilter: 'all'
 };
 
 /* ---------------- boot ---------------- */
@@ -156,7 +157,10 @@ function wireShell() {
   $('#drawerMask').addEventListener('click', closeDrawer);
   $$('[data-close-drawer]').forEach((a) => a.addEventListener('click', closeDrawer));
   $('#bellBtn').addEventListener('click', () => toast('مفيش تنبيهات جديدة دلوقتي'));
-  $$('#nav button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.nav; }));
+  $$('#nav button').forEach((b) => b.addEventListener('click', () => {
+    if (b.hasAttribute('data-request')) return; // بيفتح شيت الطلب من الهاندلر العام
+    location.hash = b.dataset.nav;
+  }));
   document.addEventListener('click', (e) => {
     const req = e.target.closest('[data-request]');
     if (req) { e.preventDefault(); openSheet(req.dataset.service || null); }
@@ -168,33 +172,24 @@ function closeDrawer() { $('#drawer').classList.remove('open'); $('#drawerMask')
 
 /* ---------------- request sheet ---------------- */
 function buildChips() {
-  const box = $('#svcChips');
-  if (!box) return;
-  box.innerHTML = S.data.services.map((s) => `<button type="button" class="chip" data-svc="${esc(s.id)}">${esc(s.title)}</button>`).join('');
-  box.addEventListener('click', (e) => {
-    const c = e.target.closest('.chip');
-    if (!c) return;
-    $$('.chip', box).forEach((x) => x.classList.toggle('on', x === c));
-    S.activeService = c.dataset.svc;
-  });
+  const sel = $('#reqService');
+  if (!sel) return;
+  sel.innerHTML = S.data.services.map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
+  sel.addEventListener('change', () => { S.activeService = sel.value; });
 }
 
 function wireSheet() {
   $('#sheetMask').addEventListener('click', closeSheet);
   $('#reqSend').addEventListener('click', sendRequest);
-  $('#reqName').addEventListener('input', () => {});
 }
 
 function openSheet(serviceId) {
   closeDrawer();
   if (!S.data) { toast('لحظة، بنحمّل الخدمات…'); return; }
-  if (S.user) {
-    if (!$('#reqName').value) $('#reqName').value = S.user.name || '';
-    if (!$('#reqPhone').value) $('#reqPhone').value = S.user.phone || '';
-  }
   const id = serviceId || S.activeService || S.data.services[0].id;
   S.activeService = id;
-  $$('#svcChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.svc === id));
+  const sel = $('#reqService');
+  if (sel) sel.value = id;
   $('#sheet').classList.add('open');
   $('#sheetMask').classList.add('open');
 }
@@ -204,16 +199,22 @@ function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetMask').cl
 function sendRequest() {
   const svc = S.data.services.find((s) => s.id === S.activeService) || S.data.services[0];
   const brief = $('#reqBrief').value.trim();
-  const name = $('#reqName').value.trim();
-  const phone = normPhone($('#reqPhone').value);
-  if (!phone) { toast('اكتب رقم موبايل صح'); $('#reqPhone').focus(); return; }
+  const budget = $('#reqBudget') ? $('#reqBudget').value.trim() : '';
+  const dl = $('#reqDeadline') ? $('#reqDeadline').value : '';
+  let deadline = '';
+  if (dl) {
+    const parts = dl.split('-');
+    deadline = parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+  const name = S.user && S.user.name ? S.user.name : '';
 
   const lines = [
-    'أهلاً، عايز أطلب خدمة من التطبيق:',
+    'أهلاً، عايز أطلب عرض سعر من التطبيق:',
     '• الخدمة: ' + svc.title,
-    brief ? '• التفاصيل: ' + brief : '',
-    '• الاسم: ' + (name || '—'),
-    '• الموبايل: ' + phone
+    brief ? '• تفاصيل المشروع: ' + brief : '',
+    budget ? '• الميزانية التقديرية: ' + budget : '',
+    deadline ? '• موعد التسليم: ' + deadline : '',
+    name ? '• الاسم: ' + name : ''
   ].filter(Boolean);
   const url = 'https://wa.me/' + S.data.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
   window.open(url, '_blank', 'noopener');
@@ -245,6 +246,7 @@ function render() {
 function afterRender(page) {
   $$('[data-go]').forEach((el) => el.addEventListener('click', () => { location.hash = el.dataset.go; }));
   $$('[data-fav]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); toggleFav(el.dataset.fav); }));
+  $$('.filters .chip').forEach((c) => c.addEventListener('click', () => { S.workFilter = c.dataset.filter; render(); }));
   const heroVid = $('#heroVideo');
   if (heroVid) { heroVid.muted = true; const p = heroVid.play(); if (p && p.catch) p.catch(() => {}); }
   if (page === 'work') wirePlayer();
@@ -281,32 +283,42 @@ function homePage() {
       ${w.videos.length ? `<span class="badge">${icon.play}<span>فيديو</span></span>` : ''}
     </div>`).join('');
 
-  const tiles = S.data.services.map((s) => `
-    <button class="svc-tile" data-request data-service="${esc(s.id)}">
-      ${svcIcon(s.id)}
-      <span>${esc(s.title)}</span>
-    </button>`).join('');
+  /* أربع خدمات بأيقونات زي الريفيرنس */
+  const quickLabel = { video: 'تصوير احترافي', editing: 'مونتاج', design: 'تصميم جرافيك', ads: 'حملات إعلانية' };
+  const quick = ['video', 'editing', 'design', 'ads'].map((id) => {
+    const svc = S.data.services.find((x) => x.id === id);
+    if (!svc) return '';
+    return `<button class="svc-tile" data-request data-service="${esc(svc.id)}">
+      ${svcIcon(svc.id)}<span>${esc(quickLabel[id] || svc.title)}</span>
+    </button>`;
+  }).join('');
 
   const hero = works.find((w) => w.slug === 'sascoffe-ad') || works[0];
 
   return `
     <div class="hero">
       <video id="heroVideo" src="/hero-loop.mp4" poster="/film-1-poster.jpg" muted loop playsinline preload="metadata"></video>
-      <div class="copy">
-        <span class="kicker">استوديو إنتاج</span>
-        <h2>إنتاج احترافي<br><em>لأفكارك</em></h2>
-        <div class="tags">تصوير <i>·</i> مونتاج <i>·</i> تصميم <i>·</i> دعاية وإعلان</div>
+      <div class="shade"></div>
+      <div class="lockup">
+        <img src="assets/logo-gold.png" alt="Islam Yasser Creative Films">
+        <div class="name">Islam Yasser<span>Creative Films</span></div>
       </div>
       <button class="play-fab" data-go="#/work/${esc(hero.slug)}" aria-label="شوف آخر أعمالنا">${icon.play}</button>
+      <div class="hero-bottom">
+        <div class="copy">
+          <h2>حوّل فكرتك إلى<br><em>محتوى إبداعي</em></h2>
+          <div class="tags">تصوير <i>·</i> مونتاج <i>·</i> تصميم <i>·</i> إعلانات</div>
+        </div>
+        <div class="hero-cta">
+          <button class="cta" data-request>
+            <svg viewBox="0 0 24 24"><path d="M4 11.5 20 4l-3.5 16-5-5.5z"/><path d="M11.5 14.5 20 4"/></svg>
+            ابدأ مشروعك الآن
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="svc-grid">${tiles}</div>
-
-    <button class="cta" data-request>
-      <svg viewBox="0 0 24 24"><path d="M4 11.5 20 4l-3.5 16-5-5.5z"/><path d="M11.5 14.5 20 4"/></svg>
-      اطلب خدمتك الآن
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
+    <div class="svc-grid">${quick}</div>
 
     <div class="install-bar" id="installBar">
       <p>ثبّت التطبيق على شاشتك الرئيسية وافتحه في أي وقت.</p>
@@ -314,7 +326,7 @@ function homePage() {
     </div>
 
     <div class="section-head">
-      <h2>${icon.spark} أعمالنا</h2>
+      <h2>${icon.spark} أحدث أعمالنا</h2>
       <button class="more" data-go="#/works">كل الأعمال</button>
     </div>
     <div class="strip">${strip}</div>
@@ -394,17 +406,24 @@ function siteCase(s) {
 function worksPage() {
   const ads = S.data.works.filter((w) => kyGroupOf(w) === 'ads');
   const films = S.data.works.filter((w) => kyGroupOf(w) !== 'ads');
+  const f = S.workFilter || 'all';
+  const chips = [['all', 'جميع الأعمال'], ['ads', 'إعلانات'], ['films', 'أفلام قصيرة']]
+    .map(([k, t]) => `<button class="chip ${f === k ? 'on' : ''}" data-filter="${k}">${t}</button>`).join('');
   const block = (title, list) => list.length ? `
     <div class="section-head"><h2>${icon.spark} ${esc(title)} <span class="count">${list.length}</span></h2></div>
     <div class="works-grid">${list.map(workCard).join('')}</div>` : '';
+  const one = (list) => `<div class="works-grid">${list.map(workCard).join('')}</div>`;
+
+  const body = f === 'ads' ? one(ads)
+    : f === 'films' ? one(films)
+    : `${block(KY_GROUP_LABEL.ads, ads)}${siteCaseBlock()}${block(KY_GROUP_LABEL.films, films)}`;
 
   return `
-    <h1 class="page-title">مشاريعي</h1>
+    <h1 class="page-title">أعمالنا</h1>
     <p class="page-sub">إعلانات براندات وأفلام قصيرة ومواقع إلكترونية — ${S.data.works.length} أعمال منشورة على الموقع.</p>
     <div class="offline-note" id="offlineNote">مفيش نت دلوقتي — الفيديوهات هتشتغل أول ما النت يرجع.</div>
-    ${block(KY_GROUP_LABEL.ads, ads)}
-    ${siteCaseBlock()}
-    ${block(KY_GROUP_LABEL.films, films)}`;
+    <div class="filters">${chips}</div>
+    ${body}`;
 }
 
 function favoritesPage() {

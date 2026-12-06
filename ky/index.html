@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islam Yasser Creative Films — التطبيق</title>
 <meta name="description" content="تطبيق شركة Islam Yasser Creative Films: خدمات الإنتاج الإعلامي والإعلانات، وأعمال الشركة كاملة.">
-<meta name="theme-color" content="#0a0708">
+<meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -30,7 +30,7 @@
     </div>
     <div class="inner">
       <div class="logo-wrap">
-        <img class="logo-mark" src="assets/logo.png" alt="Islam Yasser Creative Films">
+        <img class="logo-mark" src="assets/logo-gold.png" alt="Islam Yasser Creative Films">
       </div>
       <div class="logo-wrap">
         <h1>شركة إسلام ياسر<br>للإنتاج الإعلامي والدعائي والإعلان</h1>
@@ -77,7 +77,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
         <span class="dot"></span>
       </button>
-      <a href="#/home" aria-label="الرئيسية"><img class="brand-logo" src="assets/logo.png" alt="Islam Yasser Creative Films"></a>
+      <a href="#/home" aria-label="الرئيسية"><img class="brand-logo" src="assets/logo-gold.png" alt="Islam Yasser Creative Films"></a>
       <button class="icon-btn" id="menuBtn" aria-label="القائمة">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -86,15 +86,7 @@
     <main id="view" class="view"></main>
 
     <nav class="nav" id="nav">
-      <button data-nav="#/account" data-key="account">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>حسابي</span>
-      </button>
-      <button data-nav="#/favorites" data-key="favorites">
-        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        <span>المفضلة</span>
-      </button>
-      <button class="home-btn" data-nav="#/home" data-key="home">
+      <button data-nav="#/home" data-key="home" class="home-btn">
         <span class="orb"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
         <span>الرئيسية</span>
       </button>
@@ -104,7 +96,15 @@
       </button>
       <button data-nav="#/works" data-key="works">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></svg>
-        <span>مشاريعي</span>
+        <span>أعمالنا</span>
+      </button>
+      <button data-request data-key="request">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+        <span>طلب عرض</span>
+      </button>
+      <button data-nav="#/account" data-key="account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>حسابي</span>
       </button>
     </nav>
   </div>
@@ -112,13 +112,13 @@
   <!-- ===== drawer ===== -->
   <div class="drawer-mask" id="drawerMask"></div>
   <aside class="drawer" id="drawer" aria-label="القائمة">
-    <img class="logo-mark" src="assets/logo.png" alt="">
+    <img class="logo-mark" src="assets/logo-gold.png" alt="">
     <a href="#/home" data-close-drawer><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> الرئيسية</a>
     <a href="#/services" data-close-drawer><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg> خدماتنا</a>
-    <a href="#/works" data-close-drawer><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></svg> مشاريعي</a>
+    <a href="#/works" data-close-drawer><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/></svg> أعمالنا</a>
     <a href="#/favorites" data-close-drawer><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> المفضلة</a>
     <a href="#/account" data-close-drawer><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> حسابي</a>
-    <button type="button" data-request><svg viewBox="0 0 24 24"><path d="M4 11.5 20 4l-3.5 16-5-5.5z"/><path d="M11.5 14.5 20 4"/></svg> اطلب خدمتك الآن</button>
+    <button type="button" data-request><svg viewBox="0 0 24 24"><path d="M4 11.5 20 4l-3.5 16-5-5.5z"/><path d="M11.5 14.5 20 4"/></svg> اطلب عرض سعر</button>
     <a href="/" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg> الموقع الكامل</a>
     <a href="https://wa.me/201002114412" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> واتساب</a>
     <p class="drawer-foot">Islam Yasser Creative Films<br>إنتاج إعلانات وأفلام قصيرة</p>
@@ -126,26 +126,29 @@
 
   <!-- ===== request sheet ===== -->
   <div class="sheet-mask" id="sheetMask"></div>
-  <section class="sheet" id="sheet" aria-label="اطلب خدمتك">
+  <section class="sheet" id="sheet" aria-label="طلب عرض سعر">
     <div class="grab"></div>
-    <h2>اطلب خدمتك الآن</h2>
-    <p class="sub">اختار الخدمة واكتب فكرتك باختصار، وهنبعتلك عرض سعر ومدة تسليم على واتساب.</p>
-    <div class="chips" id="svcChips"></div>
+    <h2>طلب عرض سعر</h2>
+    <p class="sub">اختار نوع الخدمة واكتب تفاصيل مشروعك، وهنبعتلك عرض سعر ومدة التسليم على واتساب.</p>
     <div class="field">
-      <label for="reqBrief">تفاصيل الطلب</label>
+      <label for="reqService">نوع الخدمة</label>
+      <select id="reqService"></select>
+    </div>
+    <div class="field">
+      <label for="reqBrief">تفاصيل المشروع</label>
       <textarea id="reqBrief" rows="3" placeholder="مثال: إعلان ٢٠ ثانية لمنتج قهوة، عايز أسلوب سينمائي"></textarea>
     </div>
     <div class="field">
-      <label for="reqName">الاسم</label>
-      <input id="reqName" type="text" autocomplete="name" placeholder="اسمك">
+      <label for="reqBudget">الميزانية التقديرية</label>
+      <input id="reqBudget" type="text" placeholder="اكتب الميزانية اللي في بالك">
     </div>
     <div class="field">
-      <label for="reqPhone">رقم الموبايل</label>
-      <input id="reqPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+      <label for="reqDeadline">موعد التسليم</label>
+      <input id="reqDeadline" type="date">
     </div>
-    <button class="btn-primary" id="reqSend" type="button">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
-      ابعت الطلب على واتساب
+    <button class="btn-gold" id="reqSend" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      إرسال الطلب
     </button>
   </section>
 

@@ -3,7 +3,7 @@
    - صور الأعمال: cache-first مع تحديث في الخلفية
    - الفيديوهات: مش بتتخزن (حجم كبير) وبتشتغل من الشبكة
 */
-const VERSION = 'ky-v3';
+const VERSION = 'ky-v4';
 const SHELL = VERSION + '-shell';
 const IMGS = VERSION + '-img';
 
@@ -15,6 +15,7 @@ const SHELL_FILES = [
   './assets/app.js',
   './assets/data.js',
   './assets/logo.png',
+  './assets/logo-gold.png',
   './assets/fonts/cairo-arabic.woff2',
   './assets/fonts/cairo-latin.woff2',
   './icons/icon-192.png',
