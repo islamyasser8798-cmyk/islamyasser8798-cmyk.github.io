@@ -38,14 +38,15 @@ const S = {
 document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
-  S.data = await kyLoadData();
-  buildChips();
+  /* الواجهة الأول: الأزرار تشتغل فورًا حتى لو النت بطيء */
   wireAuth();
   wireShell();
   wireSheet();
-
   if (S.user || S.guest) enterApp();
   else showAuth();
+
+  S.data = await kyLoadData();
+  buildChips();
 
   const start = location.hash && location.hash !== '#/' ? location.hash : '#/home';
   location.hash = start;
@@ -186,6 +187,7 @@ function wireSheet() {
 
 function openSheet(serviceId) {
   closeDrawer();
+  if (!S.data) { toast('لحظة، بنحمّل الخدمات…'); return; }
   if (S.user) {
     if (!$('#reqName').value) $('#reqName').value = S.user.name || '';
     if (!$('#reqPhone').value) $('#reqPhone').value = S.user.phone || '';
@@ -221,6 +223,7 @@ function sendRequest() {
 
 /* ---------------- router ---------------- */
 function render() {
+  if (!S.data) return; /* البيانات لسه بتحمّل */
   const hash = location.hash || '#/home';
   S.route = hash;
   const parts = hash.replace(/^#\//, '').split('/');
