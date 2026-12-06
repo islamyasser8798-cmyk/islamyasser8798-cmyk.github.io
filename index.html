@@ -139,6 +139,16 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 .card .project-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;font-size:.88rem;margin-top:14px}
 .card .project-link:hover{text-decoration:underline}
+/* كارت الموقع (موبايل) */
+.site-card .site-cover{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(70% 90% at 50% 0%,rgba(216,180,90,.16),transparent 70%),#0a0a0c}
+.site-card .phone{position:relative;display:block;height:100%;aspect-ratio:9/19.2;border-radius:18px;padding:4px;background:#050505;border:1px solid rgba(216,180,90,.45);box-shadow:0 18px 40px -18px #000,0 0 0 1px rgba(216,180,90,.12);overflow:hidden;transition:transform .3s,border-color .3s}
+.site-card:hover .phone{transform:translateY(-2px);border-color:var(--gold)}
+.site-card .phone img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:14px;display:block}
+.site-card .phone .phone-bar{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:30px;height:4px;border-radius:999px;background:rgba(255,255,255,.55);z-index:2}
+.site-card .site-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.site-card .site-actions .project-link{margin-top:0}
+.site-card .btn-site{background:var(--gold);color:#231a05;font-weight:800;padding:10px 20px;border-radius:999px;font-size:.9rem;box-shadow:0 10px 26px -14px rgba(216,180,90,.8)}
+.site-card .btn-site:hover{background:var(--gold-soft)}
 .modal .page-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;font-size:.92rem;margin-bottom:12px}
 
 /* services */
@@ -433,6 +443,25 @@ WORKS.forEach(w=>{
   el.addEventListener('click',()=>openModal(w));
   grid.appendChild(el);
 });
+
+/* كارت موقع SASCOFFE: موبايل بيفتح الموقع نفسه + زر طلب موقع */
+const siteCard = document.createElement('article');
+siteCard.className = 'card site-card';
+siteCard.innerHTML = `
+  <a class="cover site-cover" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer" aria-label="موقع SASCOFFE — افتح الموقع">
+    <span class="phone"><span class="phone-bar"></span><img src="sascoffe-site-phone.jpg" alt="موقع SASCOFFE على الموبايل"></span>
+  </a>
+  <div class="body">
+    <div class="eyebrow">موقع إلكتروني — براند قهوة</div>
+    <h3>موقع SASCOFFE</h3>
+    <p class="blurb">موقع طلب أونلاين كامل لمقهى sascoffe: منيو بصور، سلة وطلب على واتساب، متجر بن بالكيلو، حجز مباريات وراديو — شغال لايف وبيستخدمه العملاء كل يوم.</p>
+    <div class="chips"><span class="chip">النوع: <b>موقع طلب أونلاين</b></span><span class="chip">الحالة: <b>شغال لايف</b></span></div>
+    <div class="site-actions">
+      <a class="project-link" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer">شوف الموقع ←</a>
+      <a class="btn btn-site" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20SASCOFFE%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D9%83%D8%AF%D9%87%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A." target="_blank" rel="noreferrer">اطلب موقعك الآن</a>
+    </div>
+  </div>`;
+grid.appendChild(siteCard);
 
 const modal=document.getElementById('modal'), lb=document.getElementById('lightbox');
 let currentVideo=0;
