@@ -119,6 +119,13 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .install-btn.show{display:flex}
 @media (prefers-reduced-motion:reduce){.scroll-hint{animation:none}}
 
+
+/* video sizing fixes */
+.pp .player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:74vh;display:block;background:#000}
+.modal video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:70vh;background:#000}
+@media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
+
+
 /* brand split on small screens */
 @media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
 /* ===== additions: showreel sound, services, project pages ===== */
@@ -168,6 +175,11 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .pp .more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .pp .more a{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted)}
 .pp .more a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* video sizing fixes */
+.pp .player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:74vh;display:block;background:#000}
+.modal video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:70vh;background:#000}
+@media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
