@@ -1,0 +1,36 @@
+{
+  "name": "Islam Yasser Creative Films",
+  "short_name": "KY Films",
+  "description": "تطبيق شركة Islam Yasser Creative Films — إنتاج إعلانات وأفلام قصيرة، وخدمات التصوير والمونتاج والتصميم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/ky/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a0708",
+  "theme_color": "#0a0708",
+  "categories": ["business", "entertainment", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "اطلب خدمتك",
+      "short_name": "طلب خدمة",
+      "url": "./#/services",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "الأعمال",
+      "short_name": "الأعمال",
+      "url": "./#/works",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
