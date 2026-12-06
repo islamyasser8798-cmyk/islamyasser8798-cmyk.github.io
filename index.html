@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إسلام ياسر — مخرج وكاتب أفلام</title>
-<meta name="description" content="أفلام قصيرة واسكتشات وإعلانات بروح مصرية، كتابة وإخراج إسلام ياسر تحت براند Islam Yasser Creative Films.">
+<title>Islam Yasser Creative Films — استوديو إعلانات وأفلام قصيرة</title>
+<meta name="description" content="استوديو إنتاج مصري بيعمل إعلانات وأفلام قصيرة بالذكاء الاصطناعي: من البريف لحد الفيلم الجاهز للنشر. إعلانات ١٥–٣٠ ثانية، باكات، ومحتوى شهري.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Islam Yasser Creative Films">
+<meta property="og:title" content="Islam Yasser Creative Films — استوديو إعلانات وأفلام قصيرة">
+<meta property="og:description" content="إعلانات وأفلام قصيرة بالذكاء الاصطناعي: بناخد البريف ونسلّم فيلم جاهز للنشر.">
+<meta property="og:image" content="https://islamyasser8798-cmyk.github.io/showreel-poster.jpg">
+<meta property="og:url" content="https://islamyasser8798-cmyk.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -111,6 +118,56 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .install-btn:active{transform:scale(.96)}
 .install-btn.show{display:flex}
 @media (prefers-reduced-motion:reduce){.scroll-hint{animation:none}}
+
+/* brand split on small screens */
+@media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
+/* ===== additions: showreel sound, services, project pages ===== */
+.sound-btn{position:absolute;bottom:78px;inset-inline-end:20px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(10,10,13,.72);border:1px solid rgba(255,255,255,.22);color:var(--text);font-family:inherit;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+.sound-btn:hover{border-color:var(--gold)}
+.sound-btn svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:640px){.sound-btn{bottom:70px;inset-inline-end:16px;padding:9px 14px;font-size:.82rem}}
+
+.card .project-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;font-size:.88rem;margin-top:14px}
+.card .project-link:hover{text-decoration:underline}
+.modal .page-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;font-size:.92rem;margin-bottom:12px}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-4px);border-color:var(--gold-soft)}
+.svc .tag{color:var(--gold-soft);font-size:.8rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+.svc h3{font-size:1.28rem;font-weight:900;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+.svc ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.svc li{color:var(--text);font-size:.9rem;display:flex;gap:8px;align-items:flex-start}
+.svc li::before{content:"✓";color:var(--gold);font-weight:900;line-height:1.5}
+.svc .when{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.svc .when b{color:var(--text);font-weight:700}
+.svc .btn{margin-top:16px;justify-content:center;background:var(--wa);color:#06280f}
+.svc .btn:hover{background:var(--wa-dark)}
+.note-line{color:var(--muted);font-size:.85rem;margin-top:22px}
+
+/* project page */
+.pp{padding:120px 0 60px}
+.pp .back{color:var(--muted);font-size:.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:22px}
+.pp .back:hover{color:var(--gold)}
+.pp h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:900;line-height:1.2;margin-bottom:8px}
+.pp .idea{color:var(--muted);font-size:clamp(1rem,2.3vw,1.12rem);max-width:720px;margin-bottom:26px}
+.pp .player{background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pp .player video{width:100%;max-height:74vh;display:block;background:#000}
+.pp .vlist{margin:14px 0 0}
+.pp .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:26px 0 8px}
+.pp .fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pp .fact span{display:block;color:var(--gold-soft);font-size:.78rem;font-weight:700;margin-bottom:2px}
+.pp .fact b{font-weight:700;font-size:.95rem}
+.pp h2.sub{font-size:1.25rem;font-weight:900;margin:36px 0 14px}
+.pp .gallery{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:0}
+.pp .cta-box{background:linear-gradient(180deg,var(--surface) 0%,#0d1116 100%);border:1px solid var(--line);border-radius:22px;padding:34px 26px;text-align:center;margin-top:44px}
+.pp .cta-box h2{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+.pp .cta-box p{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+.pp .more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pp .more a{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted)}
+.pp .more a:hover{border-color:var(--gold);color:var(--gold)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -125,10 +182,11 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 <header>
   <nav class="nav">
-    <a class="brand" href="#top"><img src="logo.jpg" alt="لوجو Islam Yasser Creative Films"> إسلام ياسر</a>
+    <a class="brand" href="#top"><img src="logo.jpg" alt="لوجو Islam Yasser Creative Films"> Islam Yasser <span class="cf">Creative Films</span></a>
     <div class="links">
       <a href="#works">الأعمال</a>
-      <a href="#about">عن إسلام</a>
+      <a href="#services">الخدمات</a>
+      <a href="#about">عن الشركة</a>
       <a href="#contact">تواصل</a>
     </div>
     <a class="wa-mini" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
@@ -139,22 +197,26 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 </header>
 
 <section class="hero" id="top">
-  <video autoplay muted loop playsinline preload="auto" poster="film-1-poster.jpg" id="heroVideo">
-    <source src="hero-loop.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline preload="auto" poster="showreel-poster.jpg" id="heroVideo">
+    <source src="showreel.mp4" type="video/mp4">
   </video>
   <div class="shade"></div>
   <div class="content">
-    <div class="kicker">Islam Yasser Creative Films</div>
-    <h1>إسلام ياسر</h1>
-    <p class="sub">مخرج وكاتب أفلام قصيرة. أفلام واسكتشات وإعلانات بروح مصرية، من أول الفكرة لحد آخر كادر.</p>
+    <div class="kicker">استوديو إعلانات وأفلام قصيرة</div>
+    <h1>Islam Yasser Creative Films</h1>
+    <p class="sub">استوديو مصري بيعمل إعلانات وأفلام قصيرة بالذكاء الاصطناعي. بناخد البريف منك، ونرجّعلك فيلم جاهز للنشر: فكرة، سكربت، تنفيذ، مونتاج وصوت.</p>
     <div class="cta-row">
-      <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        كلّمني على واتساب
+      <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        اطلب عرض سعر
       </a>
       <a class="btn btn-ghost" href="#works">شاهد الأعمال</a>
     </div>
   </div>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الشوريل">
+    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.06A4.5 4.5 0 0016.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    <span>شغّل الصوت</span>
+  </button>
   <div class="scroll-hint">لفّ لتحت</div>
 </section>
 
@@ -162,19 +224,58 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
   <div class="wrap">
     <div class="sec-label">مختارات</div>
     <h2 class="sec-title">الأعمال</h2>
-    <p class="sec-sub">أفلام قصيرة، اسكتشات كوميدية، وحملات إعلانية. دوس على أي عمل تشوف الفيديو والصور.</p>
+    <p class="sec-sub">أفلام قصيرة، سلاسل كوميدية، وحملات إعلانية كاملة. دوس على أي عمل تشوف الفيديو، أو افتح صفحته لوحده وابعتها لعميل.</p>
     <div class="grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-label">للشركات والبراندات</div>
+    <h2 class="sec-title">الخدمات</h2>
+    <p class="sec-sub">تلات طرق تشتغل بيها معانا، من إعلان واحد لحملة كاملة. اختار اللي يناسبك وابعتلنا، وهنبعتلك عرض سعر ومدة تسليم مفصلة.</p>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="tag">الباقة الأولى</div>
+        <h3>إعلان واحد ١٥–٣٠ ثانية</h3>
+        <p>إعلان كامل لمنتج أو خدمة واحدة: فكرة وسكربت، تصميم الستايل، تنفيذ، مونتاج وصوت، وتسليم بصيغة جاهزة للنشر على السوشيال والواتساب.</p>
+        <ul><li>فكرة وسكربت للموافقة قبل التنفيذ</li><li>مدة الفيديو ١٥–٣٠ ثانية</li><li>نسخة أفقية (١٦:٩) ونسخة رأسية (٩:١٦) للريلز</li><li>مراجعتين على المونتاج</li></ul>
+        <div class="when">التسليم: <b>٣–٥ أيام عمل من الموافقة على الفكرة</b></div>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%88%D8%A7%D8%AD%D8%AF%20%D9%A1%D9%A5%E2%80%93%D9%A3%D9%A0%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+      </article>
+      <article class="svc">
+        <div class="tag">الباقة التانية</div>
+        <h3>باقة ٣ فيديوهات</h3>
+        <p>تلات إعلانات لنفس المنتج بزوايا وأساليب مختلفة، عشان تجرب أكتر من فكرة على نفس الجمهور وتشوف أنهي واحدة شغالة.</p>
+        <ul><li>٣ إعلانات منفصلة بنفس الهوية</li><li>أساليب مختلفة (كوميدي، سينمائي، أسلوب لعبة...)</li><li>نسخ أفقية ورأسية لكل إعلان</li><li>ترتيب مقترح للنشر</li></ul>
+        <div class="when">التسليم: <b>٧–١٠ أيام عمل من الموافقة على الأفكار</b></div>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A3%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+      </article>
+      <article class="svc">
+        <div class="tag">الباقة التالتة</div>
+        <h3>باقة المحتوى الشهري</h3>
+        <p>شراكة شهرية: محتوى فيديو مستمر لصفحاتك، من ٤ لـ ٨ فيديوهات في الشهر، مع خطة نشر وتنظيم للمحتوى.</p>
+        <ul><li>٤–٨ فيديوهات شهريًا حسب الخطة</li><li>أفكار شهرية وتقويم نشر</li><li>نسخ بمقاسات السوشيال المختلفة</li><li>تعديلات شهرية على الأسلوب حسب النتائج</li></ul>
+        <div class="when">التسليم: <b>على مدار الشهر، بدفعات أسبوعية</b></div>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+      </article>
+    </div>
+    <p class="note-line">مفيش أسعار على الموقع: كل باقة بنبعتلها عرض سعر مكتوب بعد ما نعرف تفاصيل المشروع، والمواعيد النهائية بتتأكد في العرض.</p>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-label">الحكاية</div>
-    <h2 class="sec-title">عن إسلام</h2>
+    <div class="sec-label">الشركة</div>
+    <h2 class="sec-title">عن الشركة</h2>
     <div class="about">
       <div>
-        <p>إسلام ياسر مخرج وكاتب مصري بيحكي قصص من قلب الشارع المصري: قهوة بلدي، حارة قديمة، وشخصيات قريبة من الناس.</p>
-        <p>وبنفس العين السينمائية بيخرج إعلانات لبراندات، من كافيهات لحد مطاعم وبراندات أكل. كل أعماله بتطلع تحت برانده Islam Yasser Creative Films، من أول الفكرة لحد آخر كادر.</p>
+        <p><b>Islam Yasser Creative Films</b> استوديو إنتاج مصري متخصص في الإعلانات والأفلام القصيرة بالذكاء الاصطناعي. بنشتغل مع البراندات من أول الفكرة لحد الفيلم النهائي: بريف، فكرة وسكربت، تصميم الشخصيات والستايل، تنفيذ، مونتاج وصوت، وتسليم بصيغ جاهزة للنشر.</p>
+        <p>بنسلّم إعلانات قصيرة (١٥–٣٠ ثانية)، باكات إعلانية، محتوى شهري للصفحات، وأفلام قصيرة وسلاسل كوميدية. وبنشتغل كمان على الحملة كاملة: فيديوهات + بوسترات بنفس الهوية.</p>
+        <p><b>بنشتغل إزاي؟</b> بنستلم البريف ونحدد الهدف والجمهور، بنكتب الفكرة والسكربت ونستنى موافقتك، بعدها بننفّذ على مراحل بمراجعات، ونسلّم في الميعاد المتفق عليه في عرض السعر. كل حاجة بتتعمل جوه الاستوديو، فالتعديل سريع والتنفيذ مش مربوط بموقع تصوير.</p>
+        <div class="cta-row" style="margin-top:22px">
+          <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> كلّمنا على واتساب</a>
+        </div>
       </div>
       <figure class="logo-box">
         <img src="logo.jpg" alt="لوجو Islam Yasser Creative Films بالأبيض على خلفية سوداء">
@@ -188,8 +289,8 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
   <div class="wrap">
     <div class="contact">
       <div class="sec-label">للشغل والتعاون</div>
-      <h2>عندك مشروع أو فكرة؟</h2>
-      <p>كلّم إسلام مباشرة على واتساب على الرقم <span class="num">+20 100 211 4412</span></p>
+      <h2>عندك بريف أو حملة جاية؟</h2>
+      <p>ابعتلنا تفاصيل المشروع على واتساب <span class="num">+20 100 211 4412</span> وهنرد بعرض سعر ومدة تسليم.</p>
       <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         كلّم إسلام على واتساب
@@ -199,7 +300,10 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 </section>
 
 <footer>
-  الأعمال والصور والفيديوهات من أرشيف إسلام ياسر — Islam Yasser Creative Films © 2026
+  <div class="wrap">
+    <div>الأعمال والصور والفيديوهات من أرشيف Islam Yasser Creative Films © 2026</div>
+    <div style="margin-top:6px">تصميم وتطوير Islam Yasser Creative Films</div>
+  </div>
 </footer>
 
 <div class="modal" id="modal">
@@ -207,6 +311,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
     <button class="close" id="modalClose" aria-label="اقفل">✕</button>
     <div class="eyebrow" id="mEyebrow"></div>
     <h3 id="mTitle"></h3>
+    <a class="page-link" id="mPageLink" href="#">افتح صفحة المشروع ←</a>
     <div id="mVideoWrap"></div>
     <div class="vlist" id="mVlist"></div>
     <div class="gallery" id="mGallery"></div>
@@ -218,60 +323,68 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 const WA = "https://wa.me/201002114412";
 const WORKS = [
   {
-    n:1, title:"الورقة اللي متقلبتش", eyebrow:"فيلم قصير — الجزء الأول",
-    blurb:"أول أجزاء سلسلة الورقة. محمود قاعد على قهوته المعتادة، وورقة غامضة بتظهر قدامه وتقلب يومه كله. الدنيا بتتكتب قبل ما تحصل.",
-    facts:[["كتابة وإخراج","إسلام ياسر"],["النوع","دراما بلمسة فانتازيا"],["المكان","قهوة بلدي في القاهرة القديمة"]],
-    cover:"waraqa1-title.png",
-    videos:[{src:"film-1.mp4",poster:"film-1-poster.jpg",label:"الفيلم"}],
-    images:[["waraqa1-title.png","عنوان الفيلم"],["waraqa1-shot2.png","محمود والورقة المضيئة"],["waraqa1-shot3.png","الجرسون بيسلّم الورقة"],["waraqa1-shot5.png","محمود جنب الشباك"],["waraqa1-shot6.png","محمود بيبص من باب القهوة"],["waraqa1-shot-paper.jpg","إيد محمود على الورقة"],["waraqa1-shot-hug.jpg","محمود بيحضن أخته"],["waraqa1-shot-sunset.jpg","محمود وأخته وقت الغروب"]]
+    n:1, slug:"shalaby", title:"شلبي", eyebrow:"سلسلة كوميدية — شخصية طينية",
+    blurb:"شلبي واحد فاكر نفسه نجم هوليوود، وبيحاول يعمل فيلم بميزانية صفر في ٣٠ يوم. كل حلقة يوم من الأيام الثلاثين، وفي الآخر بيتضح إن الفيلم هو السلسلة نفسها.",
+    facts:[["النوع", "كوميديا — كلاي موشن"], ["الشخصية", "شلبي"], ["الفكرة", "فيلم في ٣٠ يوم"], ["الإنتاج", "Islam Yasser Creative Films"]],
+    cover:"shalaby-poster.jpg",
+    videos:[{"src": "shalaby.mp4", "poster": "shalaby-poster.jpg", "label": "السلسلة كاملة — ٥:٤٥"}],
+    images:[["shalaby-poster.jpg", "شلبي على قهوته"], ["shalaby-shot1.jpg", "شلبي بيشرب القهوة"], ["shalaby-shot2.jpg", "شلبي في المكتب"], ["shalaby-shot3.jpg", "السجادة الحمرا"]]
   },
   {
-    n:2, title:"الورقة اللي فضلت مقفولة", eyebrow:"فيلم قصير — الجزء التاني",
+    n:2, slug:"waraqa-1", title:"الورقة اللي متقلبتش", eyebrow:"فيلم قصير — الجزء الأول",
+    blurb:"محمود قاعد على قهوته المعتادة، وورقة غامضة بتظهر قدامه وتقلب يومه كله. الدنيا بتتكتب قبل ما تحصل.",
+    facts:[["النوع", "دراما بلمسة فانتازيا"], ["المكان", "قهوة بلدي في القاهرة القديمة"], ["الشغل", "كتابة وإنتاج الاستوديو"]],
+    cover:"waraqa1-title.png",
+    videos:[{"src": "film-1.mp4", "poster": "film-1-poster.jpg", "label": "الفيلم"}],
+    images:[["waraqa1-title.png", "عنوان الفيلم"], ["waraqa1-shot2.png", "محمود والورقة المضيئة"], ["waraqa1-shot3.png", "الجرسون بيسلّم الورقة"], ["waraqa1-shot5.png", "محمود جنب الشباك"], ["waraqa1-shot6.png", "محمود بيبص من باب القهوة"], ["waraqa1-shot-paper.jpg", "إيد محمود على الورقة"], ["waraqa1-shot-hug.jpg", "محمود بيحضن أخته"], ["waraqa1-shot-sunset.jpg", "محمود وأخته وقت الغروب"]]
+  },
+  {
+    n:3, slug:"waraqa-2", title:"الورقة اللي فضلت مقفولة", eyebrow:"فيلم قصير — الجزء التاني",
     blurb:"الرحلة بتكمل. الورقة اللي لسه مقفولة بتفتح لمحمود باب جديد، والمرة دي أخته الصغيرة في قلب الحكاية.",
-    facts:[["كتابة وإخراج","إسلام ياسر"],["النوع","دراما عائلية"],["السلسلة","تكملة الورقة اللي متقلبتش"]],
+    facts:[["النوع", "دراما عائلية"], ["السلسلة", "تكملة الورقة اللي متقلبتش"], ["الشغل", "كتابة وإنتاج الاستوديو"]],
     cover:"waraqa2-poster.jpg",
     videos:[],
-    images:[["waraqa2-poster.jpg","بوستر الجزء التاني"],["waraqa2-poster-alt.jpg","بوستر بديل"],["waraqa2-shot1.jpg","محمود بيقرأ الورقة"],["waraqa2-shot3.jpg","محمود بيعد الفلوس"]]
+    images:[["waraqa2-poster.jpg", "بوستر الجزء التاني"], ["waraqa2-poster-alt.jpg", "بوستر بديل"], ["waraqa2-shot1.jpg", "محمود بيقرأ الورقة"], ["waraqa2-shot3.jpg", "محمود بيعد الفلوس"]]
   },
   {
-    n:3, title:"اسكتشات بيه نظمي وإسلام", eyebrow:"سلسلة كوميدية",
+    n:4, slug:"nazmy", title:"اسكتشات بيه نظمي وإسلام", eyebrow:"سلسلة كوميدية",
     blurb:"اسكتشات قصيرة من مواقف كل يوم: إسلام الشاب المستعجل وبيه نظمي صاحب الورق والختوم، وموقف رسمي من أي كارثة بسيطة.",
-    facts:[["بطولة","إسلام ياسر"],["النوع","كوميديا من الحارة المصرية"],["أول حلقة","شكوى النت اللي فصل"]],
+    facts:[["النوع", "كوميديا من الحارة المصرية"], ["أول حلقة", "شكوى النت اللي فصل"], ["الشغل", "كتابة وإنتاج الاستوديو"]],
     cover:"nazmy-shot5.png",
     videos:[],
-    images:[["nazmy-shot5.png","مشدّة كلام على الترابيزة"],["nazmy-shot1.png","بيه نظمي بيختم الورق"]]
+    images:[["nazmy-shot5.png", "مشدّة كلام على الترابيزة"], ["nazmy-shot1.png", "بيه نظمي بيختم الورق"]]
   },
   {
-    n:4, title:"حملة sascoffe الإعلانية", eyebrow:"إعلانات تجارية — براند قهوة",
+    n:5, slug:"sascoffe", title:"حملة sascoffe الإعلانية", eyebrow:"إعلانات تجارية — براند قهوة",
     blurb:"حملة كاملة لبراند القهوة sascoffe عن الطلب أونلاين والتوصيل على الواتساب: أربعة بوسترات وثمانية فيديوهات، كل واحد بأسلوب مختلف من عالم الألعاب لحد الكوميديا الشعبية.",
-    facts:[["البراند","sascoffe"],["الشغل","أربعة بوسترات وثمانية فيديوهات إعلانية"],["الأساليب","ألعاب فيديو وسينمائي وكوميدي"]],
+    facts:[["البراند", "sascoffe"], ["الشغل", "٤ بوسترات و٨ فيديوهات"], ["الأساليب", "ألعاب فيديو وسينمائي وكوميدي"]],
     cover:"sascoffe-mission.jpg",
-    videos:[1,2,3,4,5,6,7,8].map(i=>({src:"sascoffe-"+i+".mp4",poster:"sascoffe-"+i+"-poster.jpg",label:"إعلان "+["١","٢","٣","٤","٥","٦","٧","٨"][i-1]})),
-    images:[["sascoffe-poster.jpg","بوستر الحملة"],["sascoffe-mission.jpg","بوستر اطلب أونلاين"],["sascoffe-kingo.jpg","بوستر كينجو كيوي مانجو"],["sascoffe-frenchpress.jpg","بوستر القهوة الفرنساوي"]]
+    videos:[{"src": "sascoffe-1.mp4", "poster": "sascoffe-1-poster.jpg", "label": "إعلان ١"}, {"src": "sascoffe-2.mp4", "poster": "sascoffe-2-poster.jpg", "label": "إعلان ٢"}, {"src": "sascoffe-3.mp4", "poster": "sascoffe-3-poster.jpg", "label": "إعلان ٣"}, {"src": "sascoffe-4.mp4", "poster": "sascoffe-4-poster.jpg", "label": "إعلان ٤"}, {"src": "sascoffe-5.mp4", "poster": "sascoffe-5-poster.jpg", "label": "إعلان ٥"}, {"src": "sascoffe-6.mp4", "poster": "sascoffe-6-poster.jpg", "label": "إعلان ٦"}, {"src": "sascoffe-7.mp4", "poster": "sascoffe-7-poster.jpg", "label": "إعلان ٧"}, {"src": "sascoffe-8.mp4", "poster": "sascoffe-8-poster.jpg", "label": "إعلان ٨"}],
+    images:[["sascoffe-poster.jpg", "بوستر الحملة"], ["sascoffe-mission.jpg", "بوستر اطلب أونلاين"], ["sascoffe-kingo.jpg", "بوستر كينجو كيوي مانجو"], ["sascoffe-frenchpress.jpg", "بوستر القهوة الفرنساوي"]]
   },
   {
-    n:5, title:"إعلانات Satico Fried Chicken", eyebrow:"إعلانات — براند فراخ مقلية",
-    blurb:"حملة لبراند الفراخ المقلية Satico Fried Chicken: أربعة بوسترات للفاميلي بوكس في مواقف مختلفة من لمّة العيلة لحد الجيم، وإعلان فيديو عائلي دافي.",
-    facts:[["البراند","Satico Fried Chicken"],["الشغل","أربعة بوسترات وإعلان فيديو"],["مدة الفيديو","٣٨ ثانية"]],
+    n:6, slug:"satico", title:"إعلانات Satico Fried Chicken", eyebrow:"إعلانات — براند فراخ مقلية",
+    blurb:"حملة لبراند الفراخ المقلية Satico: أربعة بوسترات للفاميلي بوكس في مواقف مختلفة من لمّة العيلة لحد الجيم، وإعلان فيديو عائلي دافي.",
+    facts:[["البراند", "Satico Fried Chicken"], ["الشغل", "٤ بوسترات وإعلان فيديو"], ["مدة الفيديو", "٣٨ ثانية"]],
     cover:"satico-poster-familybox.jpg",
-    videos:[{src:"satico.mp4",poster:"satico-poster.jpg",label:"الإعلان"}],
-    images:[["satico-poster-familybox.jpg","بوستر الفاميلي بوكس"],["satico-poster-gym.jpg","بوستر الجيم"],["satico-poster-familytable.jpg","بوستر سفرة العيلة"],["satico-poster-kids.jpg","بوستر الأطفال"]]
+    videos:[{"src": "satico.mp4", "poster": "satico-poster.jpg", "label": "الإعلان"}],
+    images:[["satico-poster-familybox.jpg", "بوستر الفاميلي بوكس"], ["satico-poster-gym.jpg", "بوستر الجيم"], ["satico-poster-familytable.jpg", "بوستر سفرة العيلة"], ["satico-poster-kids.jpg", "بوستر الأطفال"]]
   },
   {
-    n:6, title:"إعلان كريببو وتش", eyebrow:"إعلان فيديو بأسلوب الألعاب",
+    n:7, slug:"crepe", title:"إعلان كريببو وتش", eyebrow:"إعلان فيديو بأسلوب الألعاب",
     blurb:"إعلان بروح ألعاب الفيديو الكلاسيكية: البطل بيتنقل جوه اللعبة مرحلة ورا مرحلة لحد ما يكسب كريب الفراولة والشوكولاتة.",
-    facts:[["البراند","كريببو وتش — أصل الكريب"],["النوع","إعلان فيديو"],["المدة","٤٠ ثانية"]],
+    facts:[["البراند", "كريببو وتش — أصل الكريب"], ["النوع", "إعلان فيديو"], ["المدة", "٤٠ ثانية"]],
     cover:"crepe-product.jpg",
-    videos:[{src:"crepe.mp4",poster:"crepe-poster.jpg",label:"الإعلان"}],
-    images:[["crepe-tv.jpg","شاب قدام تلفزيون قديم"],["crepe-game.jpg","جوه لعبة المنصات"],["crepe-product.jpg","كريب الفراولة والشوكولاتة"]]
+    videos:[{"src": "crepe.mp4", "poster": "crepe-poster.jpg", "label": "الإعلان"}],
+    images:[["crepe-tv.jpg", "شاب قدام تلفزيون قديم"], ["crepe-game.jpg", "جوه لعبة المنصات"], ["crepe-product.jpg", "كريب الفراولة والشوكولاتة"]]
   },
   {
-    n:7, title:"حياتي ابتدت بلقاك", eyebrow:"فيديو بصري — تصميم ثابت",
+    n:8, slug:"hayati", title:"حياتي ابتدت بلقاك", eyebrow:"فيديو بصري — تصميم ثابت",
     blurb:"فيديو بتصميم بصري ثابت من أوله لآخره: هلال مزخرف وعبارة حياتي ابتدت بلقاك بخط عربي على خلفية سماوية هادية.",
-    facts:[["النوع","فيديو بخلفية فنية ثابتة"],["المدة","حوالي ٣ دقايق"]],
+    facts:[["النوع", "فيديو بخلفية فنية ثابتة"], ["المدة", "حوالي ٣ دقايق"]],
     cover:"hayati-artwork.jpg",
-    videos:[{src:"hayati.mp4",poster:"hayati-poster.jpg",label:"الفيديو"}],
-    images:[["hayati-artwork.jpg","تصميم الهلال المزخرف"]]
+    videos:[{"src": "hayati.mp4", "poster": "hayati-poster.jpg", "label": "الفيديو"}],
+    images:[["hayati-artwork.jpg", "تصميم الهلال المزخرف"]]
   }
 ];
 
@@ -290,7 +403,9 @@ WORKS.forEach(w=>{
       <h3>${w.title}</h3>
       <p class="blurb">${w.blurb}</p>
       <div class="chips">${w.facts.map(f=>`<span class="chip">${f[0]}: <b>${f[1]}</b></span>`).join('')}</div>
+      <a class="project-link" href="projects/${w.slug}/">صفحة المشروع ←</a>
     </div>`;
+  el.querySelector('.project-link').addEventListener('click',e=>e.stopPropagation());
   el.addEventListener('click',()=>openModal(w));
   grid.appendChild(el);
 });
@@ -300,6 +415,7 @@ let currentVideo=0;
 function openModal(w){
   document.getElementById('mTitle').textContent=w.title;
   document.getElementById('mEyebrow').textContent=w.eyebrow;
+  document.getElementById('mPageLink').href='projects/'+w.slug+'/';
   const vw=document.getElementById('mVideoWrap'), vl=document.getElementById('mVlist'), g=document.getElementById('mGallery');
   vw.innerHTML=''; vl.innerHTML=''; g.innerHTML='';
   if(w.videos.length){
@@ -335,6 +451,16 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();lb.classList.remove('open');}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getElementById('heroVideo');h.removeAttribute('autoplay');h.pause();}
+(function(){
+  var v=document.getElementById('heroVideo'), b=document.getElementById('soundBtn');
+  if(!v||!b)return;
+  b.addEventListener('click',function(){
+    v.muted=!v.muted;
+    if(!v.muted){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+    b.setAttribute('aria-pressed', v.muted?'false':'true');
+    b.querySelector('span').textContent = v.muted? 'شغّل الصوت' : 'اكتم الصوت';
+  });
+})();
 </script>
 <button id="installBtn" class="install-btn" type="button" aria-label="ثبّت الموقع كتطبيق على موبايلك">&#128242; ثبّت التطبيق</button>
 <script>
