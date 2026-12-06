@@ -150,6 +150,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .pp .more a:hover{border-color:var(--gold);color:var(--gold)}
 
 /* video sizing fixes */
-.pp .player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:74vh;display:block;background:#000}
-.modal video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:70vh;background:#000}
+.pp .player{aspect-ratio:16/9;max-height:74vh}
+.pp .player video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.modal video{width:100%;height:auto;min-height:200px;object-fit:contain;background:#000}
 @media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
