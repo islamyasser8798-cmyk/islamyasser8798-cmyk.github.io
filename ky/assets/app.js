@@ -293,6 +293,9 @@ function homePage() {
     </button>`;
   }).join('');
 
+  /* كارت موقع SASCOFFE على الرئيسية كمان (نفس كارت صفحة الأعمال) */
+  const homeSites = ((S.data && S.data.sites) || []).map(siteCase).join('');
+
   const hero = works.find((w) => w.slug === 'sascoffe-ad') || works[0];
 
   return `
@@ -330,6 +333,8 @@ function homePage() {
       <button class="more" data-go="#/works">كل الأعمال</button>
     </div>
     <div class="strip">${strip}</div>
+
+    ${homeSites ? `<div class="section-head"><h2>${icon.spark} ${esc(KY_GROUP_LABEL.sites)}</h2></div>${homeSites}` : ''}
   `;
 }
 
