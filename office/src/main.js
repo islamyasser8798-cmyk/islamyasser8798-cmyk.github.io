@@ -6,7 +6,7 @@ import { buildYouTubeFloor, buildRoomInterior, CORRIDOR } from './youtubeFloor.j
 import { buildLift, LIFT } from './lift.js';
 import { makePlateSprite, makePlateTexture } from './plates.js';
 import { YT_ROLES, GATES, YT_ROLE_TASKS, TIKTOK_ROLES, TIKTOK_GATES, TIKTOK_TASKS } from './teams.js';
-import { loadStudio, getStudio, firstProjectFor } from './data.js';
+import { loadStudio, getStudio, firstProjectFor, approvalLink } from './data.js';
 import { initShell } from './ui.js';
 
 const $ = (s) => document.querySelector(s);
@@ -281,9 +281,15 @@ function renderStrip(studio) {
   const list = studio.projects || [];
   const ap = (studio.approvals || []).length;
   el.innerHTML = '';
-  const badge = document.createElement('button');
-  badge.type = 'button';
+  const badge = document.createElement(ap ? 'a' : 'button');
   badge.className = 'approve' + (ap ? ' is-on' : '');
+  if (ap) {
+    badge.href = approvalLink(studio.approvals[0], list.find((x) => x.id === studio.approvals[0].project_id));
+    badge.target = '_blank';
+    badge.rel = 'noopener';
+  } else {
+    badge.type = 'button';
+  }
   badge.innerHTML = `<span class="adot"></span><span>${ap ? `${ap} مستني موافقتك` : 'مفيش حاجة مستنية موافقة'}</span>`;
   badge.addEventListener('click', (e) => {
     e.stopPropagation();

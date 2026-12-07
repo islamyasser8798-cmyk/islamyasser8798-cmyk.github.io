@@ -1,6 +1,6 @@
 /* واجهة التطبيق: التابات الستة — كل حاجة من studio.json */
 
-import { allTasks, clientList, reportTotals, approvalCount } from './data.js';
+import { allTasks, clientList, reportTotals, approvalCount, approvalLink, waLink } from './data.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, html) => {
@@ -51,7 +51,7 @@ export function initShell(studio, hooks) {
     const ap = approvalCount(studio);
     head.innerHTML = `<h2>${TABS.find((t) => t.id === id).label}</h2>`
       + `<span class="panel-meta">${studio.projects.length} مشاريع · ${allTasks(studio).length} مهمة</span>`
-      + (ap ? `<span class="approve is-on"><span class="adot"></span><span>${ap} مستني موافقتك</span></span>` : '');
+      + (ap ? `<a class="approve is-on" href="${approvalLink(studio.approvals[0], studio.projects.find((p) => p.id === studio.approvals[0].project_id))}" target="_blank" rel="noopener"><span class="adot"></span><span>${ap} مستني موافقتك</span></a>` : '');
     panel.appendChild(head);
     const body = el('div', 'panel-body');
     panel.appendChild(body);
@@ -68,6 +68,26 @@ export function initShell(studio, hooks) {
 }
 
 function renderProjects(body, studio, hooks) {
+  const apps = studio.approvals || [];
+  if (apps.length) {
+    const box = el('div', 'appr-card');
+    box.innerHTML = `<div class="card-top"><strong>موافقات مستنية</strong><span class="pill pill-wait">${apps.length}</span></div>`;
+    for (const a of apps) {
+      const p = studio.projects.find((x) => x.id === a.project_id);
+      const row = el('div', 'appr-row');
+      row.innerHTML = `<span class="appr-text"><strong>${a.label || ''}</strong><small>${p ? p.name : ''}</small></span>`;
+      const btn = document.createElement('a');
+      btn.className = 'ok-btn';
+      btn.href = approvalLink(a, p);
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.textContent = 'موافق';
+      row.appendChild(btn);
+      box.appendChild(row);
+    }
+    box.appendChild(el('p', 'ok-note', 'الدوس على «موافق» بيفتح واتساب والرسالة جاهزة — ابعتاها وهتتسجل عندي.'));
+    body.appendChild(box);
+  }
   for (const p of studio.projects) {
     const card = el('button', 'card');
     card.type = 'button';

@@ -832,3 +832,39 @@ body.tab-open .bottombar { opacity: .35; pointer-events: none; }
 body.tab-open #installBtn, body.tab-open .install { display: none; }
 body.tab-open .tabs { top: calc(70px + var(--safe-t)); }
 body.tab-open .panel { top: calc(116px + var(--safe-t)); }
+
+/* ---------- approve button ---------- */
+.appr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(240,178,75,.10), rgba(240,178,75,.04));
+  border: 1px solid rgba(240,178,75,.32);
+}
+.appr-row { display: flex; align-items: center; gap: 10px; }
+.appr-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
+.appr-text strong { font-size: 12px; font-weight: 800; color: #f7eddc; }
+.appr-text small { font-size: 10px; color: #b9a98f; }
+.ok-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  color: #201705;
+  background: linear-gradient(180deg, #ffd489, #dfa03f);
+  border: 1px solid rgba(255,240,205,.65);
+  box-shadow: 0 6px 18px rgba(223,160,63,.3);
+}
+.ok-btn:active { transform: scale(.97); }
+.ok-note { margin: 0; font-size: 9.5px; line-height: 1.6; color: #a99a86; }
+a.approve { text-decoration: none; }

@@ -59,3 +59,14 @@ export function reportTotals(studio) {
   }
   return t;
 }
+
+export const WA_NUMBER = '16508702892';
+
+export function waLink(text) {
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+}
+
+export function approvalLink(a, project) {
+  const title = project ? project.name : (a.label || '');
+  return waLink('موافق على ' + title);
+}
