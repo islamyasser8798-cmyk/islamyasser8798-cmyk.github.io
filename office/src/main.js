@@ -2,10 +2,10 @@ import * as THREE from '../vendor/three.module.js';
 import { buildRoom, DESKS, ROOM } from './room.js';
 import { createCharacter, ROLES } from './character.js';
 import { envTexture } from './textures.js';
-import { buildYouTubeFloor, CORRIDOR } from './youtubeFloor.js';
+import { buildYouTubeFloor, buildRoomInterior, CORRIDOR } from './youtubeFloor.js';
 import { buildLift, LIFT } from './lift.js';
-import { makePlateSprite } from './plates.js';
-import { YT_ROLES, GATES, YT_ROLE_TASKS } from './teams.js';
+import { makePlateSprite, makePlateTexture } from './plates.js';
+import { YT_ROLES, GATES, YT_ROLE_TASKS, TIKTOK_ROLES, TIKTOK_GATES, TIKTOK_TASKS } from './teams.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -55,6 +55,11 @@ const PROJECT = {
     progress: 45, active: 1,
     stages: [...GATES, 'النشر'],
   },
+  tiktok: {
+    badge: 'تيك توك', name: 'ريلز تيك توك — هوك أول ثانية', meta: '7 أدوار',
+    progress: 38, active: 0,
+    stages: TIKTOK_GATES,
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -102,6 +107,7 @@ for (const desk of DESKS) {
   characters.push(ch);
   ch.employeeId = id;
   ch.floorId = 0;
+  ch.plateLift = desk.row === 1 ? 0.5 : 0;
 
   const sprite = makePlateSprite({
     ar: ROLES[id]?.ar || id, en: ROLES[id]?.en || '', state: emp.status, accent: '#d9b26a',
@@ -121,6 +127,7 @@ const lobbyMat = {
   glow: new THREE.MeshStandardMaterial({ color: 0xffe0b8, emissive: 0xffb877, emissiveIntensity: 2.4 }),
 };
 const LOBBY = { w: 8.8, z0: 5.2, z1: 10.6, h: 3.62 };
+const FLOOR_Y = [0, 4.6, 9.2];
 
 function buildLobby(y, z0, z1, h, frontOpen) {
   const g = new THREE.Group();
@@ -169,13 +176,49 @@ function buildLobby(y, z0, z1, h, frontOpen) {
 }
 
 const lobby0 = buildLobby(0, LOBBY.z0, LOBBY.z1, LOBBY.h, false);
-const lobby1 = buildLobby(4.6, CORRIDOR.zNear, LOBBY.z1, CORRIDOR.h, true);
+const lobby1 = buildLobby(FLOOR_Y[1], CORRIDOR.zNear, LOBBY.z1, CORRIDOR.h, true);
+const lobby2 = buildLobby(FLOOR_Y[2], CORRIDOR.zNear, LOBBY.z1, CORRIDOR.h, true);
 
 const lift = buildLift(scene);
 const yt = buildYouTubeFloor(scene, envRT.texture);
-yt.root.position.y = 4.6;
+yt.root.position.y = FLOOR_Y[1];
 yt.root.visible = false;
 yt.doors.forEach((d) => d.group.traverse((o) => { o.userData.doorIndex = d.index; }));
+
+/* ---- third floor: TikTok studio ---- */
+const TIKTOK_SPEC = {
+  id: 'tiktok', ar: 'تيك توك', en: 'TIKTOK', accent: 0xff5a7a,
+  status: 'working', focus: 'ريلز — هوك أول ثانية', progress: 38,
+};
+const ttPortal = new THREE.Group();
+ttPortal.position.set(0, FLOOR_Y[2], CORRIDOR.zNear);
+{
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: 0.32, metalness: 0.92 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x100e0d, roughness: 0.8 });
+  for (const sx of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.6, 0.14), gold);
+    post.position.set(sx * 1.12, 1.3, 0.02);
+    ttPortal.add(post);
+  }
+  const head = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.12, 0.14), gold);
+  head.position.set(0, 2.66, 0.02);
+  ttPortal.add(head);
+  const leaf = new THREE.Mesh(new THREE.PlaneGeometry(2.12, 2.6), dark);
+  leaf.position.set(0, 1.3, -0.02);
+  ttPortal.add(leaf);
+  const plateTex = makePlateTexture({ ar: 'تيك توك', en: 'TIKTOK · 7 أدوار', state: 'working', accent: '#ff5a7a' });
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.59), new THREE.MeshStandardMaterial({
+    map: plateTex, emissive: 0xffffff, emissiveMap: plateTex, emissiveIntensity: 0.85, transparent: true,
+  }));
+  plate.position.set(0, 2.15, 0.06);
+  ttPortal.add(plate);
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.03, 0.02),
+    new THREE.MeshStandardMaterial({ color: 0xff5a7a, emissive: 0xff5a7a, emissiveIntensity: 2.0 }));
+  lamp.position.set(0, 0.06, 0.06);
+  ttPortal.add(lamp);
+  ttPortal.traverse((o) => { o.userData.ttDoor = true; });
+  scene.add(ttPortal);
+}
 
 /* ------------------------------------------------------------------ */
 /*  floors                                                             */
@@ -188,7 +231,9 @@ function setFloorVisual(f) {
   lobby0.visible = f === 0;
   yt.root.visible = f === 1;
   lobby1.visible = f === 1;
-  lift.setY(f * 4.6);
+  lobby2.visible = f === 2;
+  ttPortal.visible = f === 2;
+  lift.setY(FLOOR_Y[f]);
   for (const c of characters) if (c.floorId === 0) c.group.visible = f === 0;
   for (const [, s] of plates) if (!s.userData.roomPlate) s.visible = f === 0;
   document.querySelectorAll('.floor-btn').forEach((b) => {
@@ -200,10 +245,17 @@ function setFloorVisual(f) {
 /*  camera poses                                                       */
 /* ------------------------------------------------------------------ */
 const P = {
-  filmWide: () => ({ pos: new THREE.Vector3(0, 2.35, 5.4), look: new THREE.Vector3(0, 1.15, -1.6), fov: 72 }),
+  filmWide: () => {
+    const wide = window.innerWidth / window.innerHeight > 1.15;
+    return wide
+      ? { pos: new THREE.Vector3(0, 1.95, 4.35), look: new THREE.Vector3(0, 1.15, -2.4), fov: 58 }
+      : { pos: new THREE.Vector3(0, 2.35, 5.4), look: new THREE.Vector3(0, 1.15, -1.6), fov: 72 };
+  },
   filmPush: () => ({ pos: new THREE.Vector3(-0.4, 1.85, 3.4), look: new THREE.Vector3(-0.2, 1.25, -1.4), fov: 62 }),
   filmLift: () => ({ pos: new THREE.Vector3(1.2, 1.62, 9.6), look: new THREE.Vector3(2.9, 1.45, 7.4), fov: 60 }),
-  ytLift: () => ({ pos: new THREE.Vector3(1.2, 6.22, 9.6), look: new THREE.Vector3(2.9, 6.05, 7.4), fov: 60 }),
+  ytLift: () => ({ pos: new THREE.Vector3(1.2, FLOOR_Y[1] + 1.62, 9.6), look: new THREE.Vector3(2.9, FLOOR_Y[1] + 1.45, 7.4), fov: 60 }),
+  ttLift: () => ({ pos: new THREE.Vector3(1.2, FLOOR_Y[2] + 1.62, 9.6), look: new THREE.Vector3(2.9, FLOOR_Y[2] + 1.45, 7.4), fov: 60 }),
+  ttWide: () => ({ pos: new THREE.Vector3(0, FLOOR_Y[2] + 1.55, 8.4), look: new THREE.Vector3(0, FLOOR_Y[2] + 1.5, 6.4), fov: 62 }),
   ytWide: () => ({ pos: new THREE.Vector3(0, 6.05, 8.9), look: new THREE.Vector3(0, 5.9, -4.0), fov: 70 }),
   ytWalk: () => ({ pos: new THREE.Vector3(0, 6.0, 1.0), look: new THREE.Vector3(0, 5.9, -6.0), fov: 72 }),
   room: () => ({ pos: new THREE.Vector3(80, 1.62, 3.5), look: new THREE.Vector3(80, 0.95, -2.3), fov: 74 }),
@@ -221,25 +273,27 @@ let trans = null;
 function goToFloor(target) {
   if (target === floor) return;
   const startFloor = floor;
-  const up = target > startFloor;
-  const startPose = () => (startFloor === 0 ? P.filmLift() : P.ytLift());
+  const y0 = FLOOR_Y[startFloor], y1 = FLOOR_Y[target];
+  const liftPose = (f) => (f === 0 ? P.filmLift() : f === 1 ? P.ytLift() : P.ttLift());
+  const startPose = () => liftPose(startFloor);
+  const widePose = (f) => (f === 0 ? P.filmWide() : f === 1 ? P.ytWide() : P.ttWide());
   const phases = [
     { d: 0.85, pose: startPose },
     { d: 0.45, pose: startPose, enter: () => lift.setDoors(1) },
-    { d: 1.55, pose: startPose, tick: (k) => lift.setY(up ? k * 4.6 : (1 - k) * 4.6) },
+    { d: 1.55, pose: startPose, tick: (k) => lift.setY(y0 + (y1 - y0) * k) },
     { d: 0.22, pose: startPose, enter: () => fadeEl.classList.add('is-on') },
     { d: 0.24, enter: () => {
         setFloorVisual(target);
         lift.setDoors(0);
-        setGoal(target === 0 ? P.filmLift() : P.ytLift());
+        setGoal(liftPose(target));
       } },
     { d: 0.35, enter: () => fadeEl.classList.remove('is-on') },
     { d: 0.45, enter: () => lift.setDoors(1) },
-    { d: 1.15, pose: () => (target === 0 ? P.filmWide() : P.ytWide()) },
+    { d: 1.15, pose: () => widePose(target) },
     { d: 0.4, enter: () => lift.setDoors(0) },
   ];
   trans = { phases, i: 0, t: 0 };
-  setProject(target === 0 ? PROJECT.film : PROJECT.channel);
+  setProject(target === 0 ? PROJECT.film : target === 1 ? PROJECT.channel : PROJECT.tiktok);
   closeRoomHeader();
 }
 
@@ -265,23 +319,57 @@ function updateTrans(dt) {
 /* ------------------------------------------------------------------ */
 let roomChars = [];
 let openRoomIndex = -1;
+let openKind = null;
+let ttGroup = null;
 
-function openRoomAt(i) {
-  if (openRoomIndex === i) return;
-  closeRoomAt(true);
+function clearRoom() {
+  for (const c of roomChars) scene.remove(c.group);
+  roomChars = [];
+  for (const role of [...YT_ROLES, ...TIKTOK_ROLES]) {
+    const sp = plates.get('room:' + role.id);
+    if (sp) { scene.remove(sp); plates.delete('room:' + role.id); }
+  }
+  if (openKind === 'yt') yt.closeRoom();
+  if (openKind === 'tt' && ttGroup) { yt.roomHost.remove(ttGroup); ttGroup = null; yt.roomHost.visible = false; }
+  openRoomIndex = -1;
+  openKind = null;
+  closeRoomHeader();
+}
+
+function enterRoom(kind, index) {
+  if (openKind === kind && openRoomIndex === index) return;
+  clearRoom();
   fadeEl.classList.add('is-on');
   setTimeout(() => {
-    const built = yt.openRoom(i);
-    const spec = yt.currentSpec;
+    let built, spec, roles, tasks, gates;
+    if (kind === 'yt') {
+      built = yt.openRoom(index); spec = yt.currentSpec;
+      roles = YT_ROLES; tasks = YT_ROLE_TASKS; gates = GATES;
+    } else {
+      spec = TIKTOK_SPEC;
+      built = buildRoomInterior(spec, yt.mat);
+      yt.roomHost.add(built.group);
+      yt.roomHost.visible = true;
+      ttGroup = built.group;
+      roles = TIKTOK_ROLES; tasks = TIKTOK_TASKS; gates = TIKTOK_GATES;
+    }
+    openKind = kind; openRoomIndex = index;
     const base = yt.roomHost.position;
+    const active = spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2;
     roomChars = [];
     built.desks.forEach((d, idx) => {
-      const role = YT_ROLES[idx % YT_ROLES.length];
+      const role = roles[idx % roles.length];
       const st = idx === 2 ? 'waiting' : 'working';
       const ch = createCharacter({ role: role.id, index: idx, status: st });
       ch.group.position.set(base.x + d.x, -0.44, base.z + d.z + 0.42);
       ch.group.rotation.y = Math.PI;
       ch.group.traverse((o) => { o.userData.roleId = role.id; o.userData.roomRole = true; });
+      ch.roleId = role.id;
+      ch.roleObj = role;
+      ch.roomTask = tasks[role.id] || '';
+      ch.roomStage = gates[active];
+      ch.roomName = spec.ar;
+      ch.roomFocus = spec.focus;
       scene.add(ch.group);
       roomChars.push(ch);
       const sprite = makePlateSprite({
@@ -293,14 +381,12 @@ function openRoomAt(i) {
       scene.add(sprite);
       plates.set('room:' + role.id, sprite);
     });
-    openRoomIndex = i;
     setGoal(P.room());
     showRoomHeader(spec);
     setProject({
-      badge: spec.ar, name: spec.focus, meta: spec.en,
-      progress: spec.progress,
-      active: spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2,
-      stages: GATES,
+      badge: spec.ar, name: spec.focus,
+      meta: kind === 'yt' ? spec.en : 'TIKTOK · 7 أدوار',
+      progress: spec.progress, active, stages: gates,
     });
     setTimeout(() => fadeEl.classList.remove('is-on'), 60);
   }, 200);
@@ -308,18 +394,11 @@ function openRoomAt(i) {
 
 function closeRoomAt(silent) {
   if (openRoomIndex < 0) return;
-  for (const c of roomChars) scene.remove(c.group);
-  roomChars = [];
-  for (const role of YT_ROLES) {
-    const s = plates.get('room:' + role.id);
-    if (s) { scene.remove(s); plates.delete('room:' + role.id); }
-  }
-  yt.closeRoom();
-  openRoomIndex = -1;
-  closeRoomHeader();
+  const wasKind = openKind;
+  clearRoom();
   if (!silent) {
-    setGoal(P.ytWide());
-    setProject(PROJECT.channel);
+    setGoal(wasKind === 'tt' ? P.ttWide() : P.ytWide());
+    setProject(wasKind === 'tt' ? PROJECT.tiktok : PROJECT.channel);
   }
 }
 
@@ -331,7 +410,8 @@ function showRoomHeader(spec) {
   const gates = $('#roomGates');
   gates.innerHTML = '';
   const active = spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2;
-  GATES.forEach((g, i) => {
+  const list = spec.id === 'tiktok' ? TIKTOK_GATES : GATES;
+  list.forEach((g, i) => {
     const el = document.createElement('span');
     el.className = 'gate' + (i < active ? ' is-done' : i === active ? ' is-active' : '');
     el.textContent = g;
@@ -384,15 +464,15 @@ function selectEmployee(id) {
   showSheet({ ar: ROLES[id]?.ar || id, ...emp });
 }
 function selectRoomRole(roleId) {
-  const role = YT_ROLES.find((r) => r.id === roleId);
-  const spec = yt.currentSpec;
-  if (!role || !spec) return;
-  const active = spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2;
+  const ch = roomChars.find((c) => c.roleId === roleId);
+  const role = ch ? ch.roleObj : ([...YT_ROLES, ...TIKTOK_ROLES].find((r) => r.id === roleId));
+  if (!role) return;
   showSheet({
     ar: role.ar, en: role.en,
-    status: 'working', stateAr: 'يعمل الآن',
-    activity: YT_ROLE_TASKS[role.id] || '',
-    task: spec.focus, stage: GATES[active],
+    status: ch && ch.status === 'waiting' ? 'waiting' : 'working',
+    stateAr: ch && ch.status === 'waiting' ? 'مستني موافقتك' : 'يعمل الآن',
+    activity: ch ? ch.roomTask : '',
+    task: ch ? ch.roomFocus : '', stage: ch ? ch.roomStage : '',
     icon: '<path d="M4 4h16v16H4V4Zm2 2v9l4-4 3 3 3-4 2 2V6H6Z"/>',
   });
 }
@@ -417,6 +497,7 @@ function pick(cx, cy) {
       if (u.roomRole && u.roleId) return { type: 'role', id: u.roleId };
       if (u.employeeId) return { type: 'emp', id: u.employeeId };
       if (floor === 1 && u.doorIndex !== undefined && openRoomIndex < 0) return { type: 'door', id: u.doorIndex };
+      if (floor === 2 && u.ttDoor) return { type: 'ttdoor', id: 0 };
       o = o.parent;
     }
   }
@@ -434,7 +515,8 @@ canvas.addEventListener('pointerup', (e) => {
   if (!hit) { closeSheet(); return; }
   if (hit.type === 'emp') selectEmployee(hit.id);
   else if (hit.type === 'role') selectRoomRole(hit.id);
-  else if (hit.type === 'door') openRoomAt(hit.id);
+  else if (hit.type === 'door') enterRoom('yt', hit.id);
+  else if (hit.type === 'ttdoor') enterRoom('tt', 0);
 });
 
 /* ------------------------------------------------------------------ */
@@ -462,16 +544,18 @@ function updatePlates() {
   for (const [key, sprite] of plates) {
     if (!sprite.visible) continue;
     let anchor = null;
+    let ch = null;
     if (key.startsWith('room:')) {
       const roleId = key.slice(5);
-      const ch = roomChars.find((c) => c.group.userData.roleId === roleId);
+      ch = roomChars.find((c) => c.group.userData.roleId === roleId);
       if (ch) anchor = ch.headAnchor();
     } else {
-      const ch = characters.find((c) => c.employeeId === key);
+      ch = characters.find((c) => c.employeeId === key);
       if (ch) anchor = ch.headAnchor();
     }
     if (!anchor) continue;
     sprite.position.copy(anchor);
+    if (ch && ch.plateLift) sprite.position.y += ch.plateLift;
     const d = anchor.distanceTo(camera.position);
     const k = THREE.MathUtils.clamp(d / 4.2, 1, 2.3);
     sprite.scale.set(0.82 * k, 0.256 * k, 1);
@@ -518,7 +602,7 @@ const SCRIPT = [
   { t: 4.6, fn: () => { setGoal(P.filmLift()); goToFloor(1); } },
   { t: 10.2, fn: () => setGoal(P.ytWide()) },
   { t: 11.4, fn: () => setGoal(P.ytWalk()) },
-  { t: 13.0, fn: () => openRoomAt(0) },
+  { t: 13.0, fn: () => enterRoom('yt', 0) },
 ];
 let scriptT = -1;
 let scriptIdx = 0;
@@ -588,7 +672,8 @@ window.__app = {
     renderer.render(scene, camera);
   },
   goFloor(f) { goToFloor(f); },
-  openRoom(i) { openRoomAt(i); },
+  openRoom(i) { enterRoom('yt', i); },
+  openTikTok() { enterRoom('tt', 0); },
   closeRoom() { closeRoomAt(false); },
   select: selectEmployee,
   setFloorVisual,

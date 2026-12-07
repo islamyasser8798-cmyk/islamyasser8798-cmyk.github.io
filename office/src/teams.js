@@ -73,3 +73,25 @@ export const YT_ROLE_TASKS = {
   artist: 'بيجهّز صورة مرجعية لكل مشهد',
   audio: 'بيظبط الفويس أوفر والإيقاع',
 };
+
+export const TIKTOK_ROLES = [
+  { id: 'showrunner', ar: 'المحرر الأول', en: 'Showrunner' },
+  { id: 'trends', ar: 'باحث الترندات والحقائق', en: 'Trends & Facts' },
+  { id: 'writer', ar: 'كاتب الهوك والسكريبت', en: 'Hook & Script Writer' },
+  { id: 'packaging', ar: 'خبير التغليف', en: 'Packaging Expert' },
+  { id: 'prompt', ar: 'مدير البرومبتات', en: 'Prompt Manager' },
+  { id: 'artist', ar: 'مصمم الصور المرجعية', en: 'Reference Artist' },
+  { id: 'audio', ar: 'مخرج الصوت والمونتاج', en: 'Audio & Edit Director' },
+];
+
+export const TIKTOK_GATES = ['الفكرة والهوك', 'السكريبت والمونتاج', 'الباكدج الكامل'];
+
+export const TIKTOK_TASKS = {
+  showrunner: 'بيختار الزاوية وبيمسك بوابات الموافقة',
+  trends: 'بيرصد الترندات ويقيّم ملاءمتها للقناة',
+  writer: 'بيكتب هوك أول ثانية وسكريبت مضغوط',
+  packaging: 'بيجرّب كابشن وهاشتاجات ونص غلاف',
+  prompt: 'برومبت لكل مشهد 5-10 ثواني + ورقة الثبات',
+  artist: 'صورة 9:16 لكل مشهد مع المساحة الآمنة',
+  audio: 'فويس أوفر وموسيقى مرخّصة وتقطيع',
+};

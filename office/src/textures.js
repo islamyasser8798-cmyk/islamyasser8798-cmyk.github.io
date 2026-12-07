@@ -363,23 +363,48 @@ export function envTexture() {
 export function windowTexture() {
   const W = 512, H = 512;
   const c = cvs(W, H), g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0b1622');
-  grad.addColorStop(0.5, '#12222f');
-  grad.addColorStop(1, '#070d13');
-  g.fillStyle = grad;
+  // night sky
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#0a1420');
+  sky.addColorStop(0.55, '#122231');
+  sky.addColorStop(1, '#1b2a33');
+  g.fillStyle = sky;
   g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 160; i++) {
-    const x = rnd() * W, y = rnd() * H;
-    const r = 2 + rnd() * 7;
-    const rg = g.createRadialGradient(x, y, 0, x, y, r);
-    const hue = rnd() > 0.5 ? '255,205,140' : '170,210,255';
-    rg.addColorStop(0, `rgba(${hue},${0.25 + rnd() * 0.5})`);
-    rg.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = rg;
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
+  // moon glow
+  const mg = g.createRadialGradient(410, 60, 0, 410, 60, 130);
+  mg.addColorStop(0, 'rgba(220,235,255,0.28)');
+  mg.addColorStop(1, 'rgba(220,235,255,0)');
+  g.fillStyle = mg;
+  g.fillRect(0, 0, W, H);
+  // city blocks: silhouettes with lit windows
+  let x = -20;
+  while (x < W + 40) {
+    const bw = 26 + rnd() * 54;
+    const bh = 120 + rnd() * 230;
+    const top = H - bh;
+    const shade = 12 + Math.floor(rnd() * 14);
+    g.fillStyle = `rgb(${shade},${shade + 6},${shade + 12})`;
+    g.fillRect(x, top, bw, bh);
+    // windows grid
+    const cols = Math.max(2, Math.floor((bw - 8) / 11));
+    const rows = Math.max(3, Math.floor((bh - 12) / 13));
+    for (let r = 0; r < rows; r++) {
+      for (let cc = 0; cc < cols; cc++) {
+        if (rnd() > 0.42) continue;
+        const warm = rnd() > 0.35;
+        g.fillStyle = warm
+          ? `rgba(255,206,140,${0.35 + rnd() * 0.55})`
+          : `rgba(178,214,255,${0.25 + rnd() * 0.45})`;
+        g.fillRect(x + 5 + cc * 11, top + 9 + r * 13, 5, 6);
+      }
+    }
+    x += bw + 4 + rnd() * 10;
   }
+  // faint ground haze
+  const haze = g.createLinearGradient(0, H - 90, 0, H);
+  haze.addColorStop(0, 'rgba(255,170,110,0)');
+  haze.addColorStop(1, 'rgba(255,170,110,0.16)');
+  g.fillStyle = haze;
+  g.fillRect(0, H - 90, W, 90);
   return tex(c, { repeat: [1, 1] });
 }

@@ -5,7 +5,7 @@ import * as THREE from '../vendor/three.module.js';
 export const LIFT = {
   x: 2.9, z: 7.0,
   w: 1.85, d: 1.7, h: 2.35,
-  y: [0, 4.6],
+  y: [0, 4.6, 9.2],
 };
 
 export function buildLift(scene) {
@@ -24,7 +24,7 @@ export function buildLift(scene) {
   const W = LIFT.w, D = LIFT.d, H = LIFT.h;
 
   // shaft: back wall + side walls from y=-0.2 to 8.4
-  const shaftH = 8.6;
+  const shaftH = 12.0;
   const back = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.2, shaftH), panel);
   back.position.set(0, shaftH / 2, -D / 2 - 0.02);
   g.add(back);
