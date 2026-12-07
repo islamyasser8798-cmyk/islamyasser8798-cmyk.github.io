@@ -1,5 +1,5 @@
 /* Islam Yasser office — offline cache */
-const CACHE = 'iy-office-v4';
+const CACHE = 'iy-office-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const ASSETS = [
   './src/lift.js',
   './src/plates.js',
   './src/data.js',
+  './src/ui.js',
   './assets/fonts/cairo-arabic.woff2',
   './assets/fonts/cairo-latin.woff2',
   './assets/icons/icon-192.png',

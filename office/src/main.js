@@ -7,6 +7,7 @@ import { buildLift, LIFT } from './lift.js';
 import { makePlateSprite, makePlateTexture } from './plates.js';
 import { YT_ROLES, GATES, YT_ROLE_TASKS, TIKTOK_ROLES, TIKTOK_GATES, TIKTOK_TASKS } from './teams.js';
 import { loadStudio, getStudio, firstProjectFor } from './data.js';
+import { initShell } from './ui.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -746,6 +747,10 @@ async function boot() {
   await document.fonts.ready;
   const studio = await loadStudio();
   applyStudio(studio);
+  initShell(studio, {
+    onProject: (p) => focusProject(p, false),
+    onOutput: (o) => showSheet(o),
+  });
   bar.style.width = '70%';
   resize();
   setFloorVisual(0);
