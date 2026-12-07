@@ -1,5 +1,5 @@
 /* Islam Yasser office — offline cache */
-const CACHE = 'iy-office-v11';
+const CACHE = 'iy-office-v12';
 const ASSETS = [
   './',
   './index.html',

@@ -603,6 +603,11 @@ body.no-blur .grain { display: none; }
   .approve { font-size: 10px; padding: 6px 10px; }
   .floor-btn { font-size: 9.5px; padding: 5px 7px 5px 6px; gap: 4px; }
   .floor-btn .floor-name { max-width: 68px; overflow: hidden; text-overflow: ellipsis; }
+  .floors { min-width: 0; overflow-x: auto; justify-content: center; scrollbar-width: none; }
+  .floors::-webkit-scrollbar { display: none; }
+  .floor-btn { flex: 0 0 auto; }
+  .floor-btn:not(.is-active) .floor-name { display: none; }
+  .floor-btn:not(.is-active) { padding: 5px 7px; }
   .room-gates { display: none; }
 }
 
