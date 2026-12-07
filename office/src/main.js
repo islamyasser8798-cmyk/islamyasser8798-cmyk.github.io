@@ -6,6 +6,7 @@ import { buildYouTubeFloor, buildRoomInterior, CORRIDOR } from './youtubeFloor.j
 import { buildLift, LIFT } from './lift.js';
 import { makePlateSprite, makePlateTexture } from './plates.js';
 import { YT_ROLES, GATES, YT_ROLE_TASKS, TIKTOK_ROLES, TIKTOK_GATES, TIKTOK_TASKS } from './teams.js';
+import { loadStudio, getStudio, firstProjectFor } from './data.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -218,6 +219,109 @@ ttPortal.position.set(0, FLOOR_Y[2], CORRIDOR.zNear);
   ttPortal.add(lamp);
   ttPortal.traverse((o) => { o.userData.ttDoor = true; });
   scene.add(ttPortal);
+}
+
+/* ------------------------------------------------------------------ */
+/*  data layer: everything shown comes from data/studio.json           */
+/* ------------------------------------------------------------------ */
+function setPlate(key, opts) {
+  const old = plates.get(key);
+  const ud = old ? { ...old.userData } : {};
+  if (old) {
+    scene.remove(old);
+    if (old.material.map) old.material.map.dispose();
+    old.material.dispose();
+  }
+  const sprite = makePlateSprite(opts);
+  sprite.userData = ud;
+  scene.add(sprite);
+  plates.set(key, sprite);
+  return sprite;
+}
+
+function applyStudio(studio) {
+  const film = firstProjectFor('film');
+  if (film) {
+    PROJECT.film = {
+      badge: film.kind || 'مشروع',
+      name: film.name,
+      meta: `${film.scenes || 0} مشاهد`,
+      progress: film.progress || 0,
+      active: film.stage_index || 0,
+      stages: film.stages || PROJECT.film.stages,
+    };
+    for (const desk of DESKS) {
+      const r = (film.roles || {})[desk.id] || {};
+      const st = r.state === 'waiting' ? 'waiting' : r.state === 'done' ? 'idle' : 'working';
+      setPlate(desk.id, {
+        ar: ROLES[desk.id]?.ar || desk.id,
+        en: ROLES[desk.id]?.en || '',
+        state: st, accent: '#d9b26a', task: r.task || '',
+      });
+    }
+  }
+  const ytP = firstProjectFor('youtube');
+  if (ytP) PROJECT.channel = {
+    badge: ytP.kind || 'يوتيوب', name: ytP.name, meta: `${ytP.scenes || 0} مشاهد`,
+    progress: ytP.progress || 0, active: ytP.stage_index || 0, stages: ytP.stages || PROJECT.channel.stages,
+  };
+  const ttP = firstProjectFor('tiktok');
+  if (ttP) PROJECT.tiktok = {
+    badge: ttP.kind || 'تيك توك', name: ttP.name, meta: `${ttP.scenes || 0} مشاهد`,
+    progress: ttP.progress || 0, active: ttP.stage_index || 0, stages: ttP.stages || PROJECT.tiktok.stages,
+  };
+  setProject(PROJECT.film);
+  renderStrip(studio);
+}
+
+function renderStrip(studio) {
+  const el = $('#projects');
+  if (!el) return;
+  const list = studio.projects || [];
+  const ap = (studio.approvals || []).length;
+  el.innerHTML = '';
+  const badge = document.createElement('button');
+  badge.type = 'button';
+  badge.className = 'approve' + (ap ? ' is-on' : '');
+  badge.innerHTML = `<span class="adot"></span><span>${ap ? `${ap} مستني موافقتك` : 'مفيش حاجة مستنية موافقة'}</span>`;
+  badge.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const a = (studio.approvals || [])[0];
+    if (!a) return;
+    const p = list.find((x) => x.id === a.project_id);
+    if (p) focusProject(p, true);
+  });
+  el.appendChild(badge);
+  for (const p of list) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'pchip' + (p.status === 'waiting' ? ' is-waiting' : '');
+    chip.innerHTML = `<span class="pchip-name">${p.name}</span>`
+      + `<span class="pchip-stage">${p.stage}</span>`
+      + `<span class="pchip-bar"><i style="width:${Math.max(4, p.progress || 0)}%"></i></span>`;
+    chip.addEventListener('click', (e) => { e.stopPropagation(); focusProject(p, false); });
+    el.appendChild(chip);
+  }
+}
+
+function focusProject(p, showPanel) {
+  const f = p.floor === 'film' ? 0 : p.floor === 'youtube' ? 1 : 2;
+  if (f !== floor) goToFloor(f);
+  setProject({
+    badge: p.kind, name: p.name, meta: `${p.scenes || 0} مشاهد`,
+    progress: p.progress || 0, active: p.stage_index || 0, stages: p.stages || [],
+  });
+  if (showPanel) {
+    const a = (getStudio().approvals || []).find((x) => x.project_id === p.id);
+    showSheet({
+      ar: p.name, en: p.kind || '',
+      status: 'waiting', stateAr: 'مستني موافقتك',
+      activity: a ? a.label : (p.summary || ''),
+      task: p.stage || '', stage: `${p.progress || 0}%`,
+      output: p.summary || '',
+      icon: '<path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2Z"/>',
+    });
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -445,24 +549,41 @@ setProject(PROJECT.film);
 /* ------------------------------------------------------------------ */
 const sheet = $('#sheet');
 function showSheet(o) {
-  $('#sheetIcon').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">${o.icon}</svg>`;
+  $('#sheetIcon').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">${o.icon || ''}</svg>`;
   $('#sheetName').textContent = o.ar;
   const st = $('#sheetStatus');
   st.textContent = o.stateAr;
   st.dataset.state = o.status;
-  $('#sheetActivity').textContent = o.activity;
-  $('#sheetTask').textContent = o.task;
-  $('#sheetStage').textContent = o.stage;
+  $('#sheetActivity').textContent = o.activity || '';
+  $('#sheetTask').textContent = o.task || '—';
+  $('#sheetStage').textContent = o.stage || '—';
+  const out = $('#sheetOutput');
+  if (out) {
+    out.textContent = o.output || '';
+    out.hidden = !o.output;
+  }
   sheet.hidden = false;
 }
 function closeSheet() { sheet.hidden = true; }
 $('#sheetClose').addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
 
 function selectEmployee(id) {
-  const emp = EMPLOYEES[id];
-  if (!emp) return;
-  showSheet({ ar: ROLES[id]?.ar || id, ...emp });
+  const p = firstProjectFor('film');
+  const r = p && p.roles ? p.roles[id] : null;
+  const st = r ? (r.state === 'waiting' ? 'waiting' : r.state === 'done' ? 'idle' : 'working') : 'working';
+  showSheet({
+    ar: ROLES[id]?.ar || id,
+    en: ROLES[id]?.en || '',
+    status: st,
+    stateAr: st === 'waiting' ? 'مستني موافقتك' : st === 'idle' ? 'خلص الشغل' : 'يعمل الآن',
+    activity: r ? r.task : '',
+    task: p ? p.name : '—',
+    stage: p ? p.stage : '—',
+    output: r ? r.output : '',
+    icon: EMPLOYEES[id] ? EMPLOYEES[id].icon : '',
+  });
 }
+
 function selectRoomRole(roleId) {
   const ch = roomChars.find((c) => c.roleId === roleId);
   const role = ch ? ch.roleObj : ([...YT_ROLES, ...TIKTOK_ROLES].find((r) => r.id === roleId));
@@ -623,6 +744,8 @@ async function boot() {
   const bar = $('#loaderBar');
   await document.fonts.load('800 40px Cairo').catch(() => {});
   await document.fonts.ready;
+  const studio = await loadStudio();
+  applyStudio(studio);
   bar.style.width = '70%';
   resize();
   setFloorVisual(0);
@@ -676,6 +799,7 @@ window.__app = {
   openTikTok() { enterRoom('tt', 0); },
   closeRoom() { closeRoomAt(false); },
   select: selectEmployee,
+  get studio() { return getStudio(); },
   setFloorVisual,
   camera, scene, characters,
   get floor() { return floor; },

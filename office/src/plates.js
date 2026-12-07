@@ -14,8 +14,8 @@ function roundRect(g, x, y, w, h, r) {
   g.closePath();
 }
 
-export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a' }) {
-  const W = 640, H = 200;
+export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a', task = '' }) {
+  const W = 640, H = task ? 262 : 200;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -49,12 +49,22 @@ export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a'
   g.textAlign = 'right';
   g.textBaseline = 'middle';
   g.fillStyle = '#f8f2e7';
-  g.font = '800 62px Cairo, sans-serif';
-  g.fillText(ar, W - 34, H * 0.42);
+  g.font = '800 58px Cairo, sans-serif';
+  g.fillText(ar, W - 34, H * (task ? 0.30 : 0.42));
 
   g.fillStyle = 'rgba(196,164,110,0.95)';
-  g.font = '600 26px Cairo, sans-serif';
-  g.fillText(en, W - 34, H * 0.74);
+  g.font = '600 24px Cairo, sans-serif';
+  g.fillText(en, W - 34, H * (task ? 0.52 : 0.74));
+
+  if (task) {
+    const col = state === 'waiting' ? '#f0b24b' : state === 'idle' ? '#9f978c' : '#cfe6d6';
+    g.fillStyle = col;
+    g.font = '700 27px Cairo, sans-serif';
+    let line = task;
+    while (g.measureText(line).width > W - 110 && line.length > 6) line = line.slice(0, -1);
+    if (line !== task) line = line.slice(0, -1) + '…';
+    g.fillText(line, W - 34, H * 0.78);
+  }
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -69,7 +79,8 @@ export function makePlateSprite(opts) {
     sizeAttenuation: true, toneMapped: false,
   });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(0.86, 0.269, 1);
+  const ratio = opts && opts.task ? 262 / 640 : 200 / 640;
+  sprite.scale.set(0.92, 0.92 * ratio, 1);
   sprite.renderOrder = 10;
   sprite.center.set(0.5, 0);
   return sprite;

@@ -1,10 +1,11 @@
 /* Islam Yasser office — offline cache */
-const CACHE = 'iy-office-v3';
+const CACHE = 'iy-office-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './manifest.webmanifest',
+  './data/studio.json',
   './vendor/three.module.js',
   './src/main.js',
   './src/room.js',
@@ -14,6 +15,7 @@ const ASSETS = [
   './src/youtubeFloor.js',
   './src/lift.js',
   './src/plates.js',
+  './src/data.js',
   './assets/fonts/cairo-arabic.woff2',
   './assets/fonts/cairo-latin.woff2',
   './assets/icons/icon-192.png',
