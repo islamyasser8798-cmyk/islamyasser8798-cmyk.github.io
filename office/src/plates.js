@@ -14,7 +14,7 @@ function roundRect(g, x, y, w, h, r) {
   g.closePath();
 }
 
-export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a', task = '' }) {
+export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a', task = '', compact = false }) {
   const W = 640, H = task ? 262 : 200;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
@@ -49,12 +49,32 @@ export function makePlateTexture({ ar, en, state = 'working', accent = '#d9b26a'
   g.textAlign = 'right';
   g.textBaseline = 'middle';
   g.fillStyle = '#f8f2e7';
-  g.font = '800 58px Cairo, sans-serif';
-  g.fillText(ar, W - 34, H * (task ? 0.30 : 0.42));
+  if (compact) {
+    const words = String(ar).trim().split(/\s+/);
+    let name = words.join(' ');
+    let size = 84;
+    g.font = `800 ${size}px Cairo, sans-serif`;
+    while (g.measureText(name).width > W - 116 && size > 62) {
+      size -= 4;
+      g.font = `800 ${size}px Cairo, sans-serif`;
+    }
+    while (g.measureText(name).width > W - 116 && words.length > 1) {
+      words.pop();
+      name = words.join(' ');
+      while (g.measureText(name).width > W - 116 && size > 52) {
+        size -= 4;
+        g.font = `800 ${size}px Cairo, sans-serif`;
+      }
+    }
+    g.fillText(name, W - 30, H * 0.5);
+  } else {
+    g.font = '800 58px Cairo, sans-serif';
+    g.fillText(ar, W - 34, H * (task ? 0.30 : 0.42));
 
-  g.fillStyle = 'rgba(196,164,110,0.95)';
-  g.font = '600 24px Cairo, sans-serif';
-  g.fillText(en, W - 34, H * (task ? 0.52 : 0.74));
+    g.fillStyle = 'rgba(196,164,110,0.95)';
+    g.font = '600 24px Cairo, sans-serif';
+    g.fillText(en, W - 34, H * (task ? 0.52 : 0.74));
+  }
 
   if (task) {
     const col = state === 'waiting' ? '#f0b24b' : state === 'idle' ? '#9f978c' : '#cfe6d6';
@@ -80,7 +100,7 @@ export function makePlateSprite(opts) {
   });
   const sprite = new THREE.Sprite(mat);
   const ratio = opts && opts.task ? 262 / 640 : 200 / 640;
-  sprite.scale.set(0.92, 0.92 * ratio, 1);
+  sprite.scale.set(opts && opts.compact ? 1.28 : 0.92, (opts && opts.compact ? 1.28 : 0.92) * ratio, 1);
   sprite.renderOrder = 10;
   sprite.center.set(0.5, 0);
   return sprite;

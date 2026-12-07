@@ -14,7 +14,6 @@ const params = new URLSearchParams(location.search);
 const CAPTURE = params.get('capture') === '1';
 if (CAPTURE) document.body.classList.add('no-blur');
 const FAST = params.get('fast') === '1';
-const TOUR_MODE = params.get('tour') === '1';
 
 /* ------------------------------------------------------------------ */
 /*  data                                                               */
@@ -189,6 +188,7 @@ yt.doors.forEach((d) => d.group.traverse((o) => { o.userData.doorIndex = d.index
 
 /* ---- third floor: TikTok studio ---- */
 const TIKTOK_SPEC = {
+  twoBank: true,
   id: 'tiktok', ar: 'تيك توك', en: 'TIKTOK', accent: 0xff5a7a,
   status: 'working', focus: 'ريلز — هوك أول ثانية', progress: 38,
 };
@@ -205,9 +205,20 @@ ttPortal.position.set(0, FLOOR_Y[2], CORRIDOR.zNear);
   const head = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.12, 0.14), gold);
   head.position.set(0, 2.66, 0.02);
   ttPortal.add(head);
-  const leaf = new THREE.Mesh(new THREE.PlaneGeometry(2.12, 2.6), dark);
+  const leafGeo = new THREE.PlaneGeometry(2.12, 2.6);
+  leafGeo.translate(1.06, 0, 0);
+  const leaf = new THREE.Mesh(leafGeo, dark);
   leaf.position.set(0, 1.3, -0.02);
+  leaf.rotation.y = 0.0;
   ttPortal.add(leaf);
+  const inner = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.56),
+    new THREE.MeshBasicMaterial({ color: 0x4a1b28 }));
+  inner.position.set(0, 1.3, -0.12);
+  ttPortal.add(inner);
+  const innerGlow = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 0.02),
+    new THREE.MeshBasicMaterial({ color: 0xff7d95 }));
+  innerGlow.position.set(0.62, 1.25, -0.10);
+  ttPortal.add(innerGlow);
   const plateTex = makePlateTexture({ ar: 'تيك توك', en: 'TIKTOK · 7 أدوار', state: 'working', accent: '#ff5a7a' });
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.59), new THREE.MeshStandardMaterial({
     map: plateTex, emissive: 0xffffff, emissiveMap: plateTex, emissiveIntensity: 0.85, transparent: true,
@@ -218,6 +229,18 @@ ttPortal.position.set(0, FLOOR_Y[2], CORRIDOR.zNear);
     new THREE.MeshStandardMaterial({ color: 0xff5a7a, emissive: 0xff5a7a, emissiveIntensity: 2.0 }));
   lamp.position.set(0, 0.06, 0.06);
   ttPortal.add(lamp);
+  const glowMat = new THREE.MeshStandardMaterial({ color: 0xff5a7a, emissive: 0xff5a7a, emissiveIntensity: 1.6, roughness: 0.5 });
+  const apron = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.02, 0.07), glowMat);
+  apron.position.set(0, 0.012, 1.9);
+  ttPortal.add(apron);
+  for (const sx of [-1, 1]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 3.4), glowMat);
+    rail.position.set(sx * 3.1, 0.012, 1.1);
+    ttPortal.add(rail);
+  }
+  const ttLamp = new THREE.PointLight(0xff6a86, 9, 9, 2);
+  ttLamp.position.set(0, 2.45, 2.6);
+  ttPortal.add(ttLamp);
   ttPortal.traverse((o) => { o.userData.ttDoor = true; });
   scene.add(ttPortal);
 }
@@ -369,7 +392,8 @@ const P = {
   filmLift: () => ({ pos: new THREE.Vector3(1.2, 1.62, 9.6), look: new THREE.Vector3(2.9, 1.45, 7.4), fov: 60 }),
   ytLift: () => ({ pos: new THREE.Vector3(1.2, FLOOR_Y[1] + 1.62, 9.6), look: new THREE.Vector3(2.9, FLOOR_Y[1] + 1.45, 7.4), fov: 60 }),
   ttLift: () => ({ pos: new THREE.Vector3(1.2, FLOOR_Y[2] + 1.62, 9.6), look: new THREE.Vector3(2.9, FLOOR_Y[2] + 1.45, 7.4), fov: 60 }),
-  ttWide: () => ({ pos: new THREE.Vector3(0, FLOOR_Y[2] + 1.55, 8.4), look: new THREE.Vector3(0, FLOOR_Y[2] + 1.5, 6.4), fov: 62 }),
+  ttWide: () => ({ pos: new THREE.Vector3(0.0, FLOOR_Y[2] + 1.72, 10.3), look: new THREE.Vector3(0.0, FLOOR_Y[2] + 1.45, 6.4), fov: 74 }),
+  ttRoom: () => ({ pos: new THREE.Vector3(80, 2.05, 6.9), look: new THREE.Vector3(80, 1.35, -0.9), fov: 74 }),
   ytWide: () => ({ pos: new THREE.Vector3(0, 6.05, 8.9), look: new THREE.Vector3(0, 5.9, -4.0), fov: 70 }),
   ytWalk: () => ({ pos: new THREE.Vector3(0, 6.0, 1.0), look: new THREE.Vector3(0, 5.9, -6.0), fov: 72 }),
   room: () => ({ pos: new THREE.Vector3(80, 1.62, 3.5), look: new THREE.Vector3(80, 0.95, -2.3), fov: 74 }),
@@ -386,6 +410,7 @@ let trans = null;
 
 function goToFloor(target) {
   if (target === floor) return;
+  if (openKind) closeRoomAt(true);
   const startFloor = floor;
   const y0 = FLOOR_Y[startFloor], y1 = FLOOR_Y[target];
   const liftPose = (f) => (f === 0 ? P.filmLift() : f === 1 ? P.ytLift() : P.ttLift());
@@ -405,6 +430,7 @@ function goToFloor(target) {
     { d: 0.45, enter: () => lift.setDoors(1) },
     { d: 1.15, pose: () => widePose(target) },
     { d: 0.4, enter: () => lift.setDoors(0) },
+    { d: 0.01, enter: () => { if (target === 2) enterRoom('tt', 0, { wide: true }); } },
   ];
   trans = { phases, i: 0, t: 0 };
   setProject(target === 0 ? PROJECT.film : target === 1 ? PROJECT.channel : PROJECT.tiktok);
@@ -450,7 +476,7 @@ function clearRoom() {
   closeRoomHeader();
 }
 
-function enterRoom(kind, index) {
+function enterRoom(kind, index, opts) {
   if (openKind === kind && openRoomIndex === index) return;
   clearRoom();
   fadeEl.classList.add('is-on');
@@ -475,8 +501,9 @@ function enterRoom(kind, index) {
       const role = roles[idx % roles.length];
       const st = idx === 2 ? 'waiting' : 'working';
       const ch = createCharacter({ role: role.id, index: idx, status: st });
-      ch.group.position.set(base.x + d.x, -0.44, base.z + d.z + 0.42);
-      ch.group.rotation.y = Math.PI;
+      const drot = d.rot || 0;
+      ch.group.position.set(base.x + d.x + Math.sin(drot) * 0.42, -0.44, base.z + d.z + Math.cos(drot) * 0.42);
+      ch.group.rotation.y = Math.PI + drot;
       ch.group.traverse((o) => { o.userData.roleId = role.id; o.userData.roomRole = true; });
       ch.roleId = role.id;
       ch.roleObj = role;
@@ -489,13 +516,29 @@ function enterRoom(kind, index) {
       const sprite = makePlateSprite({
         ar: role.ar, en: role.en, state: st,
         accent: '#' + spec.accent.toString(16).padStart(6, '0'),
+        compact: kind === 'tt',
       });
       sprite.userData.roomPlate = true;
+      sprite.position.y += 0.18;
       sprite.userData.roleId = role.id;
       scene.add(sprite);
       plates.set('room:' + role.id, sprite);
     });
-    setGoal(P.room());
+    if (kind === 'tt') {
+      const order = roomChars.slice().sort((a, b) => a.group.position.x - b.group.position.x);
+      const rows = [0.115, 0.053, -0.009];
+      const cols3 = [-0.202, 0, 0.202];
+      const cols2 = [-0.101, 0.101];
+      const DZ = 7.2;
+      order.forEach((c, i) => {
+        const sp = plates.get('room:' + c.roleId);
+        if (!sp) return;
+        const row = i < 3 ? 0 : i < 5 ? 1 : 2;
+        const u = row === 0 ? cols3[i] : cols2[i - (row === 1 ? 3 : 5)];
+        sp.userData.grid = { u, v: rows[row], dz: DZ };
+      });
+    }
+    setGoal(opts && opts.wide ? P.ttRoom() : P.room());
     showRoomHeader(spec);
     setProject({
       badge: spec.ar, name: spec.focus,
@@ -690,7 +733,25 @@ function updatePlates() {
     if (ch && ch.plateLift) sprite.position.y += ch.plateLift;
     const d = anchor.distanceTo(camera.position);
     const k = THREE.MathUtils.clamp(d / 4.2, 1, 2.3);
-    sprite.scale.set(0.82 * k, 0.256 * k, 1);
+    const roomPlate = key.startsWith('room:');
+    if (roomPlate) {
+      const g = sprite.userData.grid;
+      if (g) {
+        const fwd = new THREE.Vector3();
+        camera.getWorldDirection(fwd);
+        const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
+        const upv = new THREE.Vector3().crossVectors(right, fwd).normalize();
+        sprite.position.copy(camera.position)
+          .addScaledVector(fwd, g.dz)
+          .addScaledVector(right, g.u * g.dz)
+          .addScaledVector(upv, g.v * g.dz);
+        sprite.scale.set(0.196 * g.dz, 0.061 * g.dz, 1);
+      } else {
+        sprite.scale.set(sprite.userData.w || 1.08, sprite.userData.h || 0.34, 1);
+      }
+    } else {
+      sprite.scale.set(0.82 * k, 0.256 * k, 1);
+    }
   }
 }
 
@@ -747,10 +808,24 @@ const SCRIPT3 = [
   { t: 19.0, fn: () => setGoal(P.ttWide()) },
   { t: 19.8, fn: () => enterRoom('tt', 0) },
 ];
+const SCRIPT4 = [
+  { t: 0.0, fn: () => { setFloorVisual(0); setGoal(P.filmWide()); setProject(PROJECT.film); } },
+  { t: 1.6, fn: () => setGoal(P.filmPush()) },
+  { t: 2.8, fn: () => { setGoal(P.filmLift()); goToFloor(1); } },
+  { t: 5.4, fn: () => setGoal(P.ytWide()) },
+  { t: 6.4, fn: () => setGoal(P.ytWalk()) },
+  { t: 7.4, fn: () => enterRoom('yt', 0) },
+  { t: 8.6, fn: () => { closeRoomAt(true); setGoal(P.ytLift()); goToFloor(2); } },
+  { t: 11.0, fn: () => setGoal(P.ttWide()) },
+  { t: 11.6, fn: () => enterRoom('tt', 0) },
+];
 let activeScript = null;
 let scriptT = -1;
 let scriptIdx = 0;
-function startScript(which) { activeScript = which || SCRIPT; scriptT = 0; scriptIdx = 0; }
+function startScript(which) {
+  activeScript = which || SCRIPT;
+  scriptT = 0; scriptIdx = 0;
+}
 function runScript(dt) {
   if (scriptT < 0) return;
   scriptT += dt;
@@ -786,8 +861,6 @@ async function boot() {
   renderer.render(scene, camera);
   bar.style.width = '100%';
   setTimeout(() => $('#loader').classList.add('is-hidden'), 200);
-  if (params.get('tour') === '3') startScript(SCRIPT3);
-  else if (TOUR_MODE) startScript();
   if (!CAPTURE) requestAnimationFrame((n) => { lastT = n / 1000; loop(n); });
   registerSW();
 }
