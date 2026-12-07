@@ -1,0 +1,21 @@
+{
+  "name": "مكتب إسلام ياسر — ISLAM YASSER",
+  "short_name": "مكتب إسلام ياسر",
+  "description": "المكتب الافتراضي لوكالة إسلام ياسر: فريقك الأربعة شغالين قدامك في 3D، وتابع أي مشروع في أي وقت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait",
+  "background_color": "#080706",
+  "theme_color": "#0b0a09",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

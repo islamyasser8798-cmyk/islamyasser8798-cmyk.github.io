@@ -1,0 +1,601 @@
+import * as THREE from '../vendor/three.module.js';
+import { buildRoom, DESKS, ROOM } from './room.js';
+import { createCharacter, ROLES } from './character.js';
+import { envTexture } from './textures.js';
+import { buildYouTubeFloor, CORRIDOR } from './youtubeFloor.js';
+import { buildLift, LIFT } from './lift.js';
+import { makePlateSprite } from './plates.js';
+import { YT_ROLES, GATES, YT_ROLE_TASKS } from './teams.js';
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const CAPTURE = params.get('capture') === '1';
+if (CAPTURE) document.body.classList.add('no-blur');
+const FAST = params.get('fast') === '1';
+const TOUR_MODE = params.get('tour') === '1';
+
+/* ------------------------------------------------------------------ */
+/*  data                                                               */
+/* ------------------------------------------------------------------ */
+const EMPLOYEES = {
+  coordinator: {
+    status: 'working', stateAr: 'يعمل الآن',
+    activity: 'بيراجع البريف وموزّع المهام على الفريق. المشهد الأول خلص ومستني رأيك في ترتيب المشاهد.',
+    task: 'SASCOFFE «الماتش» — 4 مشاهد', stage: 'إعداد المرجع',
+    icon: '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM2 19c0-3 3-5 7-5s7 2 7 5H2Zm14.5 0c-.2-1.8-1.2-3.2-2.6-4.1 3.3-.4 6.1 1.5 6.1 4.1h-3.5Z"/>',
+  },
+  writer: {
+    status: 'working', stateAr: 'يعمل الآن',
+    activity: 'بيكتب سكريبت المشهد التالت. أول مشهدين خلصوا وجاهزين للمراجعة.',
+    task: 'سكريبت «الماتش» — 4 مشاهد', stage: 'تجهيز المحتوى',
+    icon: '<path d="M4 17.5V21h3.5L18 10.5 14.5 7 4 17.5ZM20.2 8.3a1.4 1.4 0 0 0 0-2l-1.5-1.5a1.4 1.4 0 0 0-2 0L15.4 6.1 18.9 9.6l1.3-1.3Z"/>',
+  },
+  prompt: {
+    status: 'waiting', stateAr: 'مستني موافقتك',
+    activity: 'خلص برومبتات 3 مشاهد من 4، وورقة الثبات جاهزة. واقف مستني موافقتك قبل المشهد الرابع.',
+    task: 'برومبتات الفيديو + ورقة الثبات', stage: 'إعداد المرجع',
+    icon: '<path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2Zm6 12l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1 1-2.9Z"/>',
+  },
+  artist: {
+    status: 'working', stateAr: 'يعمل الآن',
+    activity: 'بيجهّز الصور المرجعية للمشهد التاني واللوكيشن، وكاركتر شيت جاهز.',
+    task: 'صور مرجعية — مشهد 2', stage: 'إعداد المرجع',
+    icon: '<path d="M4 4h16v16H4V4Zm2 2v9l4-4 3 3 3-4 2 2V6H6Zm2.5 4.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>',
+  },
+};
+
+const PROJECT = {
+  film: {
+    badge: 'إعلان', name: 'SASCOFFE «الماتش»', meta: '4 مشاهد',
+    progress: 65, active: 2,
+    stages: ['استلام الطلب', 'تجهيز المحتوى', 'إعداد المرجع', 'التوليد', 'المراجعة', 'التسليم'],
+  },
+  channel: {
+    badge: 'يوتيوب', name: 'قناة اليوتيوب — 7 تخصصات', meta: '49 موظف',
+    progress: 45, active: 1,
+    stages: [...GATES, 'النشر'],
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/*  renderer / scene                                                   */
+/* ------------------------------------------------------------------ */
+const canvas = $('#scene');
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: true, powerPreference: 'high-performance',
+  preserveDrawingBuffer: CAPTURE,
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.16;
+renderer.shadowMap.enabled = !FAST;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0b0908, 0.016);
+
+const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 90);
+const camTarget = new THREE.Vector3(0, 1.3, -1.35);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+const envRT = pmrem.fromEquirectangular(envTexture());
+scene.environment = envRT.texture;
+
+/* ------------------------------------------------------------------ */
+/*  film floor                                                         */
+/* ------------------------------------------------------------------ */
+const room = buildRoom(scene, envRT.texture);
+const characters = [];
+const plates = new Map();
+
+for (const desk of DESKS) {
+  const id = desk.id;
+  const emp = EMPLOYEES[id];
+  const ch = createCharacter({ role: id, index: DESKS.indexOf(desk), status: emp.status });
+  ch.group.position.set(desk.x, -0.44, desk.z + 0.45);
+  ch.group.rotation.y = Math.PI;
+  ch.group.userData.employeeId = id;
+  ch.group.traverse((o) => { o.userData.employeeId = id; });
+  scene.add(ch.group);
+  characters.push(ch);
+  ch.employeeId = id;
+  ch.floorId = 0;
+
+  const sprite = makePlateSprite({
+    ar: ROLES[id]?.ar || id, en: ROLES[id]?.en || '', state: emp.status, accent: '#d9b26a',
+  });
+  sprite.userData.employeeId = id;
+  scene.add(sprite);
+  plates.set(id, sprite);
+}
+
+/* ------------------------------------------------------------------ */
+/*  lobby + lift + youtube floor                                       */
+/* ------------------------------------------------------------------ */
+const lobbyMat = {
+  floor: new THREE.MeshStandardMaterial({ color: 0x2a2320, roughness: 0.5, metalness: 0.15 }),
+  wall: new THREE.MeshStandardMaterial({ color: 0x332b25, roughness: 0.85 }),
+  ceil: new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.9 }),
+  glow: new THREE.MeshStandardMaterial({ color: 0xffe0b8, emissive: 0xffb877, emissiveIntensity: 2.4 }),
+};
+const LOBBY = { w: 8.8, z0: 5.2, z1: 10.6, h: 3.62 };
+
+function buildLobby(y, z0, z1, h, frontOpen) {
+  const g = new THREE.Group();
+  g.position.y = y;
+  const len = z1 - z0, cz = (z0 + z1) / 2;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(LOBBY.w, len), lobbyMat.floor);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, 0, cz);
+  floor.receiveShadow = true;
+  g.add(floor);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(LOBBY.w, len), lobbyMat.ceil);
+  ceil.rotation.x = Math.PI / 2;
+  ceil.position.set(0, h, cz);
+  g.add(ceil);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(LOBBY.w, h), lobbyMat.wall);
+  back.rotation.y = Math.PI;
+  back.position.set(0, h / 2, z1);
+  g.add(back);
+  for (const s of [-1, 1]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(len, h), lobbyMat.wall);
+    w.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+    w.position.set(s * LOBBY.w / 2, h / 2, cz);
+    g.add(w);
+  }
+  if (frontOpen) {
+    for (const s of [-1, 1]) {
+      const seg = new THREE.Mesh(new THREE.PlaneGeometry(LOBBY.w / 2 - 1.9, h), lobbyMat.wall);
+      seg.rotation.y = Math.PI;
+      seg.position.set(s * (1.9 + (LOBBY.w / 2 - 1.9) / 2), h / 2, z0);
+      g.add(seg);
+    }
+  }
+  const l1 = new THREE.PointLight(0xffc98a, 20, 12, 2);
+  l1.position.set(0, h - 0.5, cz + 0.6);
+  g.add(l1);
+  const l2 = new THREE.PointLight(0xffb877, 12, 9, 2);
+  l2.position.set(LIFT.x, h - 0.5, LIFT.z + 1.2);
+  g.add(l2);
+  for (let i = 0; i < 2; i++) {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 1.2), lobbyMat.glow);
+    strip.position.set(-1.4 + i * 2.8, h - 0.04, cz);
+    g.add(strip);
+  }
+  scene.add(g);
+  return g;
+}
+
+const lobby0 = buildLobby(0, LOBBY.z0, LOBBY.z1, LOBBY.h, false);
+const lobby1 = buildLobby(4.6, CORRIDOR.zNear, LOBBY.z1, CORRIDOR.h, true);
+
+const lift = buildLift(scene);
+const yt = buildYouTubeFloor(scene, envRT.texture);
+yt.root.position.y = 4.6;
+yt.root.visible = false;
+yt.doors.forEach((d) => d.group.traverse((o) => { o.userData.doorIndex = d.index; }));
+
+/* ------------------------------------------------------------------ */
+/*  floors                                                             */
+/* ------------------------------------------------------------------ */
+let floor = 0;
+
+function setFloorVisual(f) {
+  floor = f;
+  room.root.visible = f === 0;
+  lobby0.visible = f === 0;
+  yt.root.visible = f === 1;
+  lobby1.visible = f === 1;
+  lift.setY(f * 4.6);
+  for (const c of characters) if (c.floorId === 0) c.group.visible = f === 0;
+  for (const [, s] of plates) if (!s.userData.roomPlate) s.visible = f === 0;
+  document.querySelectorAll('.floor-btn').forEach((b) => {
+    b.classList.toggle('is-active', Number(b.dataset.floor) === f);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  camera poses                                                       */
+/* ------------------------------------------------------------------ */
+const P = {
+  filmWide: () => ({ pos: new THREE.Vector3(0, 2.35, 5.4), look: new THREE.Vector3(0, 1.15, -1.6), fov: 72 }),
+  filmPush: () => ({ pos: new THREE.Vector3(-0.4, 1.85, 3.4), look: new THREE.Vector3(-0.2, 1.25, -1.4), fov: 62 }),
+  filmLift: () => ({ pos: new THREE.Vector3(1.2, 1.62, 9.6), look: new THREE.Vector3(2.9, 1.45, 7.4), fov: 60 }),
+  ytLift: () => ({ pos: new THREE.Vector3(1.2, 6.22, 9.6), look: new THREE.Vector3(2.9, 6.05, 7.4), fov: 60 }),
+  ytWide: () => ({ pos: new THREE.Vector3(0, 6.05, 8.9), look: new THREE.Vector3(0, 5.9, -4.0), fov: 70 }),
+  ytWalk: () => ({ pos: new THREE.Vector3(0, 6.0, 1.0), look: new THREE.Vector3(0, 5.9, -6.0), fov: 72 }),
+  room: () => ({ pos: new THREE.Vector3(80, 1.62, 3.5), look: new THREE.Vector3(80, 0.95, -2.3), fov: 74 }),
+};
+
+const goal = { pos: P.filmWide().pos.clone(), look: P.filmWide().look.clone(), fov: 72 };
+function setGoal(p) { goal.pos.copy(p.pos); goal.look.copy(p.look); goal.fov = p.fov; }
+
+/* ------------------------------------------------------------------ */
+/*  lift transition                                                    */
+/* ------------------------------------------------------------------ */
+const fadeEl = $('#fade');
+let trans = null;
+
+function goToFloor(target) {
+  if (target === floor) return;
+  const startFloor = floor;
+  const up = target > startFloor;
+  const startPose = () => (startFloor === 0 ? P.filmLift() : P.ytLift());
+  const phases = [
+    { d: 0.85, pose: startPose },
+    { d: 0.45, pose: startPose, enter: () => lift.setDoors(1) },
+    { d: 1.55, pose: startPose, tick: (k) => lift.setY(up ? k * 4.6 : (1 - k) * 4.6) },
+    { d: 0.22, pose: startPose, enter: () => fadeEl.classList.add('is-on') },
+    { d: 0.24, enter: () => {
+        setFloorVisual(target);
+        lift.setDoors(0);
+        setGoal(target === 0 ? P.filmLift() : P.ytLift());
+      } },
+    { d: 0.35, enter: () => fadeEl.classList.remove('is-on') },
+    { d: 0.45, enter: () => lift.setDoors(1) },
+    { d: 1.15, pose: () => (target === 0 ? P.filmWide() : P.ytWide()) },
+    { d: 0.4, enter: () => lift.setDoors(0) },
+  ];
+  trans = { phases, i: 0, t: 0 };
+  setProject(target === 0 ? PROJECT.film : PROJECT.channel);
+  closeRoomHeader();
+}
+
+function updateTrans(dt) {
+  if (!trans) return;
+  const ph = trans.phases[trans.i];
+  trans.t += dt;
+  const k = Math.min(1, trans.t / ph.d);
+  if (ph.tick) ph.tick(k);
+  if (ph.pose) setGoal(ph.pose());
+  if (trans.t >= ph.d) {
+    trans.i++;
+    trans.t = 0;
+    if (trans.i < trans.phases.length) {
+      const nx = trans.phases[trans.i];
+      if (nx.enter) nx.enter();
+    } else trans = null;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  youtube room                                                       */
+/* ------------------------------------------------------------------ */
+let roomChars = [];
+let openRoomIndex = -1;
+
+function openRoomAt(i) {
+  if (openRoomIndex === i) return;
+  closeRoomAt(true);
+  fadeEl.classList.add('is-on');
+  setTimeout(() => {
+    const built = yt.openRoom(i);
+    const spec = yt.currentSpec;
+    const base = yt.roomHost.position;
+    roomChars = [];
+    built.desks.forEach((d, idx) => {
+      const role = YT_ROLES[idx % YT_ROLES.length];
+      const st = idx === 2 ? 'waiting' : 'working';
+      const ch = createCharacter({ role: role.id, index: idx, status: st });
+      ch.group.position.set(base.x + d.x, -0.44, base.z + d.z + 0.42);
+      ch.group.rotation.y = Math.PI;
+      ch.group.traverse((o) => { o.userData.roleId = role.id; o.userData.roomRole = true; });
+      scene.add(ch.group);
+      roomChars.push(ch);
+      const sprite = makePlateSprite({
+        ar: role.ar, en: role.en, state: st,
+        accent: '#' + spec.accent.toString(16).padStart(6, '0'),
+      });
+      sprite.userData.roomPlate = true;
+      sprite.userData.roleId = role.id;
+      scene.add(sprite);
+      plates.set('room:' + role.id, sprite);
+    });
+    openRoomIndex = i;
+    setGoal(P.room());
+    showRoomHeader(spec);
+    setProject({
+      badge: spec.ar, name: spec.focus, meta: spec.en,
+      progress: spec.progress,
+      active: spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2,
+      stages: GATES,
+    });
+    setTimeout(() => fadeEl.classList.remove('is-on'), 60);
+  }, 200);
+}
+
+function closeRoomAt(silent) {
+  if (openRoomIndex < 0) return;
+  for (const c of roomChars) scene.remove(c.group);
+  roomChars = [];
+  for (const role of YT_ROLES) {
+    const s = plates.get('room:' + role.id);
+    if (s) { scene.remove(s); plates.delete('room:' + role.id); }
+  }
+  yt.closeRoom();
+  openRoomIndex = -1;
+  closeRoomHeader();
+  if (!silent) {
+    setGoal(P.ytWide());
+    setProject(PROJECT.channel);
+  }
+}
+
+function showRoomHeader(spec) {
+  const head = $('#roomHead');
+  head.hidden = false;
+  $('#roomName').textContent = spec.ar;
+  $('#roomSub').textContent = `${spec.en} · 7 أدوار · ${spec.progress}%`;
+  const gates = $('#roomGates');
+  gates.innerHTML = '';
+  const active = spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2;
+  GATES.forEach((g, i) => {
+    const el = document.createElement('span');
+    el.className = 'gate' + (i < active ? ' is-done' : i === active ? ' is-active' : '');
+    el.textContent = g;
+    gates.appendChild(el);
+  });
+}
+function closeRoomHeader() { $('#roomHead').hidden = true; }
+
+/* ------------------------------------------------------------------ */
+/*  bottom bar                                                         */
+/* ------------------------------------------------------------------ */
+function setProject(cfg) {
+  $('#projectBadge').textContent = cfg.badge;
+  $('#projectName').textContent = cfg.name;
+  $('#projectLabel').textContent = cfg.meta;
+  $('#projectBar').style.width = cfg.progress + '%';
+  $('#projectPct').textContent = cfg.progress + '%';
+  const rail = $('#rail');
+  rail.innerHTML = '';
+  cfg.stages.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.className = 'stage' + (i < cfg.active ? ' is-done' : i === cfg.active ? ' is-active' : '');
+    li.innerHTML = `<span class="dot"></span><span class="stage-name">${s}</span>`;
+    rail.appendChild(li);
+  });
+}
+setProject(PROJECT.film);
+
+/* ------------------------------------------------------------------ */
+/*  sheet                                                              */
+/* ------------------------------------------------------------------ */
+const sheet = $('#sheet');
+function showSheet(o) {
+  $('#sheetIcon').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">${o.icon}</svg>`;
+  $('#sheetName').textContent = o.ar;
+  const st = $('#sheetStatus');
+  st.textContent = o.stateAr;
+  st.dataset.state = o.status;
+  $('#sheetActivity').textContent = o.activity;
+  $('#sheetTask').textContent = o.task;
+  $('#sheetStage').textContent = o.stage;
+  sheet.hidden = false;
+}
+function closeSheet() { sheet.hidden = true; }
+$('#sheetClose').addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
+
+function selectEmployee(id) {
+  const emp = EMPLOYEES[id];
+  if (!emp) return;
+  showSheet({ ar: ROLES[id]?.ar || id, ...emp });
+}
+function selectRoomRole(roleId) {
+  const role = YT_ROLES.find((r) => r.id === roleId);
+  const spec = yt.currentSpec;
+  if (!role || !spec) return;
+  const active = spec.progress < 45 ? 0 : spec.progress < 75 ? 1 : 2;
+  showSheet({
+    ar: role.ar, en: role.en,
+    status: 'working', stateAr: 'يعمل الآن',
+    activity: YT_ROLE_TASKS[role.id] || '',
+    task: spec.focus, stage: GATES[active],
+    icon: '<path d="M4 4h16v16H4V4Zm2 2v9l4-4 3 3 3-4 2 2V6H6Z"/>',
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  picking                                                            */
+/* ------------------------------------------------------------------ */
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let down = null;
+
+function pick(cx, cy) {
+  const r = canvas.getBoundingClientRect();
+  ndc.x = ((cx - r.left) / r.width) * 2 - 1;
+  ndc.y = -((cy - r.top) / r.height) * 2 + 1;
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(scene.children, true);
+  for (const h of hits) {
+    let o = h.object;
+    while (o) {
+      const u = o.userData || {};
+      if (u.roomRole && u.roleId) return { type: 'role', id: u.roleId };
+      if (u.employeeId) return { type: 'emp', id: u.employeeId };
+      if (floor === 1 && u.doorIndex !== undefined && openRoomIndex < 0) return { type: 'door', id: u.doorIndex };
+      o = o.parent;
+    }
+  }
+  return null;
+}
+
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+  const dt = performance.now() - down.t;
+  down = null;
+  if (moved > 14 || dt > 700) return;
+  const hit = pick(e.clientX, e.clientY);
+  if (!hit) { closeSheet(); return; }
+  if (hit.type === 'emp') selectEmployee(hit.id);
+  else if (hit.type === 'role') selectRoomRole(hit.id);
+  else if (hit.type === 'door') openRoomAt(hit.id);
+});
+
+/* ------------------------------------------------------------------ */
+/*  ui events                                                          */
+/* ------------------------------------------------------------------ */
+document.querySelectorAll('.floor-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (trans) return;
+    const f = Number(b.dataset.floor);
+    if (f === floor) return;
+    closeSheet();
+    closeRoomAt(true);
+    goToFloor(f);
+  });
+});
+$('#roomBack').addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); closeRoomAt(false); });
+$('#tourBtn').addEventListener('click', () => startScript());
+
+/* ------------------------------------------------------------------ */
+/*  loop                                                               */
+/* ------------------------------------------------------------------ */
+let lastT = 0;
+
+function updatePlates() {
+  for (const [key, sprite] of plates) {
+    if (!sprite.visible) continue;
+    let anchor = null;
+    if (key.startsWith('room:')) {
+      const roleId = key.slice(5);
+      const ch = roomChars.find((c) => c.group.userData.roleId === roleId);
+      if (ch) anchor = ch.headAnchor();
+    } else {
+      const ch = characters.find((c) => c.employeeId === key);
+      if (ch) anchor = ch.headAnchor();
+    }
+    if (!anchor) continue;
+    sprite.position.copy(anchor);
+    const d = anchor.distanceTo(camera.position);
+    const k = THREE.MathUtils.clamp(d / 4.2, 1, 2.3);
+    sprite.scale.set(0.82 * k, 0.256 * k, 1);
+  }
+}
+
+function update(dt) {
+  for (const c of characters) c.update(dt);
+  for (const c of roomChars) c.update(dt);
+  updateTrans(dt);
+  const k = 1 - Math.exp(-7 * dt);
+  camera.position.lerp(goal.pos, k);
+  camTarget.lerp(goal.look, k);
+  camera.fov += (goal.fov - camera.fov) * Math.min(1, 8 * dt);
+  camera.updateProjectionMatrix();
+  camera.lookAt(camTarget);
+  updatePlates();
+}
+
+function loop(now) {
+  const t = now / 1000;
+  const dt = Math.min(0.06, Math.max(0, t - lastT));
+  lastT = t;
+  runScript(dt);
+  update(dt);
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+/* ------------------------------------------------------------------ */
+/*  scripted demo                                                      */
+/* ------------------------------------------------------------------ */
+const SCRIPT = [
+  { t: 0.0, fn: () => { setFloorVisual(0); setGoal(P.filmWide()); setProject(PROJECT.film); } },
+  { t: 2.6, fn: () => setGoal(P.filmPush()) },
+  { t: 4.6, fn: () => { setGoal(P.filmLift()); goToFloor(1); } },
+  { t: 10.2, fn: () => setGoal(P.ytWide()) },
+  { t: 11.4, fn: () => setGoal(P.ytWalk()) },
+  { t: 13.0, fn: () => openRoomAt(0) },
+];
+let scriptT = -1;
+let scriptIdx = 0;
+function startScript() { scriptT = 0; scriptIdx = 0; }
+function runScript(dt) {
+  if (scriptT < 0) return;
+  scriptT += dt;
+  while (scriptIdx < SCRIPT.length && scriptT >= SCRIPT[scriptIdx].t) {
+    SCRIPT[scriptIdx].fn();
+    scriptIdx++;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  boot                                                               */
+/* ------------------------------------------------------------------ */
+async function boot() {
+  const bar = $('#loaderBar');
+  await document.fonts.load('800 40px Cairo').catch(() => {});
+  await document.fonts.ready;
+  bar.style.width = '70%';
+  resize();
+  setFloorVisual(0);
+  setGoal(P.filmWide());
+  camera.position.copy(goal.pos);
+  camTarget.copy(goal.look);
+  camera.lookAt(camTarget);
+  bar.style.width = '88%';
+  renderer.compile(scene, camera);
+  renderer.render(scene, camera);
+  bar.style.width = '100%';
+  setTimeout(() => $('#loader').classList.add('is-hidden'), 200);
+  if (TOUR_MODE) startScript();
+  if (!CAPTURE) requestAnimationFrame((n) => { lastT = n / 1000; loop(n); });
+  registerSW();
+}
+
+function registerSW() {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+let deferredPrompt = null;
+const installBtn = $('#installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+
+window.__app = {
+  ready: false,
+  step(t) {
+    const dt = Math.max(0, Math.min(0.12, t - lastT));
+    lastT = t;
+    runScript(dt);
+    update(dt);
+    renderer.render(scene, camera);
+  },
+  goFloor(f) { goToFloor(f); },
+  openRoom(i) { openRoomAt(i); },
+  closeRoom() { closeRoomAt(false); },
+  select: selectEmployee,
+  setFloorVisual,
+  camera, scene, characters,
+  get floor() { return floor; },
+  get roomChars() { return roomChars; },
+  P,
+};
+setFloorVisual(0);
+boot().then(() => { window.__app.ready = true; });
