@@ -694,7 +694,7 @@ body.no-blur .grain { display: none; }
 .tabs {
   position: absolute;
   z-index: 23;
-  top: calc(70px + var(--safe-t));
+  top: calc(112px + var(--safe-t));
   inset-inline: 10px;
   display: flex;
   gap: 4px;
@@ -726,7 +726,7 @@ body.no-blur .grain { display: none; }
 .panel {
   position: absolute;
   z-index: 21;
-  top: calc(116px + var(--safe-t));
+  top: calc(158px + var(--safe-t));
   bottom: calc(132px + var(--safe-b));
   inset-inline: 10px;
   overflow-y: auto;
@@ -820,11 +820,14 @@ body.tab-open .projects { display: none; }
 body.tab-open .bottombar { opacity: .35; pointer-events: none; }
 
 @media (max-width: 719px) {
-  .tabs { top: calc(64px + var(--safe-t)); gap: 2px; padding: 3px; }
+  .tabs { top: calc(110px + var(--safe-t)); gap: 2px; padding: 3px; }
   .tab { font-size: 9.5px; padding: 5px 7px; }
-  .panel { top: calc(108px + var(--safe-t)); bottom: calc(120px + var(--safe-b)); }
+  .panel { top: calc(148px + var(--safe-t)); bottom: calc(120px + var(--safe-b)); }
+  body.tab-open .tabs { top: calc(64px + var(--safe-t)); }
+  body.tab-open .panel { top: calc(106px + var(--safe-t)); }
   .grid4 { grid-template-columns: repeat(2, 1fr); }
 }
 
 body.tab-open #installBtn, body.tab-open .install { display: none; }
-body.tab-open .tabs { top: calc(66px + var(--safe-t)); }
+body.tab-open .tabs { top: calc(70px + var(--safe-t)); }
+body.tab-open .panel { top: calc(116px + var(--safe-t)); }

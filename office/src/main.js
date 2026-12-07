@@ -445,7 +445,7 @@ function enterRoom(kind, index) {
   if (openKind === kind && openRoomIndex === index) return;
   clearRoom();
   fadeEl.classList.add('is-on');
-  setTimeout(() => {
+  const run = () => {
     let built, spec, roles, tasks, gates;
     if (kind === 'yt') {
       built = yt.openRoom(index); spec = yt.currentSpec;
@@ -493,8 +493,9 @@ function enterRoom(kind, index) {
       meta: kind === 'yt' ? spec.en : 'TIKTOK · 7 أدوار',
       progress: spec.progress, active, stages: gates,
     });
-    setTimeout(() => fadeEl.classList.remove('is-on'), 60);
-  }, 200);
+    fadeEl.classList.remove('is-on');
+  };
+  if (CAPTURE) run(); else setTimeout(run, 200);
 }
 
 function closeRoomAt(silent) {
@@ -726,14 +727,27 @@ const SCRIPT = [
   { t: 11.4, fn: () => setGoal(P.ytWalk()) },
   { t: 13.0, fn: () => enterRoom('yt', 0) },
 ];
+const SCRIPT3 = [
+  { t: 0.0, fn: () => { setFloorVisual(0); setGoal(P.filmWide()); setProject(PROJECT.film); } },
+  { t: 1.9, fn: () => setGoal(P.filmPush()) },
+  { t: 3.2, fn: () => { setGoal(P.filmLift()); goToFloor(1); } },
+  { t: 8.7, fn: () => setGoal(P.ytWide()) },
+  { t: 9.6, fn: () => setGoal(P.ytWalk()) },
+  { t: 10.8, fn: () => enterRoom('yt', 0) },
+  { t: 13.6, fn: () => { closeRoomAt(true); setGoal(P.ytLift()); goToFloor(2); } },
+  { t: 19.0, fn: () => setGoal(P.ttWide()) },
+  { t: 19.8, fn: () => enterRoom('tt', 0) },
+];
+let activeScript = null;
 let scriptT = -1;
 let scriptIdx = 0;
-function startScript() { scriptT = 0; scriptIdx = 0; }
+function startScript(which) { activeScript = which || SCRIPT; scriptT = 0; scriptIdx = 0; }
 function runScript(dt) {
   if (scriptT < 0) return;
   scriptT += dt;
-  while (scriptIdx < SCRIPT.length && scriptT >= SCRIPT[scriptIdx].t) {
-    SCRIPT[scriptIdx].fn();
+  const list = activeScript || SCRIPT;
+  while (scriptIdx < list.length && scriptT >= list[scriptIdx].t) {
+    list[scriptIdx].fn();
     scriptIdx++;
   }
 }
@@ -763,7 +777,8 @@ async function boot() {
   renderer.render(scene, camera);
   bar.style.width = '100%';
   setTimeout(() => $('#loader').classList.add('is-hidden'), 200);
-  if (TOUR_MODE) startScript();
+  if (params.get('tour') === '3') startScript(SCRIPT3);
+  else if (TOUR_MODE) startScript();
   if (!CAPTURE) requestAnimationFrame((n) => { lastT = n / 1000; loop(n); });
   registerSW();
 }
