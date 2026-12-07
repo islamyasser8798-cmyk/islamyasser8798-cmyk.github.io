@@ -723,6 +723,7 @@ body.no-blur .grain { display: none; }
 }
 .tab.is-active { color: #1a1408; background: linear-gradient(180deg, #f2d8a6, #c99f52); }
 
+.panel[hidden], .sheet[hidden], .roomhead[hidden] { display: none !important; }
 .panel {
   position: absolute;
   z-index: 21;
