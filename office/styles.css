@@ -731,8 +731,10 @@ body.no-blur .grain { display: none; }
   inset-inline: 10px;
   overflow-y: auto;
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(16,13,11,.97), rgba(10,9,8,.98));
-  border: 1px solid rgba(255,255,255,.07);
+  background: #0f0d0b;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  isolation: isolate;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -823,3 +825,6 @@ body.tab-open .bottombar { opacity: .35; pointer-events: none; }
   .panel { top: calc(92px + var(--safe-t)); bottom: calc(120px + var(--safe-b)); }
   .grid4 { grid-template-columns: repeat(2, 1fr); }
 }
+
+body.tab-open #installBtn { display: none; }
+body.tab-open .tabs { top: calc(52px + var(--safe-t)); }
