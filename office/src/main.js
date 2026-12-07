@@ -320,12 +320,15 @@ function focusProject(p, showPanel) {
   });
   if (showPanel) {
     const a = (getStudio().approvals || []).find((x) => x.project_id === p.id);
+    const co = (p.roles || {}).coordinator || {};
+    const delivered = p.status === 'delivered';
     showSheet({
       ar: p.name, en: p.kind || '',
-      status: 'waiting', stateAr: 'مستني موافقتك',
-      activity: a ? a.label : (p.summary || ''),
+      status: delivered ? 'done' : 'waiting',
+      stateAr: delivered ? 'اتسلّم' : 'مستني موافقتك',
+      activity: co.task || a && a.label || p.summary || '',
       task: p.stage || '', stage: `${p.progress || 0}%`,
-      output: p.summary || '',
+      output: co.output || p.summary || '',
       icon: '<path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2Z"/>',
     });
   }
@@ -768,7 +771,7 @@ async function boot() {
   const studio = await loadStudio();
   applyStudio(studio);
   initShell(studio, {
-    onProject: (p) => focusProject(p, false),
+    onProject: (p, panel) => focusProject(p, panel !== false),
     onOutput: (o) => showSheet(o),
   });
   bar.style.width = '70%';

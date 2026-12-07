@@ -103,7 +103,7 @@ function renderProjects(body, studio, hooks) {
         <span class="pct">${p.progress || 0}%</span>
         ${blocking.length ? `<span class="block">واقف على: ${blocking.map((b) => b.label).join(' · ')}</span>` : '<span class="ok">مفيش حاجة واقفة</span>'}
       </div>`;
-    card.addEventListener('click', () => hooks.onProject && hooks.onProject(p));
+    card.addEventListener('click', () => hooks.onProject && hooks.onProject(p, true));
     body.appendChild(card);
   }
 }
