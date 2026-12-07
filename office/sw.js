@@ -1,5 +1,5 @@
 /* Islam Yasser office — offline cache */
-const CACHE = 'iy-office-v9';
+const CACHE = 'iy-office-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -40,6 +40,19 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  if (url.pathname.indexOf('/data/') >= 0) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const fresh = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, fresh));
+        }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {

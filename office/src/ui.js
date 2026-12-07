@@ -18,8 +18,49 @@ const ROLE_AR = {
 const roleName = (id) => ROLE_AR[id] || id;
 
 let current = 'office';
+let SHELL = { studio: null, hooks: null };
+
+/* منع تكرار إرسال الموافقة: أول دوسة بس هي اللي بتفتح واتساب */
+const SENT_KEY = 'iy-approvals-sent';
+function sentSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(SENT_KEY) || '[]')); } catch { return new Set(); }
+}
+function markSent(id) {
+  if (!id) return;
+  const s = sentSet();
+  s.add(id);
+  try { localStorage.setItem(SENT_KEY, JSON.stringify([...s])); } catch {}
+}
+function lockAnchor(a, label) {
+  a.classList.add('is-sent');
+  a.setAttribute('aria-disabled', 'true');
+  a.style.pointerEvents = 'none';
+  a.style.opacity = '0.5';
+  setTimeout(() => { a.removeAttribute('href'); }, 0);
+  const last = a.querySelector('span:last-child');
+  if (last) last.textContent = label; else a.textContent = label;
+}
+function isSent(keys) {
+  const s = sentSet();
+  return keys.some((k) => k && s.has(k));
+}
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const a = t && t.closest ? t.closest('a.approve, a.ok-btn') : null;
+  if (!a) return;
+  const keys = [a.dataset.approvalId || '', a.getAttribute('href') || ''];
+  if (isSent(keys)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    lockAnchor(a, 'اتبعت ✓');
+    return;
+  }
+  keys.forEach(markSent);
+  setTimeout(() => lockAnchor(a, 'اتبعت ✓'), 0);
+}, true);
 
 export function initShell(studio, hooks) {
+  SHELL = { studio, hooks };
   const nav = $('#tabs');
   const panel = $('#panel');
   const TABS = [
@@ -49,9 +90,16 @@ export function initShell(studio, hooks) {
     panel.innerHTML = '';
     const head = el('div', 'panel-head');
     const ap = approvalCount(studio);
+    const ap0 = (studio.approvals || [])[0];
+    const apProject = ap0 ? studio.projects.find((p) => p.id === ap0.project_id) : null;
+    const apLink = ap0 ? approvalLink(ap0, apProject) : '';
+    const apDone = !!(ap0 && isSent([ap0.id, apLink]));
+    const apBadge = !ap ? '' : apDone
+      ? `<a class="approve is-on is-sent" data-approval-id="${ap0.id}" aria-disabled="true" style="pointer-events:none;opacity:.5"><span class="adot"></span><span>اتبعت ✓</span></a>`
+      : `<a class="approve is-on" data-approval-id="${ap0.id}" href="${apLink}" target="_blank" rel="noopener"><span class="adot"></span><span>${ap} مستني موافقتك</span></a>`;
     head.innerHTML = `<h2>${TABS.find((t) => t.id === id).label}</h2>`
       + `<span class="panel-meta">${studio.projects.length} مشاريع · ${allTasks(studio).length} مهمة</span>`
-      + (ap ? `<a class="approve is-on" href="${approvalLink(studio.approvals[0], studio.projects.find((p) => p.id === studio.approvals[0].project_id))}" target="_blank" rel="noopener"><span class="adot"></span><span>${ap} مستني موافقتك</span></a>` : '');
+      + apBadge;
     panel.appendChild(head);
     const body = el('div', 'panel-body');
     panel.appendChild(body);
@@ -63,6 +111,16 @@ export function initShell(studio, hooks) {
     panel.scrollTop = 0;
   }
 
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const chip = t && t.closest ? t.closest('.pchip') : null;
+    if (!chip) return;
+    const nameEl = chip.querySelector('.pchip-name');
+    const name = (nameEl ? nameEl.textContent : chip.textContent).trim();
+    const list = (SHELL.studio && SHELL.studio.projects) || [];
+    const p = list.find((x) => x.name === name);
+    if (p && SHELL.hooks && SHELL.hooks.onProject) SHELL.hooks.onProject(p, true);
+  }, true);
   show('office');
   return { show, get current() { return current; } };
 }
@@ -78,10 +136,19 @@ function renderProjects(body, studio, hooks) {
       row.innerHTML = `<span class="appr-text"><strong>${a.label || ''}</strong><small>${p ? p.name : ''}</small></span>`;
       const btn = document.createElement('a');
       btn.className = 'ok-btn';
-      btn.href = approvalLink(a, p);
-      btn.target = '_blank';
-      btn.rel = 'noopener';
-      btn.textContent = 'موافق';
+      btn.dataset.approvalId = a.id;
+      if (isSent([a.id, approvalLink(a, p)])) {
+        btn.classList.add('is-sent');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.style.pointerEvents = 'none';
+        btn.style.opacity = '0.5';
+        btn.textContent = 'اتبعت ✓';
+      } else {
+        btn.href = approvalLink(a, p);
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+        btn.textContent = 'موافق';
+      }
       row.appendChild(btn);
       box.appendChild(row);
     }
@@ -103,7 +170,18 @@ function renderProjects(body, studio, hooks) {
         <span class="pct">${p.progress || 0}%</span>
         ${blocking.length ? `<span class="block">واقف على: ${blocking.map((b) => b.label).join(' · ')}</span>` : '<span class="ok">مفيش حاجة واقفة</span>'}
       </div>`;
-    card.addEventListener('click', () => hooks.onProject && hooks.onProject(p, true));
+    let lastOpen = 0;
+    const openCard = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+      if (e) e.stopPropagation();
+      const now = Date.now();
+      if (now - lastOpen < 500) return;
+      lastOpen = now;
+      if (hooks.onProject) hooks.onProject(p, true);
+    };
+    card.addEventListener('pointerup', openCard);
+    card.addEventListener('click', openCard);
+    card.addEventListener('touchend', openCard);
     body.appendChild(card);
   }
 }

@@ -747,6 +747,7 @@ body.no-blur .grain { display: none; }
 .panel-head .approve { margin-inline-start: auto; }
 .panel-body { display: flex; flex-direction: column; gap: 8px; }
 
+.card > * { pointer-events: none; }
 .card {
   text-align: right;
   font-family: inherit;
