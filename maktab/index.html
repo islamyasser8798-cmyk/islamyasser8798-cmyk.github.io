@@ -255,6 +255,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .proj-head h1{font-size:19px}
 .handoff-line{font-size:12.5px;border-inline-start:2px solid var(--gold-dim);padding-inline-start:9px;margin-bottom:7px}
 
+/* كارت التثبيت */
+.install-card{position:fixed;inset-inline:10px;bottom:74px;z-index:60;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#111a2c,#0b1220);border:1px solid var(--gold);border-radius:16px;padding:10px 12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.ic-mark{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--gold);border-radius:11px;display:grid;place-items:center;
+  color:var(--gold);font-weight:800;font-size:14px;background:rgba(217,178,106,.08)}
+.ic-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ic-txt b{font-size:13px;color:#eaf0f9}
+.ic-txt span{font-size:11px;color:var(--muted);line-height:1.35}
+.ic-x{background:none;border:0;color:var(--muted-2);font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -1501,7 +1512,7 @@ function buildYoutubeFloor() {
   const ytL = wall(0.4, 5, 15.5, 0x3a4f72); ytL.position.set(-15, 2.5, 0); g.add(ytL);
   const ytR = wall(0.4, 5, 15.5, 0x3a4f72); ytR.position.set(15, 2.5, 0); g.add(ytR);
   const depts = getState().departments.filter(d => d.kind === 'youtube');
-  const cols = 4, cellW = 7, cellD = 6.4;
+  const cols = 4, cellW = 7.3, cellD = 7.2;
   depts.forEach((d, i) => {
     const col = i % cols, row = Math.floor(i / cols);
     const cx = (col - (cols - 1) / 2) * cellW;
@@ -1532,7 +1543,7 @@ function buildYoutubeFloor() {
 
 function buildTiktokFloor() {
   const g = new THREE.Group();
-  g.add(plate(18.4, 13.4, 0x3b3355));
+  g.add(plate(16.4, 12.4, 0x3b3355));
   const d = getState().departments.find(x => x.kind === 'tiktok') || { accent: '#ef6b6b', id: 'tiktok', name: 'تيك توك' };
   const ppl = peopleOf(d.id);
   ppl.forEach((p, i) => {
@@ -1543,19 +1554,19 @@ function buildTiktokFloor() {
     ch.scale.setScalar(1.05);
     g.add(ch); chars.push(ch);
   });
-  const tw1 = wall(18.4, 5, 0.4, 0x5a4a72); tw1.position.set(0, 2.5, -6.7); g.add(tw1);
-  const tw2 = wall(0.4, 5, 13.4, 0x51436a); tw2.position.set(-9.2, 2.5, 0); g.add(tw2);
-  const tw3 = wall(0.4, 5, 13.4, 0x51436a); tw3.position.set(9.2, 2.5, 0); g.add(tw3);
+  const tw1 = wall(16.4, 5, 0.4, 0x5a4a72); tw1.position.set(0, 2.5, -6.2); g.add(tw1);
+  const tw2 = wall(0.4, 5, 12.4, 0x51436a); tw2.position.set(-8.2, 2.5, 0); g.add(tw2);
+  const tw3 = wall(0.4, 5, 12.4, 0x51436a); tw3.position.set(8.2, 2.5, 0); g.add(tw3);
   const sign = makeLabel(d.name, d.accent, true);
-  sign.position.set(0, 3.4, -6.4); sign.scale.set(6, 1.4, 1); g.add(sign);
-  const zone = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.1, 10.5), new THREE.MeshLambertMaterial({ color: 0x4a3f66 }));
+  sign.position.set(0, 3.4, -5.9); sign.scale.set(6, 1.4, 1); g.add(sign);
+  const zone = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.1, 9.5), new THREE.MeshLambertMaterial({ color: 0x4a3f66 }));
   zone.position.set(0, 0.02, 0);
   zone.userData = { deptId: d.id };
   g.add(zone); deptZones.push({ obj: zone, deptId: d.id });
   return g;
 }
 
-const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 15.5], 2: [18.4, 13.4] };
+const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 16], 2: [16.4, 12.4] };
 function fitRadius(i) {
   const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
   const vFov = (camera ? camera.fov : 45) * Math.PI / 180;
@@ -2153,8 +2164,39 @@ function boot() {
     const r = clearDemo(); toast('اتمسح ' + (r.t + r.p + r.c) + ' عنصر'); route();
   }, true);
 
+  // كارت التثبيت: بيظهر مرة واحدة، باسمه وعلامته
+  const INSTALL_KEY = 'maktab.install.dismissed';
+  function showInstallCard(ios) {
+    try { if (localStorage.getItem(INSTALL_KEY) === '1') return; } catch (e) {}
+    if (window.matchMedia('(display-mode: standalone)').matches) return;
+    if (document.getElementById('installCard')) return;
+    const el = document.createElement('div');
+    el.id = 'installCard';
+    el.className = 'install-card';
+    el.innerHTML = `
+      <div class="ic-mark">IY</div>
+      <div class="ic-txt">
+        <b>ثبّت المقر على شاشتك</b>
+        <span>${ios ? 'من زر المشاركة تحت: «إضافة إلى الشاشة الرئيسية».' : 'يفتح زي التطبيق، من غير شريط المتصفح.'}</span>
+      </div>
+      <button class="btn tiny" id="icGo" style="background:var(--gold);color:#171204;font-weight:700">${ios ? 'تمام' : 'ثبّت'}</button>
+      <button class="ic-x" id="icX" aria-label="إغلاق">×</button>`;
+    document.body.appendChild(el);
+    const close = () => { try { localStorage.setItem(INSTALL_KEY, '1'); } catch (e) {} el.remove(); };
+    el.querySelector('#icX').addEventListener('click', close);
+    el.querySelector('#icGo').addEventListener('click', () => {
+      if (ios || !installEvent) { close(); return; }
+      installEvent.prompt();
+      installEvent = null;
+      close();
+      const b = document.getElementById('btnInstall'); if (b) b.hidden = true;
+    });
+  }
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) setTimeout(() => showInstallCard(true), 2500);
+
   const inst = document.getElementById('btnInstall');
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (inst) inst.hidden = false; });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (inst) inst.hidden = false; setTimeout(() => showInstallCard(false), 2500); });
   if (inst) inst.onclick = async () => {
     if (!installEvent) return toast('من قائمة المتصفح: إضافة إلى الشاشة الرئيسية');
     installEvent.prompt(); installEvent = null; inst.hidden = true;
@@ -2174,4 +2216,4 @@ boot();
 
 </script>
 </body>
-                          </html>
+  </html>
