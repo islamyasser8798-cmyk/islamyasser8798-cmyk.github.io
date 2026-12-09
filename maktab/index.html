@@ -558,12 +558,25 @@ const NEWS_ROLES = [
 ];
 const NEWS_EDITIONS = [
   { id: 'tn1', title: 'نشرة ١ — بيراميدز في الصدارة بسبعة وعشرين نقطة', link: 'https://youtube.com/shorts/Ipu_jPm4ALc' },
-  { id: 'tn2', title: 'نشرة ٢ — تلات انتصارات مصرية في أفريقيا', link: 'https://youtube.com/shorts/w-4L8U_QYDI' },
+  { id: 'tn2', title: 'نشرة ٢ — تلات انتصارات مصرية في أفريقيا', link: 'https://youtube.com/shorts/NnW1pGXuRTI', note: '٠:٣٤' },
+  { id: 'tn4', title: 'نشرة ٤ — الأهلي قدام كاس النهاردة في قضية ريبيرو', link: 'https://youtube.com/shorts/iX3chgTjJd4', note: '٠:٢٥', at: '2026-12-09T12:28:00+02:00' },
   { id: 'tn3', title: 'نشرة ٣ — المنتخب تاني في مجموعته بتمانية نقاط', link: 'https://youtube.com/shorts/cxGW-SetCAY' },
 ];
+function newsFix2(s) {
+  if (s.settings.newsDeskV2) return;
+  s.settings.newsDeskV2 = true;
+  const pr = s.projects.find(p => p.id === 'prn1'); if (!pr) return;
+  const t2 = s.tasks.find(t => t.id === 'tn2');
+  if (t2) { const L = NEWS_EDITIONS.find(x => x.id === 'tn2').link; t2.link = L; (t2.history || []).forEach(h => { if (h.kind === 'publish') { h.link = L; h.note = 'اتنشرت على يوتيوب شورتس — تلات انتصارات مصرية في أفريقيا (٠:٣٤) — اترفعت من جديد والقديمة اتمسحت'; } }); }
+  const e = NEWS_EDITIONS.find(x => x.id === 'tn4');
+  if (!s.tasks.some(t => t.id === 'tn4')) s.tasks.unshift({ id: 'tn4', title: e.title, projectId: pr.id, ownerId: 'pn5', due: '2026-12-09', status: 'done', stage: 5,
+    output: 'اتنشرت على يوتيوب شورتس', link: e.link, createdAt: e.at, updatedAt: e.at, isDemo: false,
+    history: [{ at: e.at, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, '') + ' (' + e.note + ')', link: e.link }] });
+}
 function ensureNews(s) {
-  if (s.settings.newsDeskV1) return;
+  if (s.settings.newsDeskV1) { newsFix2(s); return; }
   s.settings.newsDeskV1 = true;
+  s.settings.newsDeskV2 = true;
   if (s.departments.some(d => d.id === NEWS_DEPT.id)) return;
   s.departments.push({ ...NEWS_DEPT });
   NEWS_ROLES.forEach(r => s.people.push({ id: r.id, title: r.title, deptId: NEWS_DEPT.id, responsibilities: r.resp, delivers: r.delivers, deliversTo: r.to, kind: 'persona', status: 'available', updatedAt: null, isDemo: false }));
@@ -575,8 +588,8 @@ function ensureNews(s) {
     createdAt: nowISO(), updatedAt: nowISO(), isDemo: false, recurring: true,
     history: [{ at: day, kind: 'note', by: 'راصد الأخبار', note: 'مهمة متكررة شغالة كل ٣٠ دقيقة. بتتشغّل خارج التطبيق، والتطبيق مش بيعرض سجل كل دورة.' }] });
   NEWS_EDITIONS.slice().reverse().forEach(e => s.tasks.unshift({ id: e.id, title: e.title, projectId: pr.id, ownerId: 'pn5', due: day, status: 'done', stage: 5,
-    output: 'اتنشرت على يوتيوب شورتس', link: e.link, createdAt: day, updatedAt: day, isDemo: false,
-    history: [{ at: day, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, ''), link: e.link }] }));
+    output: 'اتنشرت على يوتيوب شورتس', link: e.link, createdAt: e.at || day, updatedAt: e.at || day, isDemo: false,
+    history: [{ at: e.at || day, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, '') + (e.note ? ' (' + e.note + ')' : ''), link: e.link }] }));
 }
 
 let saveTimer = null;
@@ -1217,7 +1230,7 @@ function viewNewsroom() {
   const d = deptById('yt-manshit');
   if (!d) return '<div class="empty">غرفة مانشيت اتحذفت من الأقسام.</div>';
   const ppl = peopleOf(d.id);
-  const eds = s.tasks.filter(t => t.link && t.projectId === 'prn1');
+  const eds = s.tasks.filter(t => t.link && t.projectId === 'prn1').sort((a, b) => a.id.localeCompare(b.id));
   const mon = s.tasks.find(t => t.recurring && t.ownerId === 'pn1');
   const last = eds[eds.length - 1];
   const tile = p => {
@@ -2432,4 +2445,4 @@ boot();
 
 </script>
 </body>
-  </html>
+    </html>
