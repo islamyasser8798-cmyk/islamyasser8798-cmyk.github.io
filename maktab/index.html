@@ -1570,7 +1570,7 @@ function webglOK() {
 }
 
 async function mountOffice(canvas, { onPerson, onDept } = {}) {
-  if (!THREE) THREE = await import('./three.module.min.js');
+  if (!THREE) THREE = await import('../office/vendor/three.module.js');
   canvasEl = canvas;
   onPickPerson = onPerson; onPickDept = onDept;
   const w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
@@ -2033,4 +2033,4 @@ boot();
 
 </script>
 </body>
-</html>
+    </html>
