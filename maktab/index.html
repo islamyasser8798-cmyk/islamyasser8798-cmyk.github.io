@@ -491,15 +491,18 @@ function load() {
   if (!raw) {
     state = blankState();
     demoSeed(state);
+    ensureNews(state);
     save();
     return state;
   }
   try {
     const parsed = JSON.parse(raw);
     state = migrate(parsed);
+    save();
   } catch (e) {
     state = blankState();
     demoSeed(state);
+    ensureNews(state);
   }
   return state;
 }
@@ -516,7 +519,42 @@ function migrate(old) {
   s.clients = Array.isArray(old.clients) ? old.clients : [];
   s.integrations = Array.isArray(old.integrations) && old.integrations.length ? old.integrations : base.integrations;
   s.schema = SCHEMA;
+  ensureNews(s);
   return s;
+}
+
+/* ---------- غرفة أخبار مانشيت ع السريع (بتتضاف مرة واحدة، وبعدها ملكه يعدل ويحذف) ---------- */
+const NEWS_DEPT = { id: 'yt-manshit', name: 'مانشيت ع السريع — الأخبار', kind: 'youtube', floor: 1, accent: '#f0b429', order: 7,
+  gates: ['رصد وتحقق', 'سكريبت النشرة', 'موافقتك قبل النشر'] };
+const NEWS_ROLES = [
+  { id: 'pn1', title: 'راصد الأخبار', resp: ['يراقب مصادر الكورة المصرية والأفريقية على مدار الساعة', 'يتحقق من كل خبر قبل ما يعدّي'], delivers: 'الخبر المتحقق منه', to: 'كاتب السكريبت' },
+  { id: 'pn2', title: 'كاتب السكريبت', resp: ['يحوّل الخبر المتحقق لسكريبت نشرة من ٥ أسطر'], delivers: 'سكريبت النشرة', to: 'التعليق الصوتي + الموشن جرافيك' },
+  { id: 'pn3', title: 'التعليق الصوتي', resp: ['التعليق الصوتي للنشرة'], delivers: 'الصوت', to: 'الموشن جرافيك' },
+  { id: 'pn4', title: 'الموشن جرافيك', resp: ['الصفحة وباكدج الموشن للنشرة'], delivers: 'الفيديو الجاهز', to: 'النشر' },
+  { id: 'pn5', title: 'النشر', resp: ['الرفع على يوتيوب', 'العنوان والوصف والتاجز'], delivers: 'الرابط المنشور', to: 'المالك' },
+  { id: 'pn6', title: 'منسّق النشرة', resp: ['يوزّع الشغل بين الأدوار', 'يقف عند موافقتك قبل أي نشر'], delivers: 'حالة النشرة وطلب الموافقة', to: 'المالك' },
+];
+const NEWS_EDITIONS = [
+  { id: 'tn1', title: 'نشرة ١ — بيراميدز في الصدارة بسبعة وعشرين نقطة', link: 'https://youtube.com/shorts/Ipu_jPm4ALc' },
+  { id: 'tn2', title: 'نشرة ٢ — تلات انتصارات مصرية في أفريقيا', link: 'https://youtube.com/shorts/w-4L8U_QYDI' },
+  { id: 'tn3', title: 'نشرة ٣ — المنتخب تاني في مجموعته بتمانية نقاط', link: 'https://youtube.com/shorts/cxGW-SetCAY' },
+];
+function ensureNews(s) {
+  if (s.settings.newsDeskV1) return;
+  s.settings.newsDeskV1 = true;
+  if (s.departments.some(d => d.id === NEWS_DEPT.id)) return;
+  s.departments.push({ ...NEWS_DEPT });
+  NEWS_ROLES.forEach(r => s.people.push({ id: r.id, title: r.title, deptId: NEWS_DEPT.id, responsibilities: r.resp, delivers: r.delivers, deliversTo: r.to, kind: 'persona', status: 'available', updatedAt: null, isDemo: false }));
+  const pr = { id: 'prn1', name: 'مانشيت ع السريع — نشرات الأخبار', clientId: '', status: 'doing', isDemo: false };
+  s.projects.unshift(pr);
+  const day = '2026-12-09';
+  s.tasks.unshift({ id: 'tn0', title: 'رصد الأخبار — كل ٣٠ دقيقة (شغال)', projectId: pr.id, ownerId: 'pn1', due: '', status: 'doing', stage: 1,
+    output: 'فحص مصادر الكورة المصرية والأفريقية كل ٣٠ دقيقة والتحقق من كل خبر قبل النشرة',
+    createdAt: nowISO(), updatedAt: nowISO(), isDemo: false, recurring: true,
+    history: [{ at: day, kind: 'note', by: 'راصد الأخبار', note: 'مهمة متكررة شغالة كل ٣٠ دقيقة. بتتشغّل خارج التطبيق، والتطبيق مش بيعرض سجل كل دورة.' }] });
+  NEWS_EDITIONS.slice().reverse().forEach(e => s.tasks.unshift({ id: e.id, title: e.title, projectId: pr.id, ownerId: 'pn5', due: day, status: 'done', stage: 5,
+    output: 'اتنشرت على يوتيوب شورتس', link: e.link, createdAt: day, updatedAt: day, isDemo: false,
+    history: [{ at: day, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, ''), link: e.link }] }));
 }
 
 let saveTimer = null;
@@ -749,6 +787,7 @@ function fmtDate(iso) {
 }
 function fmtWhen(iso) {
   if (!iso) return 'لسه مفيش تحديث';
+  if (String(iso).length === 10) return fmtDate(iso);
   const d = new Date(iso); if (isNaN(d)) return iso;
   const diff = (Date.now() - d.getTime()) / 1000;
   if (diff < 60) return 'دلوقتي';
@@ -1000,11 +1039,13 @@ function openTask(id) {
   const hist = (t.history || []).map(h => {
     if (h.kind === 'handoff') return `<li><b>تسليم</b> ${esc(h.from || '')}${h.fromDept ? ' (' + esc(h.fromDept) + ')' : ''} → ${esc(h.to || '')}${h.toDept ? ' (' + esc(h.toDept) + ')' : ''}<br>اتسلّم: ${esc(h.what || '—')}${h.note ? '<br>ملاحظة: ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
     if (h.kind === 'status') return `<li><b>${esc(statusName(h.from))} ← ${esc(statusName(h.to))}</b>${h.note ? ' — ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
-    return `<li>${esc(h.note || h.kind)} <span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
+    return `<li>${esc(h.note || h.kind)}${h.link ? `<br><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link)}</a>` : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
   }).join('');
   const body = `
     <div class="row between wrap" style="margin-bottom:8px">${statusPill(t.status)}${demoPill(t)}<span class="mut2">${esc(proj ? proj.name : 'بدون مشروع')}</span></div>
     <div class="field"><label>المخرج المطلوب</label><div>${esc(t.output || '—')}</div></div>
+    ${t.link ? `<div class="field"><label>الرابط المنشور</label><a class="btn tiny primary" href="${esc(t.link)}" target="_blank" rel="noopener">افتح على يوتيوب</a></div>` : ''}
+    ${t.recurring ? '<div class="field"><label>النوع</label><div><span class="pill doing">متكررة · شغالة</span></div></div>' : ''}
     <div class="field"><label>مسؤول التسليم</label><div>${owner ? esc(owner.title) + ' — ' + esc((deptById(owner.deptId) || {}).name || '') : 'بدون'}</div></div>
     <div class="field"><label>الموعد</label><div>${esc(fmtDate(t.due))}</div></div>
     <div class="field"><label>حرّك الحالة</label>
@@ -1138,9 +1179,10 @@ function viewDept(id) {
   const d = deptById(id); if (!d) return '<div class="empty">القسم اتحذف.</div>';
   const ppl = peopleOf(id);
   const gates = ({ films: ['استلام الطلب', 'تجهيز المحتوى', 'إعداد المرجع', 'التوليد', 'المراجعة', 'التسليم'], youtube: ['الفكرة والزاوية', 'السكريبت', 'الباكدج الكامل'], tiktok: ['الفكرة والهوك', 'السكريبت والمونتاج', 'الباكدج الكامل'] })[d.kind] || [];
+  const gatesList = d.gates || gates;
   return `<div class="hero" style="border-color:${esc(d.accent)}"><h1>${esc(d.name)}</h1><div class="sub">${ppl.length} دور · الدور ${Number(d.floor) + 1}</div></div>
     <div class="btn-row" style="margin:12px 0"><button class="btn" data-add-person="${esc(d.id)}">+ دور</button><button class="btn" data-edit-dept="${esc(d.id)}">تعديل القسم</button><button class="btn danger" data-del-dept="${esc(d.id)}">حذف</button></div>
-    ${gates.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gates.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
+    ${gatesList.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gatesList.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
     <div class="sect"><h2>الأدوار</h2></div>
     <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار.</div>'}</div>`;
 }
@@ -2315,4 +2357,4 @@ boot();
 
 </script>
 </body>
-  </html>
+      </html>
