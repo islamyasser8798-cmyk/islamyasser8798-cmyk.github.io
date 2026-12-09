@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
+<link rel="modulepreload" href="../office/vendor/three.module.js">
 <style>
 @font-face{font-family:Cairo;src:url(../office/assets/fonts/cairo-arabic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Cairo;src:url(../office/assets/fonts/cairo-latin.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
@@ -152,6 +153,15 @@ b,strong{font-weight:700}
 .floor-switch button.on{background:var(--gold);color:#171204;font-weight:700}
 .stage-tip{position:absolute;inset-inline:0;bottom:0;padding:6px 10px;font-size:11px;color:var(--muted-2);background:linear-gradient(0deg,rgba(7,11,20,.9),transparent);text-align:center}
 .stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;color:var(--muted)}
+/* شاشة تحميل المشهد: العلامة بتظهر من أول لحظة بدل السواد */
+.stage-load{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(120% 90% at 50% 30%,#101a2e 0%,#070b14 72%);transition:opacity .35s ease}
+.stage-load.hidden{opacity:0;pointer-events:none}
+.sl-mark{width:58px;height:58px;border:1.5px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px;letter-spacing:.5px;animation:slPulse 1.7s ease-in-out infinite}
+.sl-bar{width:124px;height:2px;background:rgba(217,178,106,.18);border-radius:2px;overflow:hidden}
+.sl-bar i{display:block;height:100%;width:38%;background:var(--gold);animation:slSlide 1.15s ease-in-out infinite}
+.sl-txt{font-size:12px;color:var(--muted)}
+@keyframes slPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,178,106,.26);opacity:.86}50%{box-shadow:0 0 24px 2px rgba(217,178,106,.22);opacity:1}}
+@keyframes slSlide{0%{transform:translateX(-115%)}100%{transform:translateX(320%)}}
 
 /* map (2D) */
 .map{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -989,6 +999,11 @@ function viewOffice() {
   return `
   <div class="stage-wrap">
     <canvas id="stage3d"></canvas>
+    <div id="stageLoad" class="stage-load">
+      <div class="sl-mark">IY</div>
+      <div class="sl-bar"><i></i></div>
+      <div class="sl-txt">بيت حمّل المكتب…</div>
+    </div>
     <div id="stageMsg" class="stage-msg hidden"></div>
     <div class="stage-hud">
       <div class="floor-switch" id="floorSwitch">${floors}</div>
@@ -1249,9 +1264,9 @@ let THREE = null;
 let renderer, scene, camera, root, raycaster, pointer;
 let anim = null, running = false, lastT = 0, frames = 0;
 let floorGroup = null, floorIndex = 0;
-let chars = [], deptZones = [];
+let chars = [], deptZones = [], signs = [], tmpV = null;
 let dragging = false, lastX = 0, lastY = 0, pinchDist = 0, moved = 0;
-const cam = { theta: Math.PI * 0.5, phi: 0.82, radius: 34, tx: 0, ty: 0, tz: 0 };
+const cam = { theta: Math.PI * 0.5, phi: 0.95, radius: 34, tx: 0, ty: 1.5, tz: 0 };
 let onPickPerson = null, onPickDept = null;
 let canvasEl = null;
 
@@ -1267,7 +1282,7 @@ function disposeGroup(g) {
   });
 }
 
-function makeLabel(text, color) {
+function makeLabel(text, color, isSign) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 64;
   const x = c.getContext('2d');
@@ -1287,6 +1302,7 @@ function makeLabel(text, color) {
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
   const sp = new THREE.Sprite(mat);
   sp.scale.set(2.1, 0.54, 1);
+  if (isSign) sp.userData.sign = true;
   return sp;
 }
 
@@ -1350,7 +1366,7 @@ function buildFilmsFloor() {
   // استقبال
   const rec = new THREE.Mesh(new THREE.BoxGeometry(6, 1.15, 1.6), new THREE.MeshLambertMaterial({ color: 0x1b2b47 }));
   rec.position.set(0, 0.57, 7.2); g.add(rec);
-  const recSign = makeLabel('الاستقبال', '#d9b26a');
+  const recSign = makeLabel('الاستقبال', '#d9b26a', true);
   recSign.position.set(0, 2.35, 7.2); recSign.scale.set(3.6, 0.95, 1); g.add(recSign);
 
   // غرفة الاجتماعات
@@ -1361,7 +1377,7 @@ function buildFilmsFloor() {
   legs.position.y = 0.4;
   mr.add(table, legs);
   mr.position.set(-8.5, 0, 2.5); g.add(mr);
-  const mrSign = makeLabel('غرفة الاجتماعات', '#6ea8d8');
+  const mrSign = makeLabel('غرفة الاجتماعات', '#6ea8d8', true);
   mrSign.position.set(-8.5, 2.2, 2.5); mrSign.scale.set(4.2, 1.0, 1); g.add(mrSign);
   for (let i = 0; i < 6; i++) {
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshLambertMaterial({ color: 0x1e2c46 }));
@@ -1378,7 +1394,7 @@ function buildFilmsFloor() {
     const col = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.6, 0.08), new THREE.MeshLambertMaterial({ color: new THREE.Color(c).multiplyScalar(0.32) }));
     col.position.set(6 - 3.0 + i * 2.0, 2.6, -7.44); g.add(col);
   });
-  const boardSign = makeLabel('لوحة المهام', '#d9b26a');
+  const boardSign = makeLabel('لوحة المهام', '#d9b26a', true);
   boardSign.position.set(6, 5.3, -7.6); boardSign.scale.set(3.8, 0.95, 1); g.add(boardSign);
   const bzone = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.1, 3.2), new THREE.MeshLambertMaterial({ color: 0x16223a }));
   bzone.position.set(6, 0.02, -5.6);
@@ -1393,7 +1409,7 @@ function buildFilmsFloor() {
     const ch = personMesh(p, dept, x, z - 1.05, 0);
     g.add(ch); chars.push(ch);
   });
-  const fSign = makeLabel(dept.name, dept.accent);
+  const fSign = makeLabel(dept.name, dept.accent, true);
   fSign.position.set(-1.5, 2.75, -2.5); fSign.scale.set(5.4, 1.25, 1); g.add(fSign);
 
   // زون القسم
@@ -1420,7 +1436,7 @@ function buildYoutubeFloor() {
     g.add(floorTile); deptZones.push({ obj: floorTile, deptId: d.id });
     const back = wall(cellW - 0.7, 2.6, 0.14, new THREE.Color(d.accent).multiplyScalar(0.35).getHex());
     back.position.set(cx, 1.3, cz - (cellD - 0.7) / 2); g.add(back);
-    const sign = makeLabel(d.name, d.accent);
+    const sign = makeLabel(d.name, d.accent, true);
     sign.position.set(cx, 3.2, cz - (cellD - 0.7) / 2); sign.scale.set(4.6, 1.15, 1); g.add(sign);
     const ppl = peopleOf(d.id);
     ppl.forEach((p, j) => {
@@ -1448,7 +1464,7 @@ function buildTiktokFloor() {
     const ch = personMesh(p, d, x, z - 1.05, 0);
     g.add(ch); chars.push(ch);
   });
-  const sign = makeLabel(d.name, d.accent);
+  const sign = makeLabel(d.name, d.accent, true);
   sign.position.set(0, 3.4, -7); sign.scale.set(6, 1.4, 1); g.add(sign);
   const zone = new THREE.Mesh(new THREE.BoxGeometry(20, 0.1, 14), new THREE.MeshLambertMaterial({ color: 0x171225 }));
   zone.position.set(0, 0.02, 0);
@@ -1465,7 +1481,13 @@ function fitRadius(i) {
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
   const dh = (fw * 1.12) / (2 * Math.tan(hFov / 2));
   const dv = (fd * 1.05) / (2 * Math.tan(vFov / 2));
-  return Math.max(20, Math.min(80, Math.max(dh, dv) * 0.78));
+  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.72));
+}
+
+function collectSigns() {
+  signs = [];
+  if (!floorGroup) return;
+  floorGroup.traverse(o => { if (o.isSprite && o.userData.sign) signs.push(o); });
 }
 
 function buildFloor(i) {
@@ -1475,8 +1497,10 @@ function buildFloor(i) {
   root.add(floorGroup);
   floorIndex = i;
   cam.radius = fitRadius(i);
-  cam.phi = i === 1 ? 0.78 : 0.82;
+  cam.phi = i === 1 ? 0.92 : 0.95;
+  cam.ty = i === 1 ? 2.4 : 1.5;
   cam.theta = Math.PI * 0.5;
+  collectSigns();
   updateCamera();
 }
 
@@ -1488,7 +1512,7 @@ function updateCamera() {
     cam.ty + r * Math.cos(cam.phi),
     cam.tz + r * Math.sin(cam.phi) * Math.sin(cam.theta)
   );
-  camera.lookAt(cam.tx, 0.6, cam.tz);
+  camera.lookAt(cam.tx, 0.8, cam.tz);
 }
 
 function render(now) {
@@ -1498,10 +1522,20 @@ function render(now) {
   if (t - lastT < 33) return; // ~30fps
   lastT = t;
   // حركة خفيفة للشخصيات + إخفاء الأسماء لما المشهد بعيد
-  const showLabels = cam.radius < 30 || chars.length <= 8;
+  const showLabels = cam.radius < 24 || chars.length <= 6;
   for (const c of chars) {
     c.position.y = Math.sin(t * 0.0012 + c.userData.phase) * 0.035;
     if (c.userData.label) c.userData.label.visible = showLabels;
+  }
+  // لوحة اسم واحدة بس: أقرب غرفة للكاميرا. الباقي يتعرف عليه بالدوس على المكان.
+  if (signs.length) {
+    if (!tmpV) tmpV = new THREE.Vector3();
+    let best = -1, bd = Infinity;
+    for (let i = 0; i < signs.length; i++) {
+      const d = signs[i].getWorldPosition(tmpV).distanceTo(camera.position);
+      if (d < bd) { bd = d; best = i; }
+    }
+    for (let i = 0; i < signs.length; i++) signs[i].visible = i === best;
   }
   renderer.render(scene, camera);
 }
@@ -1585,6 +1619,12 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 140);
   root = new THREE.Group();
   scene.add(root);
+
+  // أرضية كبيرة تحت المشهد: تمنع السواد حوالين الدور وتدي إحساس بالمسافة
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshLambertMaterial({ color: 0x0b1220 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.14;
+  scene.add(ground);
 
   const hemi = new THREE.HemisphereLight(0xdce8ff, 0x101a2c, 1.25);
   const dir = new THREE.DirectionalLight(0xfff0d0, 1.5);
@@ -1706,6 +1746,7 @@ async function init3D() {
       onDept: id => { if (id === '__board__') { location.hash = '#/tasks'; } else { location.hash = '#/dept/' + id; } },
     });
     office3dOn = true;
+    hideLoader();
     const ro = new ResizeObserver(() => { if (office) office.resize(); });
     ro.observe(canvas);
     canvas._ro = ro;
@@ -1715,9 +1756,16 @@ async function init3D() {
     showFallback('مشهد 3D مشتغلش على الجهاز ده. الخريطة واللوحة شغالين عادي.');
   }
   function showFallback(text) {
+    hideLoader();
     if (msg) { msg.textContent = text; msg.classList.remove('hidden'); }
     const tip = document.getElementById('stageTip'); if (tip) tip.textContent = text;
     toggleMap(true);
+  }
+  function hideLoader() {
+    const ld = document.getElementById('stageLoad');
+    if (!ld) return;
+    ld.classList.add('hidden');
+    setTimeout(() => { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 520);
   }
 }
 function resize3D() { if (office) office.resize(); }
@@ -2033,4 +2081,4 @@ boot();
 
 </script>
 </body>
-    </html>
+</html>
