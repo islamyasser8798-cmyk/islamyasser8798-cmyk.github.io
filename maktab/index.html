@@ -1217,7 +1217,7 @@ function viewNewsroom() {
   const d = deptById('yt-manshit');
   if (!d) return '<div class="empty">غرفة مانشيت اتحذفت من الأقسام.</div>';
   const ppl = peopleOf(d.id);
-  const eds = s.tasks.filter(t => t.link && t.projectId === 'prn1').slice().reverse();
+  const eds = s.tasks.filter(t => t.link && t.projectId === 'prn1');
   const mon = s.tasks.find(t => t.recurring && t.ownerId === 'pn1');
   const last = eds[eds.length - 1];
   const tile = p => {
