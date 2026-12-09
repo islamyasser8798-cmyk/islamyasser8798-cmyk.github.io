@@ -271,6 +271,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .scene textarea{min-height:64px}
 .scene .btn.tiny{min-height:30px}
 
+/* newsroom */
+.nr-entry{width:100%;display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:var(--r);border:1px solid #f0b429;background:linear-gradient(120deg,rgba(240,180,41,.22),rgba(240,180,41,.06));color:var(--txt);font-family:inherit;text-align:start;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.nr-entry b{display:block;font-size:14px;color:#f5d98a}.nr-entry small{font-size:11.5px;color:var(--muted)}
+.nr-entry:active,.nr-tile:active,.nr-ed:active{transform:scale(.97);box-shadow:0 0 0 2px rgba(240,180,41,.45)}
+.nr-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#f5d98a}
+.nr-live i{width:9px;height:9px;border-radius:50%;background:#4ad98a;box-shadow:0 0 0 0 rgba(74,217,138,.6);animation:nrp 1.6s infinite}
+@keyframes nrp{70%{box-shadow:0 0 0 9px rgba(74,217,138,0)}100%{box-shadow:0 0 0 0 rgba(74,217,138,0)}}
+.nr-hero{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);border:1px solid #f0b429;background:radial-gradient(500px 200px at 85% -30%,rgba(240,180,41,.35),transparent 70%),linear-gradient(160deg,#241a05,#0a0f1c)}
+.nr-hero h1{font-size:20px;color:#f5d98a}.nr-hero .sub{font-size:12.5px;color:var(--muted)}
+.nr-mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#f5d98a,#f0b429);color:#171204;font-weight:800;font-size:26px;display:grid;place-items:center}
+.nr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.nr-stats div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;text-align:center}
+.nr-stats b{display:block;font-size:18px;color:#f5d98a}.nr-stats span{font-size:11px;color:var(--muted)}
+.nr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nr-tile{display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:10px;border-radius:var(--r-sm);border:1px solid #5b4a22;background:linear-gradient(170deg,#1c1608,#0d1220);color:var(--txt);font-family:inherit;text-align:start;cursor:pointer;transition:transform .12s,box-shadow .12s;min-height:96px}
+.nr-tile b{font-size:13.5px;color:#f5d98a}.nr-tile small{font-size:11px;color:var(--muted);line-height:1.5}
+.nr-scr{display:flex;gap:3px}.nr-scr i{width:16px;height:10px;border-radius:2px;background:#f0b429;opacity:.85;animation:nrb 2.4s infinite}.nr-scr i:nth-child(2){animation-delay:.5s;opacity:.6}.nr-scr i:nth-child(3){animation-delay:1s;opacity:.4}
+@keyframes nrb{50%{opacity:.25}}
+.nr-desk{border:1px solid #5b4a22;border-radius:var(--r);padding:12px;background:var(--panel)}
+.nr-last{font-weight:700;margin:4px 0 8px;color:#f5d98a}
+.nr-ed{width:100%;text-align:start;font-family:inherit;color:var(--txt);cursor:pointer;transition:transform .12s}
+
 </style>
 </head>
 <body>
@@ -1103,6 +1125,7 @@ function viewOffice() {
     </div>
     <div class="stage-tip" id="stageTip">اسحب لتدوير المكتب · دوس على أي شخصية تفتح بطاقتها</div>
   </div>
+  <button class="nr-entry" data-go="#/newsroom"><span class="nr-live"><i></i></span><span class="grow"><b>غرفة مانشيت ع السريع</b><small>شغالة النهارده · دوس تدخلها</small></span><span>‹</span></button>
   <div id="floorMap" class="sect" style="display:none"><h2>خريطة الدور</h2><span class="mut2" id="floorMapName"></span></div>
   <div id="mapGrid" class="map" style="display:none"></div>
 
@@ -1185,6 +1208,37 @@ function viewDept(id) {
     ${gatesList.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gatesList.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
     <div class="sect"><h2>الأدوار</h2></div>
     <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار.</div>'}</div>`;
+}
+
+
+/* ---------- غرفة مانشيت: عرض تفاعلي خفيف ---------- */
+function viewNewsroom() {
+  const s = st();
+  const d = deptById('yt-manshit');
+  if (!d) return '<div class="empty">غرفة مانشيت اتحذفت من الأقسام.</div>';
+  const ppl = peopleOf(d.id);
+  const eds = s.tasks.filter(t => t.link && t.projectId === 'prn1').slice().reverse();
+  const mon = s.tasks.find(t => t.recurring && t.ownerId === 'pn1');
+  const last = eds[eds.length - 1];
+  const tile = p => {
+    const role = p.id === 'pn1' && mon ? 'الرصد شغال · كل ٣٠ دقيقة' : p.id === 'pn5' && last ? 'آخر نشرة: ' + last.title.replace(/^نشرة \S+ — /, '') : p.id === 'pn6' ? 'بيوقف قبل النشر لموافقتك' : (p.delivers || '');
+    return `<button class="nr-tile" data-open-person="${esc(p.id)}"><span class="nr-scr"><i></i><i></i><i></i></span><b>${esc(p.title)}</b><small>${esc(role)}</small></button>`;
+  };
+  return `<div class="nr">
+    <div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button><span class="nr-live"><i></i> شغالة النهارده</span></div>
+    <div class="nr-hero"><div class="nr-mark">م</div><div class="grow"><h1>مانشيت ع السريع</h1><div class="sub">غرفة الأخبار · نشرات يوتيوب شورتس</div></div></div>
+    <div class="nr-stats"><div><b>${eds.length}</b><span>نشرات اتنشرت النهارده</span></div><div><b>٣٠ د</b><span>دورة الرصد</span></div><div><b>${ppl.length}</b><span>أدوار</span></div></div>
+    <div class="sect"><h2>الأدوار</h2><span class="mut2" style="font-size:12px">دوس على أي دور</span></div>
+    <div class="nr-grid">${ppl.map(tile).join('')}</div>
+    <div class="sect"><h2>مكتب النشرة</h2></div>
+    <div class="nr-desk">
+      ${last ? `<div class="mut2" style="font-size:12px">آخر نشرة</div><div class="nr-last">${esc(last.title)}</div><a class="btn tiny primary" href="${esc(last.link)}" target="_blank" rel="noopener">افتح على يوتيوب</a>` : '<div class="empty">مفيش نشرات لسه.</div>'}
+      <div class="list" style="margin-top:10px">${eds.slice().reverse().map(t => `<button class="item nr-ed" data-open-task="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div><div class="s">${esc(fmtWhen(t.updatedAt))} · سجل التسليم والرابط</div></div></button>`).join('')}</div>
+    </div>
+    <div class="sect"><h2>القناة</h2></div>
+    <a class="item" href="https://www.youtube.com/@mancheet-alsaree3" target="_blank" rel="noopener"><div class="grow"><div class="t">@mancheet-alsaree3</div><div class="s">يوتيوب · مانشيت ع السريع</div></div></a>
+    <p class="mut2" style="margin-top:12px;font-size:12px">النشر بيوقف عند موافقتك. الرصد بيشتغل خارج التطبيق وهو مش بيرسل سجل كل دورة هنا.</p>
+  </div>`;
 }
 
 /* ---------- projects / clients ---------- */
@@ -1628,6 +1682,11 @@ function buildYoutubeFloor() {
     g.add(floorTile); deptZones.push({ obj: floorTile, deptId: d.id });
     const back = wall(cellW - 0.7, 2.6, 0.14, new THREE.Color(d.accent).multiplyScalar(0.35).getHex());
     back.position.set(cx, 1.3, cz - (cellD - 0.7) / 2); g.add(back);
+    if (d.id === 'yt-manshit') {
+      floorTile.material.color.set(0x3a2d0c); floorTile.material.emissive = new THREE.Color(0x2a1f06);
+      for (let k = 0; k < 3; k++) { const scr = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.95, 0.06), new THREE.MeshBasicMaterial({ color: [0xf0d49a, 0xd9b26a, 0xf5e2b0][k] })); scr.position.set(cx + (k - 1) * 1.9, 1.5, cz - (cellD - 0.7) / 2 + 0.12); g.add(scr); }
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(cellW - 0.7, 0.1, 0.1), new THREE.MeshBasicMaterial({ color: 0xf0b429 })); bar.position.set(cx, 2.65, cz - (cellD - 0.7) / 2 + 0.1); g.add(bar);
+    }
     const sign = makeLabel(d.name, d.accent, true);
     sign.position.set(cx, 3.2, cz - (cellD - 0.7) / 2); sign.scale.set(4.6, 1.15, 1); g.add(sign);
     const ppl = peopleOf(d.id);
@@ -1791,7 +1850,8 @@ function pick(e) {
   const zoneHits = raycaster.intersectObjects(deptZones.map(z => z.obj), false);
   if (zoneHits.length) {
     const z = deptZones.find(x => x.obj === zoneHits[0].object);
-    if (z && onPickDept) return onPickDept(z.deptId);
+    if (z && z.obj.material && z.obj.material.emissive) { const m = z.obj.material, prev = m.emissive.getHex(); m.emissive.set(0x5a4510); setTimeout(() => m.emissive.setHex(prev), 260); }
+    if (z && onPickDept) return setTimeout(() => onPickDept(z.deptId), 120);
   }
 }
 
@@ -1924,7 +1984,7 @@ function route() {
   document.querySelectorAll('.tabbar a').forEach(a => {
     const t = a.dataset.tab;
     const on = (t === 'office' && r === '#/office') || (t === 'today' && r === '#/today') ||
-      (t === 'tasks' && (r === '#/tasks' || r === '#/task')) || (t === 'team' && (r === '#/team' || r === '#/person' || r === '#/dept')) ||
+      (t === 'tasks' && (r === '#/tasks' || r === '#/task')) || (t === 'office' && r === '#/newsroom') || (t === 'team' && (r === '#/team' || r === '#/person' || r === '#/dept')) ||
       (t === 'more' && ['#/more', '#/projects', '#/clients', '#/settings'].includes(r));
     a.classList.toggle('on', !!on);
   });
@@ -1936,6 +1996,7 @@ function route() {
   if (r === '#/tasks') { el.innerHTML = viewTasks(taskFilter); return; }
   if (r === '#/team') { el.innerHTML = viewTeam(); return; }
   if (r === '#/dept') { el.innerHTML = viewDept(id); return; }
+  if (r === '#/newsroom') { el.innerHTML = viewNewsroom(); return; }
   if (r === '#/more') { el.innerHTML = viewMore(); return; }
   if (r === '#/projects') { el.innerHTML = viewProjects(); return; }
   if (r === '#/clients') { el.innerHTML = viewClients(); return; }
@@ -1963,7 +2024,7 @@ async function init3D() {
     if (currentRoute !== '#/office') return;
     office = await mod.mountOffice(canvas, {
       onPerson: id => { location.hash = '#/person/' + id; },
-      onDept: id => { if (id === '__board__') { location.hash = '#/tasks'; } else { location.hash = '#/dept/' + id; } },
+      onDept: id => { if (id === '__board__') { location.hash = '#/tasks'; } else if (id === 'yt-manshit') { location.hash = '#/newsroom'; } else { location.hash = '#/dept/' + id; } },
     });
     office3dOn = true;
     hideLoader();
@@ -2124,6 +2185,10 @@ function openTaskForm(t) {
 
 /* ---------- global events ---------- */
 document.addEventListener('click', e => {
+  const opp = e.target.closest('[data-open-person]');
+  if (opp) { openPerson(opp.dataset.openPerson); return; }
+  const opt2 = e.target.closest('[data-open-task]');
+  if (opt2) { openTask(opt2.dataset.openTask); return; }
   const goEl = e.target.closest('[data-go]');
   if (goEl) { const h = goEl.dataset.go; if (h) { if (sheetOpen()) closeSheet(); location.hash = h; return; } }
 
