@@ -293,6 +293,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .nr-last{font-weight:700;margin:4px 0 8px;color:#f5d98a}
 .nr-ed{width:100%;text-align:start;font-family:inherit;color:var(--txt);cursor:pointer;transition:transform .12s}
 
+.rail-chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px}
+.rail-chips button{flex:none;border:1px solid var(--line-2);background:transparent;color:var(--gold,#d4af37);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px}
+.wk-card{display:block;width:100%;text-align:start;border:1px solid var(--line-2);background:transparent;color:inherit;border-radius:var(--r-sm);padding:10px 12px;font:inherit}
+.wk-card .t{font-weight:700;margin-top:6px}.wk-card .s{font-size:12px;color:var(--muted);margin-top:3px}
+.wk-chain{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px}.wk-chain i{opacity:.5;font-style:normal}
+.wk-n{padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}.wk-n.on{background:#d4af37;color:#111;border-color:#d4af37;font-weight:700}
+.chkbox{display:flex;flex-direction:column;gap:6px}.chk{display:flex;gap:8px;align-items:center;font-size:13.5px}
+
 </style>
 </head>
 <body>
@@ -478,6 +486,7 @@ function blankState() {
     projects: [],
     tasks: [],
     clients: [],
+    meetings: [],
     integrations: INTEGRATIONS.map(i => ({ ...i, connected: false })),
   };
 }
@@ -539,6 +548,7 @@ function migrate(old) {
   s.projects = Array.isArray(old.projects) ? old.projects : [];
   s.tasks = (Array.isArray(old.tasks) ? old.tasks : []).map(t => ({ stage: t.status === 'done' ? 5 : t.status === 'review' ? 4 : t.status === 'doing' ? 1 : 0, ...t }));
   s.clients = Array.isArray(old.clients) ? old.clients : [];
+  s.meetings = Array.isArray(old.meetings) ? old.meetings : [];
   s.integrations = Array.isArray(old.integrations) && old.integrations.length ? old.integrations : base.integrations;
   s.schema = SCHEMA;
   ensureNews(s);
@@ -702,6 +712,7 @@ function handoffTask(id, { toOwnerId, what, note }) {
   t.ownerId = toOwnerId; t.updatedAt = nowISO();
   t.history.unshift({
     at: nowISO(), kind: 'handoff',
+    fromId: fromOwner ? fromOwner.id : '', toId: toOwner ? toOwner.id : '',
     from: fromOwner ? fromOwner.title : 'بدون مالك',
     fromDept: fromDept ? fromDept.name : '',
     to: toOwner ? toOwner.title : 'بدون مالك',
@@ -710,6 +721,45 @@ function handoffTask(id, { toOwnerId, what, note }) {
   });
   commit(); return t;
 }
+/* ---------- طلبات (أوردرات) واجتماعات ---------- */
+function addOrder(data) {
+  const coord = (data.deptId && state.people.find(p => p.deptId === data.deptId)) || state.people.find(p => p.deptId === 'films') || state.people[0];
+  const t = addTask({ title: data.title, projectId: data.projectId || '', ownerId: coord ? coord.id : '', status: 'doing', stage: 0, output: data.output || '', due: data.due || '' });
+  t.history.unshift({ at: nowISO(), kind: 'note', by: 'المالك', note: 'طلب جديد اتسجّل واستلمه ' + (coord ? coord.title : 'أول دور') });
+  t.isOrder = true; commit(); return t;
+}
+function orderChain(taskId) {
+  const t = state.tasks.find(x => x.id === taskId); if (!t) return [];
+  const hs = (t.history || []).filter(h => h.kind === 'handoff').slice().reverse();
+  const find = (id, title) => state.people.find(p => p.id === id) || state.people.find(p => p.title === title) || null;
+  const out = [];
+  const push = (id, title) => { const p = find(id, title); const e = { id: p ? p.id : '', title: p ? p.title : title }; if (!out.length || out[out.length - 1].id !== e.id || !e.id) out.push(e); };
+  if (hs.length) { push(hs[0].fromId, hs[0].from); hs.forEach(h => push(h.toId, h.to)); }
+  else { const o = state.people.find(p => p.id === t.ownerId); if (o) push(o.id, o.title); }
+  return out;
+}
+function addMeeting(data) {
+  const m = { id: uid('m'), title: data.title || 'اجتماع', taskId: data.taskId || '', callerId: data.callerId || '', attendeeIds: data.attendeeIds || [], agenda: data.agenda || '', status: 'open', createdAt: nowISO(), decisions: '', actions: [], closedAt: null };
+  state.meetings.unshift(m);
+  const t = state.tasks.find(x => x.id === m.taskId);
+  if (t) t.history.unshift({ at: nowISO(), kind: 'meeting', by: 'المالك', note: 'اجتماع اتفتح: ' + m.title, meetingId: m.id });
+  commit(); return m;
+}
+function closeMeeting(id, { decisions, actions, handoffToId }) {
+  const m = state.meetings.find(x => x.id === id); if (!m || m.status !== 'open') return null;
+  m.decisions = decisions || ''; m.status = 'done'; m.closedAt = nowISO();
+  const t = state.tasks.find(x => x.id === m.taskId);
+  m.actions = (actions || []).filter(a => a.text).map(a => {
+    const nt = { id: uid('t'), title: a.text, projectId: t ? t.projectId : '', ownerId: a.ownerId || '', due: '', status: 'new', stage: 0, output: '', createdAt: nowISO(), updatedAt: nowISO(), isDemo: false, meetingId: m.id,
+      history: [{ at: nowISO(), kind: 'create', by: 'المالك', note: 'خرجت من اجتماع: ' + m.title }] };
+    state.tasks.unshift(nt); return { text: a.text, ownerId: a.ownerId || '', taskId: nt.id };
+  });
+  if (t) t.history.unshift({ at: nowISO(), kind: 'meeting', by: 'المالك', note: 'اجتماع اتقفل: ' + (m.decisions || 'من غير قرارات مكتوبة') + (m.actions.length ? ' · ' + m.actions.length + ' مهام جديدة' : ''), meetingId: m.id });
+  commit();
+  if (t && handoffToId) handoffTask(t.id, { toOwnerId: handoffToId, what: m.decisions || t.output, note: 'بعد اجتماع: ' + m.title });
+  return m;
+}
+const meetingById = id => state.meetings.find(m => m.id === id) || null;
 function deleteTask(id) { state.tasks = state.tasks.filter(t => t.id !== id); commit(); }
 
 /* ---------- projects & clients ---------- */
@@ -1005,6 +1055,42 @@ function taskForm(t = {}) {
   </form>`;
 }
 
+function orderForm() {
+  const projects = ['<option value="">بدون مشروع</option>'].concat(getState().projects.map(p => opt(p.id, p.name, ''))).join('');
+  return `<form id="orderForm">
+    <div class="field"><label>الطلب</label><input name="title" required placeholder="مثال: إعلان الوافل ٨ ثواني"></div>
+    <div class="field"><label>المخرج المطلوب</label><textarea name="output" placeholder="إيه اللي لازم يتسلّم في الآخر؟"></textarea></div>
+    <div class="field-2"><div class="field"><label>المشروع</label><select name="projectId">${projects}</select></div><div class="field"><label>الموعد</label><input name="due" type="date"></div></div>
+    <p class="help">الطلب بيتسجل ويستلمه المنسّق، وبعدها بتشوف مين شايله وبتسجّل التسليم بين الأدوار.</p>
+    <div class="btn-row"><button class="btn primary" type="submit">سجّل الطلب</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+const peopleOpts = (sel) => getState().people.map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, sel)).join('');
+function meetingForm(taskId) {
+  const t = getState().tasks.find(x => x.id === taskId);
+  const chain = t ? orderChain(taskId) : [];
+  const coord = getState().people.find(p => p.deptId === 'films');
+  const sug = [...new Set([...(chain.map(c => c.id).filter(Boolean)), t && t.ownerId, coord && coord.id].filter(Boolean))];
+  const chk = getState().people.filter(p => sug.includes(p.id)).map(p => `<label class="chk"><input type="checkbox" name="att" value="${esc(p.id)}" checked> ${esc(p.title)}</label>`).join('');
+  const orders = getState().tasks.filter(x => x.status !== 'done').map(x => opt(x.id, x.title, taskId || '')).join('');
+  return `<form id="meetingForm">
+    <div class="field"><label>الاجتماع بخصوص</label><select name="taskId"><option value="">اجتماع عام</option>${orders}</select></div>
+    <div class="field"><label>عنوان الاجتماع</label><input name="title" required value="${esc(t ? 'اجتماع: ' + t.title : '')}" placeholder="مثال: مراجعة سكريبت الوافل"></div>
+    <div class="field"><label>مين دعا للاجتماع</label><select name="callerId"><option value="">المالك</option>${peopleOpts(t ? t.ownerId : '')}</select></div>
+    <div class="field"><label>الحضور (اتقترحوا من اللي شالوا الطلب)</label><div class="chkbox">${chk || '<span class="mut2">اختار الطلب الأول</span>'}</div></div>
+    <div class="field"><label>جدول الأعمال</label><textarea name="agenda" placeholder="النقط اللي هتتناقش"></textarea></div>
+    <div class="btn-row"><button class="btn primary" type="submit">افتح الاجتماع</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+function closeMeetingForm(m) {
+  const row = i => `<div class="field-2"><div class="field"><input name="at${i}" placeholder="مهمة ناتجة ${i}"></div><div class="field"><select name="ao${i}"><option value="">مين مسؤول</option>${peopleOpts('')}</select></div></div>`;
+  const hand = m.taskId ? `<div class="field"><label>سلّم الطلب بعد الاجتماع لـ (اختياري)</label><select name="handTo"><option value="">من غير تسليم</option>${peopleOpts('')}</select></div>` : '';
+  return `<form id="closeMeetingForm" data-id="${esc(m.id)}">
+    <div class="field"><label>اتقرر إيه</label><textarea name="decisions" required placeholder="القرارات في سطرين"></textarea></div>
+    ${row(1)}${row(2)}${row(3)}${hand}
+    <div class="btn-row"><button class="btn primary" type="submit">اقفل واحفظ المحضر</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
 function handoffForm(t) {
   const st = getState();
   const cur = personById(t.ownerId);
@@ -1090,6 +1176,7 @@ function openTask(id) {
   const hist = (t.history || []).map(h => {
     if (h.kind === 'handoff') return `<li><b>تسليم</b> ${esc(h.from || '')}${h.fromDept ? ' (' + esc(h.fromDept) + ')' : ''} → ${esc(h.to || '')}${h.toDept ? ' (' + esc(h.toDept) + ')' : ''}<br>اتسلّم: ${esc(h.what || '—')}${h.note ? '<br>ملاحظة: ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
     if (h.kind === 'status') return `<li><b>${esc(statusName(h.from))} ← ${esc(statusName(h.to))}</b>${h.note ? ' — ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
+    if (h.kind === 'meeting') return `<li><b>اجتماع</b> ${esc(h.note || '')}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
     return `<li>${esc(h.note || h.kind)}${h.link ? `<br><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link)}</a>` : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
   }).join('');
   const body = `
@@ -1102,7 +1189,7 @@ function openTask(id) {
     <div class="field"><label>حرّك الحالة</label>
       <div class="btn-row">${['new', 'doing', 'review', 'done'].map(s => `<button class="btn tiny ${t.status === s ? 'primary' : ''}" data-status="${esc(s)}">${esc(statusName(s))}</button>`).join('')}</div>
     </div>
-    <div class="btn-row"><button class="btn" data-handoff="${esc(t.id)}">تسليم لقسم/دور تاني</button><button class="btn" data-edit-task="${esc(t.id)}">تعديل</button></div>
+    <div class="btn-row"><button class="btn" data-handoff="${esc(t.id)}">تسليم لقسم/دور تاني</button><button class="btn" data-edit-task="${esc(t.id)}">تعديل</button><button class="btn" data-new-meeting="${esc(t.id)}">اطلب اجتماع</button></div>
     <div class="divider"></div>
     <h3 style="margin-bottom:6px">السجل</h3>
     <ul class="timeline">${hist || '<li class="mut2">مفيش سجل.</li>'}</ul>
@@ -1129,6 +1216,40 @@ function openSearch() {
 const st = () => getState();
 
 /* ---------- office ---------- */
+const firstWord = t => String(t || '').split(' ')[0];
+function workStripHTML() {
+  const s = st();
+  const open = s.tasks.filter(t => t.status !== 'done' && t.ownerId).slice(0, 6);
+  const meets = s.meetings.filter(m => m.status === 'open');
+  const cards = open.map(t => {
+    const ch = orderChain(t.id);
+    const last = (t.history || [])[0];
+    const chain = ch.map((c, i) => `<span class="wk-n ${i === ch.length - 1 ? 'on' : ''}">${esc(firstWord(c.title))}</span>`).join('<i>›</i>');
+    const owner = personById(t.ownerId);
+    return `<button class="wk-card" data-open-task="${esc(t.id)}"><div class="wk-chain">${chain}</div><div class="t">${esc(t.title)} ${statusPill(t.status)}</div><div class="s">عند ${esc(owner ? owner.title : '—')}${last ? ' · ' + esc(last.kind === 'handoff' ? 'اتسلّم: ' + (last.what || '—') : last.note || '') : ''}</div></button>`;
+  }).join('');
+  return `<div class="sect"><h2>الشغل الحي</h2><span class="mut2" style="font-size:11.5px">التسليم بيتسجّل هنا من عندك</span></div>
+    <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn primary grow" data-new-order>+ طلب جديد</button><button class="btn" data-new-meeting>اجتماع${meets.length ? ' · ' + meets.length + ' مفتوح' : ''}</button></div>
+    <div class="list">${cards || '<div class="empty">مفيش شغل شايله حد دلوقتي. اضغط «طلب جديد».</div>'}</div>`;
+}
+function viewMeetings() {
+  const s = st();
+  const card = m => {
+    const att = m.attendeeIds.map(id => personById(id)).filter(Boolean).map(p => `<span class="pill off">${esc(p.title)}</span>`).join(' ');
+    const t = s.tasks.find(x => x.id === m.taskId);
+    const caller = personById(m.callerId);
+    const acts = (m.actions || []).map(a => { const o = personById(a.ownerId); return `<li>${esc(a.text)} <span class="mut2">← ${esc(o ? o.title : 'من غير مسؤول')}</span></li>`; }).join('');
+    return `<div class="card tight" style="margin-bottom:8px"><div class="row between"><b>${esc(m.title)}</b><span class="pill ${m.status === 'open' ? 'doing' : 'done'}">${m.status === 'open' ? 'مفتوح' : 'اتقفل'}</span></div>
+      <div class="mut2" style="font-size:12px;margin:4px 0">${esc(caller ? 'دعا: ' + caller.title : 'دعا: المالك')}${t ? ' · الطلب: ' + esc(t.title) : ''} · ${esc(fmtWhen(m.createdAt))}</div>
+      <div class="chips" style="margin:6px 0">${att || '<span class="mut2">من غير حضور مسجّل</span>'}</div>
+      ${m.agenda ? `<div class="mut2" style="font-size:12.5px">جدول الأعمال: ${esc(m.agenda)}</div>` : ''}
+      ${m.status === 'done' ? `<div class="divider"></div><div><b>اتقرر:</b> ${esc(m.decisions || '—')}</div>${acts ? `<ul style="margin:6px 0 0;padding-inline-start:18px">${acts}</ul>` : ''}` : `<div class="btn-row" style="margin-top:8px"><button class="btn tiny primary" data-close-meeting="${esc(m.id)}">اقفل وسجّل القرارات</button></div>`}
+    </div>`;
+  };
+  return `<div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button><button class="btn tiny primary" data-new-meeting>+ اجتماع</button></div>
+    <div class="hero"><h1>غرفة الاجتماعات</h1><div class="sub">الاجتماع بيتفتح على طلب، والحضور بيتسجّل، والقرارات والمهام الناتجة بتدخل في الشغل.</div></div>
+    <div class="sect"><h2>الاجتماعات</h2></div>${s.meetings.length ? s.meetings.map(card).join('') : '<div class="empty">مفيش اجتماعات لسه.</div>'}`;
+}
 function viewOffice() {
   const s = st(); const c = counts(); const b = todayBuckets();
   const floors = [0, 1, 2].map(f => {
@@ -1158,6 +1279,8 @@ function viewOffice() {
   <div id="floorMap" class="sect" style="display:none"><h2>خريطة الدور</h2><span class="mut2" id="floorMapName"></span></div>
   <div id="mapGrid" class="map" style="display:none"></div>
 
+  <div class="rail-chips">${[['#/tasks', 'المهام'], ['#/projects', 'المشاريع'], ['#/clients', 'العملاء'], ['#/meetings', 'الاجتماعات'], ['#/newsroom', 'مانشيت'], ['#/today', 'اليوم'], ['#/team', 'الفريق'], ['#/more', 'الربط']].map(c => `<button data-go="${c[0]}">${c[1]}</button>`).join('')}</div>
+  ${workStripHTML()}
   <div class="kpi" style="margin-top:12px">
     <div class="k" data-go="#/tasks"><b>${c.open}</b><span>مهمة مفتوحة</span></div>
     <div class="k" data-go="#/today"><b>${b.waiting.length}</b><span>مستنية قرارك</span></div>
@@ -1235,6 +1358,9 @@ function viewDept(id) {
   return `<div class="hero" style="border-color:${esc(d.accent)}"><h1>${esc(d.name)}</h1><div class="sub">${ppl.length} دور · الدور ${Number(d.floor) + 1}</div></div>
     <div class="btn-row" style="margin:12px 0"><button class="btn" data-add-person="${esc(d.id)}">+ دور</button><button class="btn" data-edit-dept="${esc(d.id)}">تعديل القسم</button><button class="btn danger" data-del-dept="${esc(d.id)}">حذف</button></div>
     ${gatesList.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gatesList.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
+    <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn primary grow" data-new-order data-dept="${esc(d.id)}">+ طلب لـ ${esc(d.name)}</button><button class="btn" data-new-meeting>اجتماع</button></div>
+    <div class="sect"><h2>شغل القسم دلوقتي</h2></div>
+    <div class="list">${(() => { const ids = ppl.map(p => p.id); const ts = st().tasks.filter(t => ids.includes(t.ownerId) && t.status !== 'done'); return ts.length ? ts.map(taskRow).join('') : '<div class="empty">مفيش شغل مفتوح عند القسم ده. سجّل طلب.</div>'; })()}</div>
     <div class="sect"><h2>الأدوار</h2></div>
     <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار.</div>'}</div>`;
 }
@@ -2014,7 +2140,7 @@ function route() {
   document.querySelectorAll('.tabbar a').forEach(a => {
     const t = a.dataset.tab;
     const on = (t === 'office' && r === '#/office') || (t === 'today' && r === '#/today') ||
-      (t === 'tasks' && (r === '#/tasks' || r === '#/task')) || (t === 'office' && r === '#/newsroom') || (t === 'team' && (r === '#/team' || r === '#/person' || r === '#/dept')) ||
+      (t === 'tasks' && (r === '#/tasks' || r === '#/task')) || (t === 'office' && (r === '#/newsroom' || r === '#/meetings')) || (t === 'team' && (r === '#/team' || r === '#/person' || r === '#/dept')) ||
       (t === 'more' && ['#/more', '#/projects', '#/clients', '#/settings'].includes(r));
     a.classList.toggle('on', !!on);
   });
@@ -2026,6 +2152,7 @@ function route() {
   if (r === '#/tasks') { el.innerHTML = viewTasks(taskFilter); return; }
   if (r === '#/team') { el.innerHTML = viewTeam(); return; }
   if (r === '#/dept') { el.innerHTML = viewDept(id); return; }
+  if (r === '#/meetings') { el.innerHTML = viewMeetings(); return; }
   if (r === '#/newsroom') { el.innerHTML = viewNewsroom(); return; }
   if (r === '#/more') { el.innerHTML = viewMore(); return; }
   if (r === '#/projects') { el.innerHTML = viewProjects(); return; }
@@ -2227,6 +2354,12 @@ document.addEventListener('click', e => {
   const addPerson = e.target.closest('[data-add-person]');
   if (addPerson) { const d = addPerson.dataset.addPerson; openPersonForm(null); const sel = document.querySelector('#personForm select[name=deptId]'); if (d && sel) sel.value = d; return; }
   if (e.target.closest('[data-add-dept]')) { openSheet('قسم جديد', deptForm({})); bindDeptForm(); return; }
+  const no = e.target.closest('[data-new-order]');
+  if (no) { const dept = no.dataset.dept || ''; openSheet('طلب جديد', orderForm()); bindForm('#orderForm', fd => { const title = (fd.get('title') || '').trim(); if (!title) return; const t = addOrder({ deptId: dept, title, output: (fd.get('output') || '').trim(), projectId: fd.get('projectId') || '', due: fd.get('due') || '' }); closeSheet(); toast('الطلب اتسجّل'); route(); }); return; }
+  const nm = e.target.closest('[data-new-meeting]');
+  if (nm) { closeSheet && document.querySelector('#sheet.open') && closeSheet(); setTimeout(() => { openSheet('اطلب اجتماع', meetingForm(nm.dataset.newMeeting || '')); bindForm('#meetingForm', fd => { const att = fd.getAll('att'); if (!att.length) return toast('اختار حاضر واحد على الأقل'); const m = addMeeting({ title: (fd.get('title') || '').trim(), taskId: fd.get('taskId') || '', callerId: fd.get('callerId') || '', attendeeIds: att, agenda: (fd.get('agenda') || '').trim() }); closeSheet(); toast('الاجتماع اتفتح'); location.hash = '#/meetings'; route(); }); }, 30); return; }
+  const cm = e.target.closest('[data-close-meeting]');
+  if (cm) { const m = meetingById(cm.dataset.closeMeeting); if (!m) return; openSheet('اقفل الاجتماع', closeMeetingForm(m)); bindForm('#closeMeetingForm', fd => { const actions = [1, 2, 3].map(i => ({ text: (fd.get('at' + i) || '').trim(), ownerId: fd.get('ao' + i) || '' })); closeMeeting(m.id, { decisions: (fd.get('decisions') || '').trim(), actions, handoffToId: fd.get('handTo') || '' }); closeSheet(); toast('المحضر اتحفظ'); route(); }); return; }
   if (e.target.closest('[data-add-task]')) { openTaskForm(null); return; }
   if (e.target.closest('[data-add-client]')) { openSheet('عميل جديد', clientForm({})); bindClientForm(); return; }
   if (e.target.closest('[data-add-project]')) { openSheet('مشروع جديد', projectForm({})); bindProjectForm(); return; }
