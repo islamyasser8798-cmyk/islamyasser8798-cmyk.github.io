@@ -1,0 +1,2036 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقر إسلام ياسر — مكان الشغل</title>
+<meta name="theme-color" content="#0a0f1c">
+<meta name="description" content="المقر الافتراضي 3D: الفريق والمهام والمشاريع والعملاء في مكان واحد.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Cairo;src:url(../office/assets/fonts/cairo-arabic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;src:url(../office/assets/fonts/cairo-latin.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --gold:#d9b26a; --gold-2:#f0d49a; --gold-dim:#8a6f3c;
+  --bg:#080c16; --bg-2:#0d1524; --panel:#111a2b; --panel-2:#16223a;
+  --navy:#101a30; --line:#233049; --line-2:#2e3d5a;
+  --txt:#eef2f8; --muted:#9aa8bf; --muted-2:#71809a;
+  --ok:#4ad98a; --warn:#e8b84b; --bad:#ef6b6b; --info:#6ea8d8;
+  --r:14px; --r-sm:10px; --pad:14px;
+  --tab-h:60px; --top-h:56px;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --gold:#a9822f; --gold-2:#c9a35a; --gold-dim:#d8c08a;
+  --bg:#f4f1ea; --bg-2:#efeae0; --panel:#ffffff; --panel-2:#f7f4ee;
+  --navy:#e8e2d5; --line:#ddd5c6; --line-2:#c9bfa9;
+  --txt:#161b24; --muted:#5d6675; --muted-2:#7d8698;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#16223a 0%,var(--bg) 60%) fixed,var(--bg);
+  color:var(--txt);font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;
+  font-size:15px;line-height:1.5;overscroll-behavior-y:contain;
+}
+[data-theme="light"] body{background:var(--bg)}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.25}
+h1{font-size:20px}h2{font-size:17px}h3{font-size:15px}
+p{margin:0 0 8px}
+a{color:var(--gold);text-decoration:none}
+small{font-size:12px}
+b,strong{font-weight:700}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.mut2{color:var(--muted-2);font-size:12px}
+.gold{color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:10px}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:40;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--txt);padding:4px;cursor:pointer}
+.monogram{
+  width:36px;height:36px;border-radius:10px;border:1.5px solid var(--gold);display:grid;place-items:center;
+  font-weight:800;font-size:15px;letter-spacing:.5px;color:var(--gold);background:linear-gradient(160deg,#1a2438,#0d1421);
+}
+[data-theme="light"] .monogram{background:linear-gradient(160deg,#fff,#efe7d6)}
+.brand-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.brand-txt b{font-size:12.5px;letter-spacing:1.2px;color:var(--gold)}
+.brand-txt small{font-size:10.5px;color:var(--muted)}
+.top-actions{display:flex;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:17px;cursor:pointer}
+.icon-btn:active{transform:scale(.95)}
+
+.demobar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font-size:12.5px;
+  background:linear-gradient(90deg,rgba(217,178,106,.18),rgba(217,178,106,.05));border-bottom:1px solid var(--line);color:var(--gold-2);
+}
+
+/* layout */
+.view{padding:12px 12px calc(var(--tab-h) + 18px);max-width:1100px;margin:0 auto;min-height:calc(100vh - var(--top-h))}
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:45;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);
+  background:color-mix(in srgb,var(--bg-2) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted-2);font-size:11px}
+.tabbar a i{font-style:normal;font-size:18px;line-height:1}
+.tabbar a.on{color:var(--gold)}
+.tabbar a.on i{text-shadow:0 0 14px rgba(217,178,106,.6)}
+
+/* cards */
+.card{background:linear-gradient(170deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+.card.tight{padding:11px}
+.card.flat{background:var(--panel)}
+.card h3{display:flex;align-items:center;gap:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.grid{display:grid;gap:10px}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.sect{margin:16px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sect h2{font-size:15px;color:var(--gold-2);letter-spacing:.2px}
+.divider{height:1px;background:var(--line);margin:10px 0}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;
+  border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--panel-2);color:var(--txt);
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:var(--gold);color:#171204}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:#5c2b2b;color:#ffb3b3;background:#22121a}
+.btn.tiny{min-height:28px;padding:0 9px;font-size:12px;border-radius:8px}
+.btn.block{width:100%}
+.btn[disabled],.btn.disabled{opacity:.45;pointer-events:none}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* pills, chips, badges */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted)}
+.pill.new{color:#bcd4f5;border-color:#2c4468;background:#16233a}
+.pill.doing{color:#ffe0a3;border-color:#5b4a22;background:#2a2213}
+.pill.review{color:#c9b6ff;border-color:#41356b;background:#211a35}
+.pill.done{color:#a9f0c6;border-color:#26543c;background:#132a20}
+.pill.overdue{color:#ffb3b3;border-color:#5c2b2b;background:#241318}
+.pill.demo{color:var(--gold-2);border-color:var(--gold-dim);background:rgba(217,178,106,.12)}
+.pill.off{color:var(--muted-2);border-style:dashed}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--muted-2)}
+.dot.available{background:var(--ok)}.dot.busy{background:var(--warn)}.dot.waiting{background:var(--info)}.dot.off{background:#5b667c}
+
+/* list rows */
+.list{display:flex;flex-direction:column;gap:8px}
+.item{
+  display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--panel);cursor:pointer;
+}
+.item:active{background:var(--panel-2)}
+.item .grow{min-width:0}
+.item .t{font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item .s{font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.avatar{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:700;font-size:13px;color:#10151f;border:1px solid rgba(0,0,0,.2)}
+.empty{padding:22px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:var(--r-sm);font-size:13px}
+
+/* 3D stage */
+.stage-wrap{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#070b14}
+#stage3d{display:block;width:100%;height:min(62vh,520px);touch-action:none}
+.stage-hud{position:absolute;inset-inline:0;top:0;display:flex;gap:6px;padding:8px;flex-wrap:wrap;justify-content:space-between;pointer-events:none}
+.stage-hud>*{pointer-events:auto}
+.floor-switch{display:flex;gap:4px;background:rgba(8,12,22,.72);border:1px solid var(--line);border-radius:10px;padding:3px;backdrop-filter:blur(6px)}
+.floor-switch button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12px;padding:5px 9px;border-radius:7px;cursor:pointer}
+.floor-switch button.on{background:var(--gold);color:#171204;font-weight:700}
+.stage-tip{position:absolute;inset-inline:0;bottom:0;padding:6px 10px;font-size:11px;color:var(--muted-2);background:linear-gradient(0deg,rgba(7,11,20,.9),transparent);text-align:center}
+.stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;color:var(--muted)}
+
+/* map (2D) */
+.map{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.room{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;background:var(--panel);cursor:pointer;position:relative;overflow:hidden}
+.room::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--accent,var(--gold))}
+.room .rt{font-weight:700;font-size:13.5px}
+.room .rs{font-size:11.5px;color:var(--muted)}
+
+/* modal / sheet */
+.scrim{position:fixed;inset:0;background:rgba(4,7,13,.66);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));animation:up .18s ease-out;
+}
+@media(min-width:720px){.scrim{align-items:center}.sheet{border-radius:18px;max-height:82vh}}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet-head h2{font-size:17px}
+.x{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{
+  width:100%;font-family:inherit;font-size:14px;color:var(--txt);background:var(--bg-2);
+  border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px;min-height:40px;
+}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outline-offset:1px}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help{font-size:11.5px;color:var(--muted-2)}
+
+/* toast */
+.toast{
+  position:fixed;inset-inline:0;bottom:calc(var(--tab-h) + 14px);margin:auto;width:max-content;max-width:88vw;z-index:90;
+  background:var(--gold);color:#171204;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+
+/* misc */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.kpi .k{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px;text-align:center}
+.kpi .k b{display:block;font-size:20px;color:var(--gold-2);line-height:1.1}
+.kpi .k span{font-size:11px;color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.timeline li{border-inline-start:2px solid var(--line-2);padding-inline-start:10px;font-size:12.5px}
+.timeline li b{color:var(--gold-2);font-weight:600}
+.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:10px}
+.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#171204;font-weight:700}
+.hero{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);padding:16px;background:
+  radial-gradient(600px 220px at 80% -30%,rgba(217,178,106,.22),transparent 70%),linear-gradient(160deg,#12203a,#0a1120)}
+.hero h1{font-size:19px;margin-bottom:4px}
+.hero .sub{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);margin-bottom:8px}
+.switch .lbl b{display:block;font-size:13.5px}
+.switch .lbl small{color:var(--muted);font-size:11.5px}
+.toggle{position:relative;width:46px;height:26px;border-radius:999px;background:var(--line-2);border:0;cursor:pointer;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.toggle[aria-checked="true"]{background:var(--gold)}
+.toggle[aria-checked="true"]::after{inset-inline-start:23px}
+@media(max-width:420px){.field-2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.shell{display:block}
+.sidebar{display:none}
+@media(min-width:960px){
+  .shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;max-width:1340px;margin:0 auto;padding:16px 16px 28px}
+  .sidebar{display:block;position:sticky;top:calc(var(--top-h) + 12px);align-self:start}
+  .tabbar{display:none}
+  .view{padding:0;min-height:auto;max-width:none;margin:0}
+}
+.side-card{background:linear-gradient(170deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.side-id{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.side-id .monogram{width:40px;height:40px}
+.side-id b{display:block;font-size:13px;color:var(--gold-2);letter-spacing:.4px}
+.side-id small{color:var(--muted);font-size:11px}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;color:var(--muted);font-size:13.5px}
+.side-nav a i{font-style:normal;width:18px;text-align:center;font-size:15px}
+.side-nav a .n{margin-inline-start:auto;font-size:11px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.side-nav a.on{background:rgba(217,178,106,.12);color:var(--gold-2);border:1px solid var(--gold-dim)}
+.side-foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted-2)}
+.rail{display:flex;gap:6px;overflow:auto;padding:10px;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--r);margin:12px 0}
+.rail button{flex:1 0 auto;min-width:86px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:10px;padding:8px 6px;color:var(--muted);font-family:inherit;font-size:11.5px;text-align:center;cursor:pointer}
+.rail button b{display:block;font-size:17px;color:var(--gold-2);line-height:1.2}
+.rail button.on{border-color:var(--gold);background:rgba(217,178,106,.14);color:var(--gold-2)}
+.rail button .st{display:block;font-size:10.5px;opacity:.85;margin-top:2px}
+.proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.proj-head h1{font-size:19px}
+.handoff-line{font-size:12.5px;border-inline-start:2px solid var(--gold-dim);padding-inline-start:9px;margin-bottom:7px}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" data-go="#/office" aria-label="المقر">
+    <span class="monogram">IY</span>
+    <span class="brand-txt"><b>ISLAM YASSER</b><small>مقر الشغل</small></span>
+  </button>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnSearch" title="بحث">⌕</button>
+    <button class="icon-btn" id="btnInstall" title="ثبّت التطبيق" hidden>⤓</button>
+    <button class="icon-btn" id="btnTheme" title="الوضع">◐</button>
+  </div>
+</header>
+
+<div class="demobar" id="demoBar" hidden>
+  <span>في بيانات تجريبية معلّمة في التطبيق.</span>
+  <button class="btn tiny" id="btnClearDemo">امسحها</button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="view" class="view"></main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#/office" data-tab="office"><i>◉</i><span>المقر</span></a>
+  <a href="#/today" data-tab="today"><i>☀</i><span>اليوم</span></a>
+  <a href="#/tasks" data-tab="tasks"><i>☑</i><span>المهام</span></a>
+  <a href="#/team" data-tab="team"><i>☺</i><span>الفريق</span></a>
+  <a href="#/more" data-tab="more"><i>⋯</i><span>أكتر</span></a>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+// بيانات الفريق الأساسية — ٦٠ دور على ٣ فرق. كلهم شخصيات عرض (مفيش حسابات).
+// المستخدم يقدر يعدل أي دور أو يحذفه أو يضيف غيره من الإعدادات.
+
+const FLOORS = [
+  { id: 0, name: 'الدور الأول — الأفلام والإعلانات', short: 'أفلام' },
+  { id: 1, name: 'الدور التاني — يوتيوب', short: 'يوتيوب' },
+  { id: 2, name: 'الدور التالت — تيك توك', short: 'تيك توك' },
+];
+
+const FILM_DEPT = { id: 'films', name: 'فريق الأفلام والإعلانات', kind: 'films', floor: 0, accent: '#d9b26a' };
+
+const YT_SPECIALTIES = [
+  { id: 'yt-sports', name: 'رياضة', accent: '#4ad98a' },
+  { id: 'yt-culture', name: 'ثقافة', accent: '#d9b26a' },
+  { id: 'yt-animals', name: 'حيوانات', accent: '#53c7c0' },
+  { id: 'yt-egypt', name: 'مصر بالإنجليزي', accent: '#6ea8d8' },
+  { id: 'yt-variety', name: 'منوعات', accent: '#c98fd8' },
+  { id: 'yt-history', name: 'تاريخ', accent: '#c98f5a' },
+  { id: 'yt-tech', name: 'تكنولوجيا', accent: '#5ad2e0' },
+];
+
+const TIKTOK_DEPT = { id: 'tiktok', name: 'فريق تيك توك', kind: 'tiktok', floor: 2, accent: '#ef6b6b' };
+
+const GATES = {
+  films: ['استلام الطلب', 'تجهيز المحتوى', 'إعداد المرجع', 'التوليد', 'المراجعة', 'التسليم'],
+  youtube: ['الفكرة والزاوية', 'السكريبت', 'الباكدج الكامل'],
+  tiktok: ['الفكرة والهوك', 'السكريبت والمونتاج', 'الباكدج الكامل'],
+};
+
+const FILM_ROLES = [
+  { title: 'المنسّق', resp: ['يستقبل الفكرة', 'يكتب بريف صفحة واحدة', 'يوزّع على الباقي', 'يوقف كل مرحلة عند موافقة المالك'], delivers: 'البريف وحالة المشروع', to: 'كاتب المحتوى + المالك' },
+  { title: 'كاتب المحتوى', resp: ['السكريبت', 'الحوار بالعامية', 'الهوك في أول ٣ ثواني'], delivers: 'السكريبت', to: 'مدير البرومبتات' },
+  { title: 'مدير البرومبتات', resp: ['برومبت لكل مشهد ١٠ ثواني', 'ورقة الثبات'], delivers: 'البرومبتات', to: 'مصمم الصور المرجعية' },
+  { title: 'مصمم الصور المرجعية', resp: ['صورة مرجعية لكل مشهد', '9:16 بنفس الشخصيات والملابس'], delivers: 'الصور', to: 'المالك للتوليد' },
+];
+
+const YT_ROLES = [
+  { title: 'المحرر الأول', resp: ['مراجعة زاوية الحلقة', 'بوابات الموافقة'], delivers: 'الزاوية والموافقة', to: 'المالك' },
+  { title: 'الباحث ومدقق الحقائق', resp: ['تدقيق أرقام الحلقة', 'تعليم المصادر'], delivers: 'الحقائق والمصادر', to: 'الكاتب' },
+  { title: 'الكاتب', resp: ['الهوك', 'أول مشهدين', 'باقي السكريبت'], delivers: 'السكريبت', to: 'خبير التغليف + مدير البرومبتات' },
+  { title: 'خبير التغليف', resp: ['٣ عناوين مقترحة', 'ثامبنيل'], delivers: 'العنوان والثامبنيل', to: 'المالك' },
+  { title: 'مدير البرومبتات', resp: ['برومبت لكل مشهد ١٠ ثواني'], delivers: 'البرومبتات', to: 'مصمم الصور المرجعية' },
+  { title: 'مصمم الصور المرجعية', resp: ['صورة مرجعية لكل مشهد'], delivers: 'الصور', to: 'مخرج الصوت والمونتاج' },
+  { title: 'مخرج الصوت والمونتاج', resp: ['الفويس أوفر', 'الإيقاع', 'المونتاج النهائي'], delivers: 'الحلقة الجاهزة', to: 'المالك' },
+];
+
+const TT_ROLES = [
+  { title: 'المحرر الأول', resp: ['اختيار الزاوية', 'بوابات الموافقة'], delivers: 'الزاوية', to: 'المالك' },
+  { title: 'باحث الترندات والحقائق', resp: ['رصد الترندات', 'تقييم ملاءمتها للقناة'], delivers: 'الترندات', to: 'كاتب الهوك' },
+  { title: 'كاتب الهوك والسكريبت', resp: ['هوك أول ثانية', 'سكريبت مضغوط'], delivers: 'السكريبت', to: 'خبير التغليف' },
+  { title: 'خبير التغليف', resp: ['كابشن وهاشتاجات', 'نص الغلاف'], delivers: 'التغليف', to: 'المالك' },
+  { title: 'مدير البرومبتات', resp: ['برومبت لكل مشهد ٥-١٠ ثواني', 'ورقة الثبات'], delivers: 'البرومبتات', to: 'مصمم الصور' },
+  { title: 'مصمم الصور المرجعية', resp: ['صورة 9:16 لكل مشهد', 'المساحة الآمنة'], delivers: 'الصور', to: 'مخرج الصوت' },
+  { title: 'مخرج الصوت والمونتاج', resp: ['الصوت', 'المونتاج', 'التسليم'], delivers: 'الفيديو النهائي', to: 'المالك' },
+];
+
+function seedDepartments() {
+  return [
+    { ...FILM_DEPT, order: 0 },
+    ...YT_SPECIALTIES.map((s, i) => ({ id: s.id, name: s.name, kind: 'youtube', floor: 1, accent: s.accent, order: i })),
+    { ...TIKTOK_DEPT, order: 0 },
+  ];
+}
+
+function seedPeople() {
+  const out = [];
+  let n = 0;
+  const push = (dept, role) => {
+    out.push({
+      id: 'p' + (++n),
+      title: role.title,
+      deptId: dept.id,
+      responsibilities: role.resp,
+      delivers: role.delivers,
+      deliversTo: role.to,
+      kind: 'persona',
+      status: 'available',
+      updatedAt: null,
+      isDemo: false,
+    });
+  };
+  FILM_ROLES.forEach(r => push(FILM_DEPT, r));
+  YT_SPECIALTIES.forEach(s => YT_ROLES.forEach(r => push(s, r)));
+  TT_ROLES.forEach(r => push(TIKTOK_DEPT, r));
+  return out;
+}
+
+const INTEGRATIONS = [
+  { id: 'flow', name: 'Google Flow (Veo)', note: 'توليد الفيديو لكل مشهد' },
+  { id: 'github', name: 'GitHub Pages', note: 'نشر المواقع والتطبيقات' },
+  { id: 'whatsapp', name: 'واتساب 01002114412', note: 'الأوردرات والتواصل والموافقات' },
+  { id: 'youtube', name: 'يوتيوب', note: 'نشر الحلقات' },
+  { id: 'tiktok', name: 'تيك توك', note: 'نشر المقاطع' },
+];
+
+const STAGES = ['استلام الطلب','تجهيز المحتوى','إعداد المرجع','التوليد','المراجعة','التسليم'];
+const TASK_STATUS = [
+  { id: 'new', name: 'جديدة' },
+  { id: 'doing', name: 'قيد التنفيذ' },
+  { id: 'review', name: 'بانتظار المراجعة' },
+  { id: 'done', name: 'مكتملة' },
+];
+
+const CLIENT_STAGES = [
+  { id: 'new', name: 'جديد' },
+  { id: 'talked', name: 'اتكلمت' },
+  { id: 'quote', name: 'عرض سعر' },
+  { id: 'agreed', name: 'اتفقنا' },
+  { id: 'delivered', name: 'اتنفّذ' },
+];
+
+;
+
+const KEY = 'maktab.v1';
+const SCHEMA = 1;
+
+let state = null;
+let storageOK = true;
+const listeners = new Set();
+
+const uid = (p = 'x') => (crypto.randomUUID ? p + crypto.randomUUID().slice(0, 8) : p + Math.random().toString(36).slice(2, 10));
+const nowISO = () => new Date().toISOString();
+const todayISO = () => { const d = new Date(); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+
+function blankState() {
+  return {
+    schema: SCHEMA,
+    createdAt: nowISO(),
+    updatedAt: nowISO(),
+    org: {
+      name: 'شركة إسلام ياسر للإنتاج الإعلامي والدعائي والإعلان',
+      publicName: 'وكالة دعاية وإعلان بالذكاء الاصطناعي',
+      publicNameEn: 'AI Advertising Agency | Creative & Production',
+      legalName: '',
+      monogram: 'IY',
+      brandName: 'ISLAM YASSER',
+    },
+    settings: {
+      clientPortal: false,
+      theme: 'dark',
+      demoCleared: false,
+      reduced3d: 'auto',
+      colorMode: 'dark',
+    },
+    departments: seedDepartments(),
+    people: seedPeople(),
+    projects: [],
+    tasks: [],
+    clients: [],
+    integrations: INTEGRATIONS.map(i => ({ ...i, connected: false })),
+  };
+}
+
+function demoSeed(s) {
+  const sascoffe = { id: uid('c'), name: 'SASCOFFE', stage: 'agreed', lastContact: todayISO(), nextAction: 'مراجعة الوافل قبل التوليد', nextActionDate: todayISO(), note: 'كافيه — فيصل، الجيزة', isDemo: true };
+  const satico = { id: uid('c'), name: 'Satico Fried Chicken', stage: 'delivered', lastContact: todayISO(), nextAction: '', nextActionDate: '', note: 'شغل سابق', isDemo: true };
+  const crepe = { id: uid('c'), name: 'كريببو وتش', stage: 'delivered', lastContact: todayISO(), nextAction: '', nextActionDate: '', note: 'شغل سابق', isDemo: true };
+  const pWaffle = { id: uid('pr'), name: 'إعلان الوافل — SASCOFFE', clientId: sascoffe.id, status: 'doing', isDemo: true };
+  const pMatch = { id: uid('pr'), name: 'الماتش — SASCOFFE', clientId: sascoffe.id, status: 'done', isDemo: true };
+  const filmPeople = s.people.filter(p => p.deptId === 'films');
+  const coord = filmPeople[0], writer = filmPeople[1];
+  const t1 = {
+    id: uid('t'), title: 'سكريبت إعلان الوافل (٨ ثواني)', projectId: pWaffle.id, ownerId: writer ? writer.id : '',
+    due: todayISO(), status: 'review', output: 'سكريبت ٣ جمل غير متراكبة + بديل voice-over',
+    createdAt: nowISO(), updatedAt: nowISO(), isDemo: true,
+    history: [{ at: nowISO(), kind: 'status', from: 'new', to: 'review', by: 'المالك', note: 'تجريبي' }],
+  };
+  const t2 = {
+    id: uid('t'), title: 'بريف إعلان الوافل', projectId: pWaffle.id, ownerId: coord ? coord.id : '',
+    due: todayISO(), status: 'doing', output: 'بريف صفحة واحدة',
+    createdAt: nowISO(), updatedAt: nowISO(), isDemo: true, history: [],
+  };
+  s.clients = [sascoffe, satico, crepe];
+  s.projects = [pWaffle, pMatch];
+  s.tasks = [t1, t2];
+}
+
+function load() {
+  if (state) return state;
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { storageOK = false; }
+  if (!raw) {
+    state = blankState();
+    demoSeed(state);
+    save();
+    return state;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    state = migrate(parsed);
+  } catch (e) {
+    state = blankState();
+    demoSeed(state);
+  }
+  return state;
+}
+
+function migrate(old) {
+  const base = blankState();
+  const s = { ...base, ...old };
+  s.settings = { ...base.settings, ...(old.settings || {}) };
+  s.org = { ...base.org, ...(old.org || {}) };
+  s.departments = Array.isArray(old.departments) && old.departments.length ? old.departments : base.departments;
+  s.people = Array.isArray(old.people) ? old.people : base.people;
+  s.projects = Array.isArray(old.projects) ? old.projects : [];
+  s.tasks = (Array.isArray(old.tasks) ? old.tasks : []).map(t => ({ stage: t.status === 'done' ? 5 : t.status === 'review' ? 4 : t.status === 'doing' ? 1 : 0, ...t }));
+  s.clients = Array.isArray(old.clients) ? old.clients : [];
+  s.integrations = Array.isArray(old.integrations) && old.integrations.length ? old.integrations : base.integrations;
+  s.schema = SCHEMA;
+  return s;
+}
+
+let saveTimer = null;
+function save() {
+  if (!state) return;
+  state.updatedAt = nowISO();
+  if (!storageOK) return;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (e) {
+    storageOK = false;
+    console.warn('تعذر الحفظ المحلي', e);
+  }
+}
+
+function commit(touch = true) {
+  if (touch) save();
+  listeners.forEach(fn => { try { fn(state); } catch (e) { console.error(e); } });
+}
+
+function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+function getState() { return state; }
+function isStorageOK() { return storageOK; }
+
+/* ---------- people ---------- */
+function addPerson(data) {
+  const p = {
+    id: uid('p'), title: data.title || 'دور جديد', deptId: data.deptId || (state.departments[0] || {}).id,
+    responsibilities: (data.responsibilities || '').split('\n').map(x => x.trim()).filter(Boolean),
+    delivers: data.delivers || '', deliversTo: data.deliversTo || '',
+    kind: data.kind || 'persona', status: data.status || 'available',
+    updatedAt: nowISO(), isDemo: false,
+  };
+  state.people.push(p); commit(); return p;
+}
+function updatePerson(id, patch) {
+  const p = state.people.find(x => x.id === id); if (!p) return null;
+  Object.assign(p, patch, { updatedAt: nowISO() }); commit(); return p;
+}
+function deletePerson(id) {
+  state.people = state.people.filter(p => p.id !== id);
+  state.tasks.forEach(t => { if (t.ownerId === id) { t.ownerId = ''; t.updatedAt = nowISO(); } });
+  commit();
+}
+
+/* ---------- departments ---------- */
+function addDept(data) {
+  const d = { id: uid('d'), name: data.name || 'قسم جديد', kind: data.kind || 'custom', floor: Number(data.floor || 0), accent: data.accent || '#d9b26a', order: state.departments.length };
+  state.departments.push(d); commit(); return d;
+}
+function updateDept(id, patch) {
+  const d = state.departments.find(x => x.id === id); if (!d) return null;
+  Object.assign(d, patch); commit(); return d;
+}
+function deleteDept(id) {
+  state.departments = state.departments.filter(d => d.id !== id);
+  state.people.forEach(p => { if (p.deptId === id) p.deptId = ''; });
+  commit();
+}
+
+/* ---------- tasks ---------- */
+function addTask(data) {
+  const t = {
+    id: uid('t'), title: data.title || 'مهمة جديدة', projectId: data.projectId || '',
+    ownerId: data.ownerId || '', due: data.due || '', status: data.status || 'new',
+    stage: data.stage != null ? Number(data.stage) : (data.status === 'done' ? 5 : data.status === 'review' ? 4 : data.status === 'doing' ? 1 : 0),
+    output: data.output || '', createdAt: nowISO(), updatedAt: nowISO(), isDemo: false,
+    history: [{ at: nowISO(), kind: 'create', by: 'المالك', note: 'إنشاء المهمة' }],
+  };
+  state.tasks.unshift(t); commit(); return t;
+}
+function updateTask(id, patch, log) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return null;
+  Object.assign(t, patch, { updatedAt: nowISO() });
+  if (log) t.history.unshift({ at: nowISO(), ...log });
+  commit(); return t;
+}
+function setTaskStatus(id, to, note) {
+  const t = state.tasks.find(x => x.id === id); if (!t || t.status === to) return t;
+  const from = t.status;
+  t.status = to; t.updatedAt = nowISO();
+  if (to === 'review') t.stage = 4;
+  else if (to === 'done') t.stage = 5;
+  else if (to === 'doing' && (t.stage == null || t.stage >= 4)) t.stage = 1;
+  t.history.unshift({ at: nowISO(), kind: 'status', from, to, by: 'المالك', note: note || '' });
+  commit(); return t;
+}
+function handoffTask(id, { toOwnerId, what, note }) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return null;
+  const fromOwner = state.people.find(p => p.id === t.ownerId);
+  const toOwner = state.people.find(p => p.id === toOwnerId);
+  const fromDept = state.departments.find(d => d.id === (fromOwner ? fromOwner.deptId : ''));
+  const toDept = state.departments.find(d => d.id === (toOwner ? toOwner.deptId : ''));
+  t.ownerId = toOwnerId; t.updatedAt = nowISO();
+  t.history.unshift({
+    at: nowISO(), kind: 'handoff',
+    from: fromOwner ? fromOwner.title : 'بدون مالك',
+    fromDept: fromDept ? fromDept.name : '',
+    to: toOwner ? toOwner.title : 'بدون مالك',
+    toDept: toDept ? toDept.name : '',
+    what: what || t.output || '', note: note || '',
+  });
+  commit(); return t;
+}
+function deleteTask(id) { state.tasks = state.tasks.filter(t => t.id !== id); commit(); }
+
+/* ---------- projects & clients ---------- */
+function addProject(data) {
+  const p = { id: uid('pr'), name: data.name || 'مشروع جديد', clientId: data.clientId || '', status: data.status || 'doing', isDemo: false };
+  state.projects.unshift(p); commit(); return p;
+}
+function updateProject(id, patch) {
+  const p = state.projects.find(x => x.id === id); if (!p) return null;
+  Object.assign(p, patch); commit(); return p;
+}
+function deleteProject(id) {
+  state.projects = state.projects.filter(p => p.id !== id);
+  state.tasks.forEach(t => { if (t.projectId === id) t.projectId = ''; });
+  commit();
+}
+function addClient(data) {
+  const c = { id: uid('c'), name: data.name || 'عميل جديد', stage: data.stage || 'new', lastContact: data.lastContact || todayISO(), nextAction: data.nextAction || '', nextActionDate: data.nextActionDate || '', note: data.note || '', isDemo: false };
+  state.clients.unshift(c); commit(); return c;
+}
+function updateClient(id, patch) {
+  const c = state.clients.find(x => x.id === id); if (!c) return null;
+  Object.assign(c, patch); commit(); return c;
+}
+function deleteClient(id) {
+  state.clients = state.clients.filter(c => c.id !== id);
+  state.projects.forEach(p => { if (p.clientId === id) p.clientId = ''; });
+  commit();
+}
+
+/* ---------- settings / demo ---------- */
+function setSetting(key, val) { state.settings[key] = val; commit(); }
+function setOrg(patch) { Object.assign(state.org, patch); commit(); }
+function setIntegration(id, connected) {
+  const i = state.integrations.find(x => x.id === id); if (!i) return;
+  i.connected = !!connected; commit();
+}
+function hasDemo() {
+  return state.tasks.some(t => t.isDemo) || state.projects.some(p => p.isDemo) || state.clients.some(c => c.isDemo);
+}
+function clearDemo() {
+  const before = { t: state.tasks.filter(t => t.isDemo).length, p: state.projects.filter(p => p.isDemo).length, c: state.clients.filter(c => c.isDemo).length };
+  state.tasks = state.tasks.filter(t => !t.isDemo);
+  state.projects = state.projects.filter(p => !p.isDemo);
+  state.clients = state.clients.filter(c => !c.isDemo);
+  state.settings.demoCleared = true;
+  commit();
+  return before;
+}
+function resetAll() {
+  state = blankState();
+  save(); listeners.forEach(fn => fn(state));
+}
+function exportJSON() { return JSON.stringify(state, null, 2); }
+function importJSON(text) {
+  const parsed = JSON.parse(text);
+  state = migrate(parsed); save(); listeners.forEach(fn => fn(state));
+}
+
+/* ---------- selectors ---------- */
+const deptById = id => state.departments.find(d => d.id === id) || null;
+const personById = id => state.people.find(p => p.id === id) || null;
+const projectById = id => state.projects.find(p => p.id === id) || null;
+const clientById = id => state.clients.find(c => c.id === id) || null;
+const peopleOf = deptId => state.people.filter(p => p.deptId === deptId);
+const tasksOf = personId => state.tasks.filter(t => t.ownerId === personId);
+const openTasksOf = personId => tasksOf(personId).filter(t => t.status !== 'done');
+const deptsOfFloor = floor => state.departments.filter(d => Number(d.floor) === Number(floor)).sort((a, b) => (a.order || 0) - (b.order || 0));
+function todayBuckets() {
+  const t = todayISO();
+  const open = state.tasks.filter(x => x.status !== 'done');
+  return {
+    overdue: open.filter(x => x.due && x.due < t),
+    dueToday: open.filter(x => x.due === t),
+    waiting: open.filter(x => x.status === 'review'),
+    noDue: open.filter(x => !x.due),
+  };
+}
+function counts() {
+  const c = { tasks: state.tasks.length, open: 0, review: 0, people: state.people.length, depts: state.departments.length, clients: state.clients.length, projects: state.projects.length };
+  state.tasks.forEach(t => { if (t.status !== 'done') c.open++; if (t.status === 'review') c.review++; });
+  return c;
+}
+const statusName = id => ({ new: 'جديدة', doing: 'قيد التنفيذ', review: 'بانتظار المراجعة', done: 'مكتملة' }[id] || id);
+const stageName = id => ({ new: 'جديد', talked: 'اتكلمت', quote: 'عرض سعر', agreed: 'اتفقنا', delivered: 'اتنفّذ' }[id] || id);
+const stageLabel = i => (['استلام الطلب','تجهيز المحتوى','إعداد المرجع','التوليد','المراجعة','التسليم'][i] || '—');
+const statusDot = id => ({ new: 'off', doing: 'busy', review: 'waiting', done: 'available' }[id] || 'off');
+
+function fmtDate(iso) {
+  if (!iso) return 'بدون موعد';
+  const d = new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''));
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+}
+function fmtWhen(iso) {
+  if (!iso) return 'لسه مفيش تحديث';
+  const d = new Date(iso); if (isNaN(d)) return iso;
+  const diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return 'دلوقتي';
+  if (diff < 3600) return `من ${Math.floor(diff / 60)} دقيقة`;
+  if (diff < 86400) return `من ${Math.floor(diff / 3600)} ساعة`;
+  if (diff < 86400 * 7) return `من ${Math.floor(diff / 86400)} يوم`;
+  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function searchAll(q) {
+  q = (q || '').trim(); if (!q) return [];
+  const hit = (s) => (s || '').toLowerCase().includes(q.toLowerCase());
+  const out = [];
+  state.people.forEach(p => { if (hit(p.title) || p.responsibilities.some(hit)) out.push({ type: 'شخصية', label: p.title, sub: (deptById(p.deptId) || {}).name || '', go: `#/person/${p.id}` }); });
+  state.tasks.forEach(t => { if (hit(t.title) || hit(t.output)) out.push({ type: 'مهمة', label: t.title, sub: statusName(t.status), go: `#/task/${t.id}` }); });
+  state.clients.forEach(c => { if (hit(c.name) || hit(c.note)) out.push({ type: 'عميل', label: c.name, sub: stageName(c.stage), go: `#/clients` }); });
+  state.projects.forEach(p => { if (hit(p.name)) out.push({ type: 'مشروع', label: p.name, sub: '', go: `#/projects` }); });
+  return out.slice(0, 30);
+}
+
+;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = sel => document.querySelector(sel);
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2400);
+}
+
+/* ---------- sheet / modal ---------- */
+function openSheet(title, bodyHTML, opts = {}) {
+  closeSheet();
+  const root = $('#modalRoot');
+  const wrap = document.createElement('div');
+  wrap.className = 'scrim';
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h2>${esc(title)}</h2><button class="x" data-close aria-label="قفل">×</button></div>
+    <div class="sheet-body">${bodyHTML}</div>
+  </div>`;
+  wrap.addEventListener('click', e => { if (e.target === wrap || e.target.closest('[data-close]')) closeSheet(); });
+  root.appendChild(wrap);
+  if (opts.focus) { const f = wrap.querySelector(opts.focus); if (f) setTimeout(() => f.focus(), 60); }
+  return wrap;
+}
+function closeSheet() { const r = $('#modalRoot'); if (r) r.innerHTML = ''; }
+const sheetOpen = () => !!$('#modalRoot .scrim');
+
+function confirmSheet(title, text, okLabel, onOk, danger) {
+  const w = openSheet(title, `<p>${esc(text)}</p>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn ${danger ? 'danger' : 'primary'}" data-confirm-ok>${esc(okLabel)}</button>
+      <button class="btn ghost" data-close>إلغاء</button>
+    </div>`);
+  w.querySelector('[data-confirm-ok]').addEventListener('click', () => { closeSheet(); onOk(); });
+}
+
+/* ---------- small renderers ---------- */
+function avatar(p, dept) {
+  const name = p.title || '?';
+  const initials = name.replace(/^ال/, '').slice(0, 2);
+  const accent = (dept && dept.accent) || '#d9b26a';
+  return `<span class="avatar" style="background:linear-gradient(160deg,${esc(accent)},#ffffff55)">${esc(initials)}</span>`;
+}
+function statusPill(st) {
+  return `<span class="pill ${esc(st)}">${esc(statusName(st))}</span>`;
+}
+function demoPill(o) { return o && o.isDemo ? '<span class="pill demo">تجريبي</span>' : ''; }
+function kindPill(kind) {
+  if (kind === 'ai') return '<span class="pill off">مساعد AI</span>';
+  if (kind === 'real') return '<span class="pill">شخص حقيقي</span>';
+  return '<span class="pill off">شخصية عرض</span>';
+}
+
+function personRow(p) {
+  const d = deptById(p.deptId);
+  const open = openTasksOf(p.id).length;
+  return `<div class="item" data-go="#/person/${esc(p.id)}">
+    ${avatar(p, d)}
+    <div class="grow">
+      <div class="t">${esc(p.title)} ${open ? `<span class="pill doing">${open} مهمة</span>` : ''}</div>
+      <div class="s">${esc(d ? d.name : 'بدون قسم')} · ${esc(p.delivers || 'مفيش مخرج محدد')}</div>
+    </div>
+    <span class="dot ${esc(p.status || 'off')}" title="${esc(p.status || '')}"></span>
+  </div>`;
+}
+
+function taskRow(t) {
+  const owner = personById(t.ownerId);
+  const proj = projectById(t.projectId);
+  const overdue = t.due && t.status !== 'done' && t.due < todayISO();
+  return `<div class="item" data-go="#/task/${esc(t.id)}">
+    <div class="grow">
+      <div class="t">${esc(t.title)} ${statusPill(t.status)} ${overdue ? '<span class="pill overdue">متأخرة</span>' : ''} ${demoPill(t)}</div>
+      <div class="s">${esc(owner ? owner.title : 'بدون مسؤول')}${proj ? ' · ' + esc(proj.name) : ''} · ${esc(fmtDate(t.due))}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- forms ---------- */
+const opt = (v, label, sel) => `<option value="${esc(v)}" ${String(sel) === String(v) ? 'selected' : ''}>${esc(label)}</option>`;
+
+function personForm(p = {}) {
+  const depts = getState().departments.map(d => opt(d.id, d.name, p.deptId)).join('');
+  return `<form id="personForm" data-id="${esc(p.id || '')}">
+    <div class="field"><label>المسمى الوظيفي</label><input name="title" required value="${esc(p.title || '')}" placeholder="مثال: كاتب المحتوى"></div>
+    <div class="field-2">
+      <div class="field"><label>القسم</label><select name="deptId">${depts}</select></div>
+      <div class="field"><label>النوع</label><select name="kind">
+        ${opt('persona', 'شخصية عرض (بدون حساب)', p.kind || 'persona')}
+        ${opt('ai', 'مساعد AI متصل فعليًا', p.kind)}
+        ${opt('real', 'شخص حقيقي له حساب', p.kind)}
+      </select></div>
+    </div>
+    <div class="field"><label>المسؤوليات (كل واحدة في سطر)</label><textarea name="responsibilities" placeholder="بيكتب السكريبت&#10;بيعمل الهوك">${esc((p.responsibilities || []).join('\n'))}</textarea></div>
+    <div class="field-2">
+      <div class="field"><label>بيسلّم إيه</label><input name="delivers" value="${esc(p.delivers || '')}"></div>
+      <div class="field"><label>لمين</label><input name="deliversTo" value="${esc(p.deliversTo || '')}"></div>
+    </div>
+    <div class="field"><label>حالة التوفر (يدوي)</label><select name="status">
+      ${opt('available', 'متاح', p.status || 'available')}
+      ${opt('busy', 'مشغول', p.status)}
+      ${opt('waiting', 'مستني حاجة', p.status)}
+      ${opt('off', 'مش متاح', p.status)}
+    </select></div>
+    <div class="btn-row"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+function deptForm(d = {}) {
+  return `<form id="deptForm" data-id="${esc(d.id || '')}">
+    <div class="field"><label>اسم القسم</label><input name="name" required value="${esc(d.name || '')}" placeholder="مثال: فريق الأفلام"></div>
+    <div class="field-2">
+      <div class="field"><label>الدور</label><select name="floor">
+        ${opt(0, 'الدور الأول', d.floor ?? 0)}${opt(1, 'الدور التاني', d.floor)}${opt(2, 'الدور التالت', d.floor)}
+      </select></div>
+      <div class="field"><label>اللون</label><input name="accent" type="color" value="${esc(d.accent || '#d9b26a')}"></div>
+    </div>
+    <div class="btn-row"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+function taskForm(t = {}) {
+  const st = getState();
+  const people = st.people.map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, t.ownerId)).join('');
+  const projects = ['<option value="">بدون مشروع</option>'].concat(st.projects.map(p => opt(p.id, p.name, t.projectId))).join('');
+  return `<form id="taskForm" data-id="${esc(t.id || '')}">
+    <div class="field"><label>عنوان المهمة</label><input name="title" required value="${esc(t.title || '')}" placeholder="مثال: سكريبت إعلان الوافل"></div>
+    <div class="field-2">
+      <div class="field"><label>المشروع</label><select name="projectId">${projects}</select></div>
+      <div class="field"><label>مسؤول التسليم (واحد)</label><select name="ownerId"><option value="">بدون</option>${people}</select></div>
+    </div>
+    <div class="field-2">
+      <div class="field"><label>الموعد</label><input name="due" type="date" value="${esc(t.due || '')}"></div>
+      <div class="field"><label>الحالة</label><select name="status">
+        ${opt('new', 'جديدة', t.status || 'new')}${opt('doing', 'قيد التنفيذ', t.status)}${opt('review', 'بانتظار المراجعة', t.status)}${opt('done', 'مكتملة', t.status)}
+      </select></div>
+    </div>
+    <div class="field"><label>المخرج المطلوب</label><textarea name="output" placeholder="مثال: سكريبت ٨ ثواني + بديل voice-over">${esc(t.output || '')}</textarea></div>
+    <div class="btn-row"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+function handoffForm(t) {
+  const st = getState();
+  const cur = personById(t.ownerId);
+  const people = st.people.filter(p => p.id !== t.ownerId)
+    .map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, '')).join('');
+  return `<form id="handoffForm" data-id="${esc(t.id)}">
+    <p class="mut2">التسليم الحالي: <b>${esc(cur ? cur.title : 'بدون مسؤول')}</b></p>
+    <div class="field"><label>مين عليه الخطوة الجاية</label><select name="toOwnerId" required><option value="">اختر</option>${people}</select></div>
+    <div class="field"><label>إيه اللي اتسلّم</label><textarea name="what" placeholder="مثال: السكريبت النهائي ٣ جمل">${esc(t.output || '')}</textarea></div>
+    <div class="field"><label>ملاحظة (اختياري)</label><input name="note" placeholder="أي تفاصيل للخطوة الجاية"></div>
+    <div class="btn-row"><button class="btn primary" type="submit">سجّل التسليم</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+function clientForm(c = {}) {
+  return `<form id="clientForm" data-id="${esc(c.id || '')}">
+    <div class="field"><label>اسم العميل</label><input name="name" required value="${esc(c.name || '')}"></div>
+    <div class="field-2">
+      <div class="field"><label>المرحلة</label><select name="stage">
+        ${['new', 'talked', 'quote', 'agreed', 'delivered'].map(k => opt(k, stageName(k), c.stage || 'new')).join('')}
+      </select></div>
+      <div class="field"><label>آخر تواصل</label><input name="lastContact" type="date" value="${esc(c.lastContact || todayISO())}"></div>
+    </div>
+    <div class="field"><label>الإجراء الجاي</label><input name="nextAction" value="${esc(c.nextAction || '')}" placeholder="مثال: أبعت عرض السعر"></div>
+    <div class="field-2">
+      <div class="field"><label>ميعاد الإجراء</label><input name="nextActionDate" type="date" value="${esc(c.nextActionDate || '')}"></div>
+      <div class="field"><label>ملاحظة</label><input name="note" value="${esc(c.note || '')}"></div>
+    </div>
+    <div class="btn-row"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+function projectForm(p = {}) {
+  const st = getState();
+  const clients = ['<option value="">بدون عميل</option>'].concat(st.clients.map(c => opt(c.id, c.name, p.clientId))).join('');
+  return `<form id="projectForm" data-id="${esc(p.id || '')}">
+    <div class="field"><label>اسم المشروع</label><input name="name" required value="${esc(p.name || '')}"></div>
+    <div class="field-2">
+      <div class="field"><label>العميل</label><select name="clientId">${clients}</select></div>
+      <div class="field"><label>الحالة</label><select name="status">
+        ${opt('doing', 'شغال', p.status || 'doing')}${opt('review', 'مراجعة', p.status)}${opt('done', 'اتسلّم', p.status)}${opt('paused', 'واقف', p.status)}
+      </select></div>
+    </div>
+    <div class="btn-row"><button class="btn primary" type="submit">حفظ</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
+  </form>`;
+}
+
+/* ---------- detail sheets ---------- */
+function openPerson(id) {
+  const p = personById(id); if (!p) return openSheet('مش موجود', '<p>الشخصية دي اتحذفت.</p>');
+  const d = deptById(p.deptId);
+  const tasks = tasksOf(id);
+  const open = tasks.filter(t => t.status !== 'done');
+  const body = `
+    <div class="row" style="margin-bottom:12px">${avatar(p, d)}
+      <div class="grow"><div class="t" style="font-weight:700">${esc(p.title)}</div>
+      <div class="mut2">${esc(d ? d.name : 'بدون قسم')} · ${esc(d ? (d.kind === 'youtube' ? 'يوتيوب' : d.kind === 'films' ? 'أفلام وإعلانات' : d.kind === 'tiktok' ? 'تيك توك' : 'قسم') : '')}</div></div>
+      ${kindPill(p.kind)}
+    </div>
+    <div class="switch"><div class="lbl"><b>حالة التوفر</b><small>بتتظبط يدوي — مفيش مصدر حقيقي ليها</small></div>
+      <button class="toggle" data-toggle-status="${esc(p.id)}" aria-checked="${p.status === 'available'}"></button></div>
+    <h3 style="margin:14px 0 6px">المسؤوليات</h3>
+    ${p.responsibilities && p.responsibilities.length ? `<ul style="margin:0;padding-inline-start:18px">${p.responsibilities.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<p class="mut2">مفيش مسؤوليات مكتوبة.</p>'}
+    <div class="divider"></div>
+    <p class="mut2">بيسلّم: <b>${esc(p.delivers || '—')}</b>${p.deliversTo ? ' → ' + esc(p.deliversTo) : ''}</p>
+    <h3 style="margin:14px 0 6px">المهام الحالية (${open.length})</h3>
+    <div class="list">${open.length ? open.map(taskRow).join('') : '<div class="empty">مفيش مهام مفتوحة على الدور ده.</div>'}</div>
+    ${tasks.filter(t => t.status === 'done').length ? `<p class="mut2" style="margin-top:10px">خلص ${tasks.filter(t => t.status === 'done').length} مهمة قبل كده.</p>` : ''}
+    <div class="divider"></div>
+    <p class="mut2">آخر تحديث على السجل: ${esc(fmtWhen(p.updatedAt))}</p>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn" data-edit-person="${esc(p.id)}">تعديل</button>
+      <button class="btn" data-new-task-for="${esc(p.id)}">مهمة جديدة</button>
+      <button class="btn danger" data-del-person="${esc(p.id)}">حذف</button>
+    </div>`;
+  openSheet(p.title, body);
+}
+
+function openTask(id) {
+  const t = getState().tasks.find(x => x.id === id); if (!t) return openSheet('مش موجودة', '<p>المهمة دي اتحذفت.</p>');
+  const owner = personById(t.ownerId);
+  const proj = projectById(t.projectId);
+  const hist = (t.history || []).map(h => {
+    if (h.kind === 'handoff') return `<li><b>تسليم</b> ${esc(h.from || '')}${h.fromDept ? ' (' + esc(h.fromDept) + ')' : ''} → ${esc(h.to || '')}${h.toDept ? ' (' + esc(h.toDept) + ')' : ''}<br>اتسلّم: ${esc(h.what || '—')}${h.note ? '<br>ملاحظة: ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
+    if (h.kind === 'status') return `<li><b>${esc(statusName(h.from))} ← ${esc(statusName(h.to))}</b>${h.note ? ' — ' + esc(h.note) : ''}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
+    return `<li>${esc(h.note || h.kind)} <span class="mut2">${esc(fmtWhen(h.at))}</span></li>`;
+  }).join('');
+  const body = `
+    <div class="row between wrap" style="margin-bottom:8px">${statusPill(t.status)}${demoPill(t)}<span class="mut2">${esc(proj ? proj.name : 'بدون مشروع')}</span></div>
+    <div class="field"><label>المخرج المطلوب</label><div>${esc(t.output || '—')}</div></div>
+    <div class="field"><label>مسؤول التسليم</label><div>${owner ? esc(owner.title) + ' — ' + esc((deptById(owner.deptId) || {}).name || '') : 'بدون'}</div></div>
+    <div class="field"><label>الموعد</label><div>${esc(fmtDate(t.due))}</div></div>
+    <div class="field"><label>حرّك الحالة</label>
+      <div class="btn-row">${['new', 'doing', 'review', 'done'].map(s => `<button class="btn tiny ${t.status === s ? 'primary' : ''}" data-status="${esc(s)}">${esc(statusName(s))}</button>`).join('')}</div>
+    </div>
+    <div class="btn-row"><button class="btn" data-handoff="${esc(t.id)}">تسليم لقسم/دور تاني</button><button class="btn" data-edit-task="${esc(t.id)}">تعديل</button></div>
+    <div class="divider"></div>
+    <h3 style="margin-bottom:6px">السجل</h3>
+    <ul class="timeline">${hist || '<li class="mut2">مفيش سجل.</li>'}</ul>
+    <div class="divider"></div>
+    <p class="mut2">آخر تحديث: ${esc(fmtWhen(t.updatedAt))}</p>
+    <button class="btn danger block" style="margin-top:10px" data-del-task="${esc(t.id)}">حذف المهمة</button>`;
+  openSheet(t.title, body);
+}
+
+function openSearch() {
+  const w = openSheet('بحث', `<div class="field"><input id="q" placeholder="دور، مهمة، عميل، مشروع…" autocomplete="off"></div><div id="qres" class="list"></div>`, { focus: '#q' });
+  const input = w.querySelector('#q'); const out = w.querySelector('#qres');
+  const run = () => {
+    const res = searchAll(input.value);
+    out.innerHTML = res.length ? res.map(r => `<div class="item" data-go="${esc(r.go)}"><div class="grow"><div class="t">${esc(r.label)}</div><div class="s">${esc(r.type)}${r.sub ? ' · ' + esc(r.sub) : ''}</div></div></div>`).join('')
+      : `<div class="empty">${input.value ? 'مفيش نتائج' : 'اكتب حاجة للبحث'}</div>`;
+  };
+  input.addEventListener('input', run); run();
+}
+
+;
+
+
+const st = () => getState();
+
+/* ---------- office ---------- */
+function viewOffice() {
+  const s = st(); const c = counts(); const b = todayBuckets();
+  const floors = [0, 1, 2].map(f => {
+    const depts = deptsOfFloor(f);
+    const people = depts.reduce((n, d) => n + peopleOf(d.id).length, 0);
+    return `<button data-floor="${f}" class="${f === 0 ? 'on' : ''}">${f === 0 ? 'الأفلام' : f === 1 ? 'يوتيوب' : 'تيك توك'} · ${people}</button>`;
+  }).join('');
+  return `
+  <div class="stage-wrap">
+    <canvas id="stage3d"></canvas>
+    <div id="stageMsg" class="stage-msg hidden"></div>
+    <div class="stage-hud">
+      <div class="floor-switch" id="floorSwitch">${floors}</div>
+      <div class="row" style="gap:6px">
+        <button class="btn tiny" id="btnMap">الخريطة</button>
+        <button class="btn tiny" id="btn3dToggle">3D</button>
+      </div>
+    </div>
+    <div class="stage-tip" id="stageTip">اسحب لتدوير المكتب · دوس على أي شخصية تفتح بطاقتها</div>
+  </div>
+  <div id="floorMap" class="sect" style="display:none"><h2>خريطة الدور</h2><span class="mut2" id="floorMapName"></span></div>
+  <div id="mapGrid" class="map" style="display:none"></div>
+
+  <div class="kpi" style="margin-top:12px">
+    <div class="k" data-go="#/tasks"><b>${c.open}</b><span>مهمة مفتوحة</span></div>
+    <div class="k" data-go="#/today"><b>${b.waiting.length}</b><span>مستنية قرارك</span></div>
+    <div class="k" data-go="#/today"><b>${b.overdue.length}</b><span>متأخرة</span></div>
+    <div class="k" data-go="#/team"><b>${c.people}</b><span>دور</span></div>
+  </div>
+
+  <div class="sect"><h2>مستني قرارك</h2><button class="btn tiny" data-go="#/today">لوحة اليوم</button></div>
+  <div class="list">${b.waiting.length ? b.waiting.slice(0, 4).map(taskRow).join('') : '<div class="empty">مفيش حاجة مستنية موافقتك دلوقتي.</div>'}</div>
+
+  <div class="sect"><h2>الأقسام</h2><button class="btn tiny" data-add-dept>+ قسم</button></div>
+  <div class="grid two">${s.departments.map(d => deptCard(d)).join('')}</div>`;
+}
+
+function deptCard(d) {
+  const ppl = peopleOf(d.id);
+  const open = ppl.reduce((n, p) => n + openTasksOf(p.id).length, 0);
+  return `<div class="card tight" data-go="#/dept/${esc(d.id)}">
+    <div class="row between"><h3>${esc(d.name)}</h3><span class="dot" style="background:${esc(d.accent)}"></span></div>
+    <div class="mut2" style="margin-top:4px">${ppl.length} دور · ${open} مهمة مفتوحة</div>
+    <div class="chips" style="margin-top:8px">${ppl.slice(0, 3).map(p => `<span class="pill off">${esc(p.title)}</span>`).join('')}${ppl.length > 3 ? `<span class="pill off">+${ppl.length - 3}</span>` : ''}</div>
+  </div>`;
+}
+
+function floorMapHTML(floor) {
+  const depts = deptsOfFloor(floor);
+  return depts.map(d => `<div class="room" data-go="#/dept/${esc(d.id)}" style="--accent:${esc(d.accent)}">
+    <div class="rt">${esc(d.name)}</div><div class="rs">${peopleOf(d.id).length} دور</div></div>`).join('') || '<div class="empty">مفيش أقسام في الدور ده.</div>';
+}
+
+/* ---------- today ---------- */
+function viewToday() {
+  const b = todayBuckets();
+  const sec = (title, list, hint) => `<div class="sect"><h2>${esc(title)} (${list.length})</h2></div>
+    <div class="list">${list.length ? list.map(taskRow).join('') : `<div class="empty">${esc(hint)}</div>`}</div>`;
+  return `<div class="hero"><h1>لوحة اليوم</h1><div class="sub">${esc(new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }))}</div></div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn primary" data-add-task>+ مهمة</button><button class="btn" data-go="#/tasks">كل المهام</button></div>
+    ${sec('متأخرة', b.overdue, 'مفيش حاجة متأخرة.')}
+    ${sec('المطلوب النهارده', b.dueToday, 'مفيش حاجة مطلوبة النهارده.')}
+    ${sec('مستنية قرارك', b.waiting, 'مفيش حاجة مستنية موافقتك.')}
+    ${b.noDue.length ? sec('مفتوحة بدون موعد', b.noDue, '') : ''}`;
+}
+
+/* ---------- tasks ---------- */
+function viewTasks(filter) {
+  const s = st();
+  const f = filter || 'all';
+  const tabs = [['all', 'الكل'], ['new', 'جديدة'], ['doing', 'قيد التنفيذ'], ['review', 'مراجعة'], ['done', 'مكتملة']];
+  const list = f === 'all' ? s.tasks : s.tasks.filter(t => t.status === f);
+  return `<div class="sect"><h2>المهام (${list.length})</h2><button class="btn tiny primary" data-add-task>+ مهمة</button></div>
+    <div class="tabs">${tabs.map(([k, l]) => `<button data-task-filter="${k}" class="${k === f ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
+    <div class="list">${list.length ? list.map(taskRow).join('') : '<div class="empty">مفيش مهام هنا. ابدأ بإضافة مهمة.</div>'}</div>`;
+}
+
+/* ---------- team ---------- */
+function viewTeam() {
+  const s = st();
+  const groups = s.departments.map(d => {
+    const ppl = peopleOf(d.id);
+    return `<div class="sect"><h2>${esc(d.name)} (${ppl.length})</h2><button class="btn tiny" data-add-person="${esc(d.id)}">+ دور</button></div>
+      <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار في القسم ده.</div>'}</div>`;
+  }).join('');
+  const unassigned = s.people.filter(p => !deptById(p.deptId));
+  return `<div class="hero"><h1>الفريق</h1><div class="sub">${s.people.length} دور على ${s.departments.length} قسم — كلهم شخصيات عرض بدون حسابات، والمالك الوحيد هو إنت.</div></div>
+    <div class="btn-row" style="margin:12px 0"><button class="btn primary" data-add-person>+ دور جديد</button><button class="btn" data-add-dept>+ قسم جديد</button></div>
+    ${unassigned.length ? `<div class="sect"><h2>بدون قسم (${unassigned.length})</h2></div><div class="list">${unassigned.map(personRow).join('')}</div>` : ''}
+    ${groups}`;
+}
+
+function viewDept(id) {
+  const d = deptById(id); if (!d) return '<div class="empty">القسم اتحذف.</div>';
+  const ppl = peopleOf(id);
+  const gates = ({ films: ['استلام الطلب', 'تجهيز المحتوى', 'إعداد المرجع', 'التوليد', 'المراجعة', 'التسليم'], youtube: ['الفكرة والزاوية', 'السكريبت', 'الباكدج الكامل'], tiktok: ['الفكرة والهوك', 'السكريبت والمونتاج', 'الباكدج الكامل'] })[d.kind] || [];
+  return `<div class="hero" style="border-color:${esc(d.accent)}"><h1>${esc(d.name)}</h1><div class="sub">${ppl.length} دور · الدور ${Number(d.floor) + 1}</div></div>
+    <div class="btn-row" style="margin:12px 0"><button class="btn" data-add-person="${esc(d.id)}">+ دور</button><button class="btn" data-edit-dept="${esc(d.id)}">تعديل القسم</button><button class="btn danger" data-del-dept="${esc(d.id)}">حذف</button></div>
+    ${gates.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gates.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
+    <div class="sect"><h2>الأدوار</h2></div>
+    <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار.</div>'}</div>`;
+}
+
+/* ---------- projects / clients ---------- */
+function viewProjects() {
+  const s = st();
+  return `<div class="sect"><h2>المشاريع (${s.projects.length})</h2><button class="btn tiny primary" data-add-project>+ مشروع</button></div>
+    <div class="list">${s.projects.length ? s.projects.map(p => {
+      const c = clientById(p.clientId);
+      const tasks = s.tasks.filter(t => t.projectId === p.id);
+      const done = tasks.filter(t => t.status === 'done').length;
+      return `<div class="item" data-go="#/project/${esc(p.id)}"><div class="grow">
+        <div class="t">${esc(p.name)} ${demoPill(p)}</div>
+        <div class="s">${esc(c ? c.name : 'بدون عميل')} · ${done}/${tasks.length} مهام مكتملة</div></div>
+        <span class="pill">${esc(p.status === 'done' ? 'اتسلّم' : p.status === 'paused' ? 'واقف' : p.status === 'review' ? 'مراجعة' : 'شغال')}</span></div>`;
+    }).join('') : '<div class="empty">مفيش مشاريع. ضيف أول مشروع.</div>'}</div>`;
+}
+
+function viewClients() {
+  const s = st();
+  const stageOrder = ['new', 'talked', 'quote', 'agreed', 'delivered'];
+  const rows = [...s.clients].sort((a, b) => stageOrder.indexOf(a.stage) - stageOrder.indexOf(b.stage));
+  return `<div class="sect"><h2>العملاء (${s.clients.length})</h2><button class="btn tiny primary" data-add-client>+ عميل</button></div>
+    <div class="list">${rows.length ? rows.map(c => `<div class="item" data-edit-client="${esc(c.id)}"><div class="grow">
+      <div class="t">${esc(c.name)} <span class="pill">${esc(stageName(c.stage))}</span> ${demoPill(c)}</div>
+      <div class="s">آخر تواصل: ${esc(fmtDate(c.lastContact))}${c.nextAction ? ' · الجاي: ' + esc(c.nextAction) : ''}${c.nextActionDate ? ' (' + esc(fmtDate(c.nextActionDate)) + ')' : ''}</div>
+    </div></div>`).join('') : '<div class="empty">مفيش عملاء مسجلين. ضيف أول عميل.</div>'}</div>`;
+}
+
+/* ---------- more / settings ---------- */
+function viewMore() {
+  const s = st(); const c = counts();
+  const link = (href, icon, title, sub) => `<div class="item" data-go="${href}"><div class="grow"><div class="t">${icon} ${esc(title)}</div><div class="s">${esc(sub)}</div></div></div>`;
+  return `<div class="sect"><h2>كل حاجة</h2></div>
+    <div class="list">
+      ${link('#/projects', '▣', 'المشاريع', c.projects + ' مشروع')}
+      ${link('#/clients', '☰', 'العملاء والمبيعات', c.clients + ' عميل')}
+      ${link('#/structure', '▦', 'الهيكل والأقسام', c.depts + ' قسم')}
+      ${link('#/reports', '◔', 'التقارير', 'الحمل والحركة')}
+      ${link('#/team', '☺', 'الفريق والأقسام', c.people + ' دور · ' + c.depts + ' قسم')}
+      ${link('#/settings', '⚙', 'الإعدادات والبيانات', 'الاسم، البوابة، التصدير، مسح التجريبي')}
+    </div>
+    <div class="sect"><h2>الربط</h2></div>
+    <div class="list">${s.integrations.map(i => `<div class="item" style="cursor:default">
+      <div class="grow"><div class="t">${esc(i.name)} <span class="pill off">غير متصل</span></div><div class="s">${esc(i.note)} — مش مربوط بالتطبيق، فمفيش إرسال أو نشر منه.</div></div>
+    </div>`).join('')}</div>
+    <p class="mut2" style="margin-top:12px">المساعد الوحيد المتصل فعليًا هو مساعد واتساب اللي بيستقبل الأوردر منك ويشغّل الأدوار بالترتيب. باقي الأدوار شخصيات عرض.</p>`;
+}
+
+function viewSettings() {
+  const s = st();
+  return `<div class="sect"><h2>الإعدادات</h2></div>
+    <div class="card" style="margin-bottom:12px">
+      <h3>هوية الشركة</h3>
+      <div class="field" style="margin-top:10px"><label>الاسم الكامل</label><input id="orgName" value="${esc(s.org.name)}"></div>
+      <div class="field"><label>الواجهة مع العملاء</label><input id="orgPublic" value="${esc(s.org.publicName)}"></div>
+      <div class="field"><label>الاسم القانوني/التجاري المسجل</label><input id="orgLegal" value="${esc(s.org.legalName)}" placeholder="لسه فاضي — اكتبه لما يبقى موجود"></div>
+      <div class="btn-row"><button class="btn primary" id="saveOrg">حفظ</button></div>
+    </div>
+
+    <div class="switch"><div class="lbl"><b>بوابة عميل</b><small>مقفولة دلوقتي. لو فتحتها، الشغل بيتجهز لعرض العميل لمشروعه بس.</small></div>
+      <button class="toggle" id="tglPortal" aria-checked="${s.settings.clientPortal ? 'true' : 'false'}"></button></div>
+    <div class="switch"><div class="lbl"><b>الوضع الفاتح</b><small>الهوية الأساسية دهبي على أسود/كحلي</small></div>
+      <button class="toggle" id="tglTheme" aria-checked="${s.settings.theme === 'light' ? 'true' : 'false'}"></button></div>
+
+    <div class="sect"><h2>البيانات</h2></div>
+    <div class="card">
+      <p class="mut2">كل حاجة بتتحفظ على الجهاز نفسه (مفيش سيرفر). آخر حفظ: ${esc(fmtWhen(s.updatedAt))}</p>
+      <div class="btn-row">
+        <button class="btn" id="btnExport">صدّر نسخة</button>
+        <button class="btn" id="btnImport">استورد نسخة</button>
+        ${hasDemo() ? '<button class="btn danger" id="btnClearDemo2">امسح البيانات التجريبية</button>' : ''}
+      </div>
+      <div class="divider"></div>
+      <button class="btn danger block" id="btnReset">ابدأ من جديد (يمسح كل حاجة)</button>
+      <p class="help" style="margin-top:8px">«ابدأ من جديد» بيرجّع الأقسام الـ٦٠ دور تاني بس من غير أي مهام أو عملاء.</p>
+    </div>
+    <div class="sect"><h2>عن التطبيق</h2></div>
+    <div class="card"><p class="mut2">نسخة ١.٠ — المقر الـ3D + لوحة 2D. المالك الوحيد: إسلام ياسر. الأدوار شخصيات عرض بدون حسابات.</p></div>`;
+}
+
+/* ---------- sidebar (desktop) ---------- */
+function sidebarHTML(active) {
+  const c = counts();
+  const items = [
+    ['#/office', '◉', 'المقر', ''],
+    ['#/today', '☀', 'لوحة اليوم', c.review ? String(c.review) : ''],
+    ['#/tasks', '☑', 'المهام', String(c.open)],
+    ['#/projects', '▣', 'المشاريع', String(c.projects)],
+    ['#/team', '☺', 'الفريق', String(c.people)],
+    ['#/structure', '▦', 'الهيكل', String(c.depts)],
+    ['#/clients', '☰', 'العملاء', String(c.clients)],
+    ['#/reports', '◔', 'التقارير', ''],
+    ['#/settings', '⚙', 'الإعدادات', ''],
+  ];
+  return `<div class="side-card">
+    <div class="side-id"><span class="monogram">IY</span><div><b>${esc(st().org.brandName || 'ISLAM YASSER')}</b><small>مقر الشغل</small></div></div>
+    <nav class="side-nav">${items.map(([h, i, l, n]) => `<a href="${h}" class="${h === active ? 'on' : ''}"><i>${i}</i><span>${esc(l)}</span>${n ? `<span class="n">${esc(n)}</span>` : ''}</a>`).join('')}</nav>
+    <div class="side-foot">مالك واحد: إسلام ياسر · ${c.people} دور شخصية عرض · مفيش حسابات تانية</div>
+  </div>`;
+}
+
+/* ---------- structure ---------- */
+function viewStructure() {
+  const s = st();
+  const byFloor = [0, 1, 2].map(f => {
+    const depts = deptsOfFloor(f);
+    if (!depts.length) return '';
+    return `<div class="sect"><h2>${f === 0 ? 'الدور الأول — الأفلام والإعلانات' : f === 1 ? 'الدور التاني — يوتيوب' : 'الدور التالت — تيك توك'}</h2></div>
+      <div class="grid two">${depts.map(d => deptCard(d)).join('')}</div>`;
+  }).join('');
+  return `<div class="hero"><h1>الهيكل</h1><div class="sub">${s.departments.length} قسم · ${s.people.length} دور. كل الأقسام والأدوار قابلة للتعديل والحذف.</div></div>
+    <div class="btn-row" style="margin:12px 0"><button class="btn primary" data-add-dept>+ قسم</button><button class="btn" data-add-person>+ دور</button></div>
+    ${byFloor}`;
+}
+
+/* ---------- project (depth behind a surface) ---------- */
+function viewProject(id, stageFilter) {
+  const p = projectById(id);
+  if (!p) return '<div class="empty">المشروع مش موجود.</div>';
+  const c = clientById(p.clientId);
+  const tasks = getState().tasks.filter(t => t.projectId === p.id);
+  const countsByStage = [0, 1, 2, 3, 4, 5].map(i => tasks.filter(t => Number(t.stage) === i).length);
+  const f = stageFilter == null ? null : Number(stageFilter);
+  const shown = f == null ? tasks : tasks.filter(t => Number(t.stage) === f);
+  const handoffs = tasks.flatMap(t => (t.history || []).filter(h => h.kind === 'handoff').map(h => ({ ...h, task: t })))
+    .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 8);
+  const rail = ['استلام الطلب', 'تجهيز المحتوى', 'إعداد المرجع', 'التوليد', 'المراجعة', 'التسليم']
+    .map((n, i) => `<button data-stage-filter="${i}" class="${f === i ? 'on' : ''}"><b>${countsByStage[i]}</b>${esc(n)}</button>`).join('');
+  return `<div class="proj-head">
+      <div><h1>${esc(p.name)}</h1><div class="mut2">${esc(c ? c.name : 'بدون عميل')} · ${tasks.length} مهمة · ${tasks.filter(t => t.status === 'done').length} مكتملة</div></div>
+      <div class="row" style="gap:6px"><span class="pill">${esc(p.status === 'done' ? 'اتسلّم' : p.status === 'paused' ? 'واقف' : p.status === 'review' ? 'مراجعة' : 'شغال')}</span>${demoPill(p)}</div>
+    </div>
+    <div class="rail">${rail}</div>
+    <div class="row between" style="margin-bottom:8px"><h2 style="font-size:15px">${f == null ? 'كل المهام' : 'مرحلة: ' + esc(stageLabel(f))} (${shown.length})</h2>
+      <div class="row" style="gap:6px"><button class="btn tiny primary" data-new-task-project="${esc(p.id)}">+ مهمة</button><button class="btn tiny" data-edit-project="${esc(p.id)}">تعديل</button></div></div>
+    <div class="list">${shown.length ? shown.map(taskRow).join('') : '<div class="empty">مفيش مهام في المرحلة دي.</div>'}</div>
+    <div class="sect"><h2>آخر التسليمات</h2></div>
+    ${handoffs.length ? handoffs.map(h => `<div class="handoff-line"><b>${esc(h.from || '')}</b>${h.fromDept ? ' (' + esc(h.fromDept) + ')' : ''} → <b>${esc(h.to || '')}</b>${h.toDept ? ' (' + esc(h.toDept) + ')' : ''}<br>
+      <span class="mut2">${esc(h.task.title)} · اتسلّم: ${esc(h.what || '—')} · ${esc(fmtWhen(h.at))}</span></div>`).join('')
+      : '<div class="empty">مفيش تسليمات مسجلة على المشروع ده لسه.</div>'}
+    <div class="sect"><h2>المخرج المطلوب النهائي</h2></div>
+    <div class="card tight mut2">${esc(tasks.filter(t => t.output).map(t => t.output).slice(0, 3).join(' · ') || 'مش متسجل — حدده في المهمة.')}</div>`;
+}
+
+/* ---------- reports ---------- */
+function viewReports() {
+  const s = st();
+  const open = s.tasks.filter(t => t.status !== 'done');
+  const byStatus = ['new', 'doing', 'review', 'done'].map(k => ({ k, n: s.tasks.filter(t => t.status === k).length }));
+  const byStage = [0, 1, 2, 3, 4, 5].map(i => ({ i, n: s.tasks.filter(t => Number(t.stage) === i && t.status !== 'done').length }));
+  const byDept = s.departments.map(d => ({ d, n: open.filter(t => { const p = personById(t.ownerId); return p && p.deptId === d.id; }).length })).filter(x => x.n);
+  const act = s.tasks.flatMap(t => (t.history || []).map(h => ({ ...h, task: t }))).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 10);
+  return `<div class="hero"><h1>التقارير</h1><div class="sub">${open.length} مهمة مفتوحة من ${s.tasks.length} · ${s.clients.length} عميل · ${s.projects.length} مشروع</div></div>
+    <div class="kpi" style="margin:12px 0">${byStatus.map(x => `<div class="k"><b>${x.n}</b><span>${esc(statusName(x.k))}</span></div>`).join('')}</div>
+    <div class="sect"><h2>المهام المفتوحة على المراحل</h2></div>
+    <div class="chips">${byStage.map(x => `<span class="pill">${esc(stageLabel(x.i))}: ${x.n}</span>`).join('')}</div>
+    <div class="sect"><h2>الحمل على الأقسام</h2></div>
+    <div class="list">${byDept.length ? byDept.map(x => `<div class="item" style="cursor:default"><div class="grow"><div class="t">${esc(x.d.name)}</div><div class="s">${x.n} مهمة مفتوحة</div></div><span class="pill">${x.n}</span></div>`).join('') : '<div class="empty">مفيش مهام مفتوحة على الأقسام.</div>'}</div>
+    <div class="sect"><h2>آخر الحركة</h2></div>
+    <ul class="timeline">${act.length ? act.map(h => `<li><b>${esc(h.task.title)}</b> — ${h.kind === 'handoff' ? 'تسليم لـ ' + esc(h.to || '') : h.kind === 'status' ? esc(statusName(h.from)) + ' ← ' + esc(statusName(h.to)) : esc(h.note || 'تعديل')}<br><span class="mut2">${esc(fmtWhen(h.at))}</span></li>`).join('') : '<li class="mut2">مفيش حركة مسجلة.</li>'}</ul>`;
+}
+
+;
+// المقر الـ3D — مشهد خفيف: مكاتب، غرف، وشخصيات بسيطة (مش مجسمات تقيلة)
+
+let THREE = null;
+let renderer, scene, camera, root, raycaster, pointer;
+let anim = null, running = false, lastT = 0, frames = 0;
+let floorGroup = null, floorIndex = 0;
+let chars = [], deptZones = [];
+let dragging = false, lastX = 0, lastY = 0, pinchDist = 0, moved = 0;
+const cam = { theta: Math.PI * 0.5, phi: 0.82, radius: 34, tx: 0, ty: 0, tz: 0 };
+let onPickPerson = null, onPickDept = null;
+let canvasEl = null;
+
+const DEPTH = 0.55;
+
+function disposeGroup(g) {
+  g.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+    }
+  });
+}
+
+function makeLabel(text, color) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 64;
+  const x = c.getContext('2d');
+  x.fillStyle = 'rgba(8,12,22,0.72)';
+  x.beginPath();
+  const r = 18;
+  x.roundRect ? x.roundRect(2, 10, 252, 44, r) : x.rect(2, 10, 252, 44);
+  x.fill();
+  x.strokeStyle = color; x.lineWidth = 3; x.stroke();
+  x.fillStyle = '#f4efe3';
+  x.font = '600 27px Cairo, Tahoma, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const t = text.length > 18 ? text.slice(0, 17) + '…' : text;
+  x.fillText(t, 128, 33);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(2.1, 0.54, 1);
+  return sp;
+}
+
+function personMesh(person, dept, x, z, facing) {
+  const accent = new THREE.Color(dept ? dept.accent : '#d9b26a');
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.30, 0.72, 3, 8),
+    new THREE.MeshLambertMaterial({ color: accent.clone().multiplyScalar(0.62) })
+  );
+  body.position.y = 0.68;
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.26, 12, 10),
+    new THREE.MeshLambertMaterial({ color: 0xf0d3b0 })
+  );
+  head.position.y = 1.5;
+  const chair = new THREE.Mesh(
+    new THREE.BoxGeometry(0.62, 0.1, 0.62),
+    new THREE.MeshLambertMaterial({ color: 0x1d2a44 })
+  );
+  chair.position.y = 0.42;
+  g.add(body, head, chair);
+  const lab = makeLabel(person.title, dept ? dept.accent : '#d9b26a');
+  lab.position.set(0, 1.98, 0);
+  g.add(lab);
+  g.position.set(x, 0, z);
+  g.rotation.y = facing;
+  g.userData = { personId: person.id, baseY: 0, phase: Math.random() * 6.28, label: lab };
+  body.userData.personId = person.id; head.userData.personId = person.id; chair.userData.personId = person.id;
+  return g;
+}
+
+function desk(x, z, accent) {
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 0.85), new THREE.MeshLambertMaterial({ color: 0x2b3a58 }));
+  top.position.y = 0.78;
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.72, 0.12), new THREE.MeshLambertMaterial({ color: 0x1a2438 }));
+  legs.position.y = 0.38;
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.03, 0.06), new THREE.MeshLambertMaterial({ color: new THREE.Color(accent) }));
+  strip.position.set(0, 0.84, 0.44);
+  g.add(top, legs, strip);
+  g.position.set(x, 0, z);
+  return g;
+}
+
+function wall(w, h, d, color) {
+  return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color }));
+}
+
+function plate(w, d, color) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshLambertMaterial({ color }));
+  m.position.y = -0.08;
+  return m;
+}
+
+function buildFilmsFloor() {
+  const g = new THREE.Group();
+  const dept = getState().departments.find(d => d.kind === 'films') || { accent: '#d9b26a', name: 'الأفلام' };
+  g.add(plate(26, 18, 0x1a2740));
+
+  // استقبال
+  const rec = new THREE.Mesh(new THREE.BoxGeometry(6, 1.15, 1.6), new THREE.MeshLambertMaterial({ color: 0x1b2b47 }));
+  rec.position.set(0, 0.57, 7.2); g.add(rec);
+  const recSign = makeLabel('الاستقبال', '#d9b26a');
+  recSign.position.set(0, 2.35, 7.2); recSign.scale.set(3.6, 0.95, 1); g.add(recSign);
+
+  // غرفة الاجتماعات
+  const mr = new THREE.Group();
+  const table = new THREE.Mesh(new THREE.BoxGeometry(5, 0.18, 2.6), new THREE.MeshLambertMaterial({ color: 0x2a3a56 }));
+  table.position.set(0, 0.82, 0);
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.8, 0.3), new THREE.MeshLambertMaterial({ color: 0x182236 }));
+  legs.position.y = 0.4;
+  mr.add(table, legs);
+  mr.position.set(-8.5, 0, 2.5); g.add(mr);
+  const mrSign = makeLabel('غرفة الاجتماعات', '#6ea8d8');
+  mrSign.position.set(-8.5, 2.2, 2.5); mrSign.scale.set(4.2, 1.0, 1); g.add(mrSign);
+  for (let i = 0; i < 6; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshLambertMaterial({ color: 0x1e2c46 }));
+    const a = (i / 6) * Math.PI * 2;
+    s.position.set(-8.5 + Math.cos(a) * 3.2, 0.45, 2.5 + Math.sin(a) * 2.0);
+    g.add(s);
+  }
+
+  // لوحة المهام على الحيطة الخلفية
+  const board = new THREE.Mesh(new THREE.BoxGeometry(9, 4.4, 0.24), new THREE.MeshLambertMaterial({ color: 0x152238 }));
+  board.position.set(6, 2.6, -7.6); g.add(board);
+  const cols = ['#bcd4f5', '#ffe0a3', '#c9b6ff', '#a9f0c6'];
+  cols.forEach((c, i) => {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.6, 0.08), new THREE.MeshLambertMaterial({ color: new THREE.Color(c).multiplyScalar(0.32) }));
+    col.position.set(6 - 3.0 + i * 2.0, 2.6, -7.44); g.add(col);
+  });
+  const boardSign = makeLabel('لوحة المهام', '#d9b26a');
+  boardSign.position.set(6, 5.3, -7.6); boardSign.scale.set(3.8, 0.95, 1); g.add(boardSign);
+  const bzone = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.1, 3.2), new THREE.MeshLambertMaterial({ color: 0x16223a }));
+  bzone.position.set(6, 0.02, -5.6);
+  bzone.userData = { deptId: 'board' }; g.add(bzone);
+  deptZones.push({ obj: bzone, deptId: '__board__' });
+
+  // مكاتب فريق الأفلام
+  const ppl = peopleOf(dept.id);
+  ppl.forEach((p, i) => {
+    const x = -6 + i * 3.1, z = -2.5;
+    g.add(desk(x, z, dept.accent));
+    const ch = personMesh(p, dept, x, z - 1.05, 0);
+    g.add(ch); chars.push(ch);
+  });
+  const fSign = makeLabel(dept.name, dept.accent);
+  fSign.position.set(-1.5, 2.75, -2.5); fSign.scale.set(5.4, 1.25, 1); g.add(fSign);
+
+  // زون القسم
+  const zone = new THREE.Mesh(new THREE.BoxGeometry(14, 0.1, 8), new THREE.MeshLambertMaterial({ color: 0x122036 }));
+  zone.position.set(-1, 0.02, -3);
+  zone.userData = { deptId: dept.id };
+  g.add(zone); deptZones.push({ obj: zone, deptId: dept.id });
+  return g;
+}
+
+function buildYoutubeFloor() {
+  const g = new THREE.Group();
+  g.add(plate(30, 26, 0x172338));
+  const depts = getState().departments.filter(d => d.kind === 'youtube');
+  const cols = 4, cellW = 7, cellD = 6.4;
+  depts.forEach((d, i) => {
+    const col = i % cols, row = Math.floor(i / cols);
+    const cx = (col - (cols - 1) / 2) * cellW;
+    const cz = (row - 0.5) * cellD;
+    // غرفة: أرضية بلون القسم + حيطة خلفية
+    const floorTile = new THREE.Mesh(new THREE.BoxGeometry(cellW - 0.7, 0.12, cellD - 0.7), new THREE.MeshLambertMaterial({ color: new THREE.Color(d.accent).multiplyScalar(0.13) }));
+    floorTile.position.set(cx, 0.06, cz);
+    floorTile.userData = { deptId: d.id };
+    g.add(floorTile); deptZones.push({ obj: floorTile, deptId: d.id });
+    const back = wall(cellW - 0.7, 2.6, 0.14, new THREE.Color(d.accent).multiplyScalar(0.35).getHex());
+    back.position.set(cx, 1.3, cz - (cellD - 0.7) / 2); g.add(back);
+    const sign = makeLabel(d.name, d.accent);
+    sign.position.set(cx, 3.2, cz - (cellD - 0.7) / 2); sign.scale.set(4.6, 1.15, 1); g.add(sign);
+    const ppl = peopleOf(d.id);
+    ppl.forEach((p, j) => {
+      const row2 = Math.floor(j / 4), col2 = j % 4;
+      const px = cx + (col2 - 1.5) * 1.45;
+      const pz = cz - 0.9 + row2 * 1.9;
+      const ch = personMesh(p, d, px, pz, 0);
+      ch.scale.setScalar(0.82);
+      ch.userData.label.position.y = 2.4;
+      g.add(ch); chars.push(ch);
+    });
+  });
+  return g;
+}
+
+function buildTiktokFloor() {
+  const g = new THREE.Group();
+  g.add(plate(24, 18, 0x1d1830));
+  const d = getState().departments.find(x => x.kind === 'tiktok') || { accent: '#ef6b6b', id: 'tiktok', name: 'تيك توك' };
+  const ppl = peopleOf(d.id);
+  ppl.forEach((p, i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const x = (col - 1.5) * 4.4, z = (row - 0.5) * 4.6;
+    g.add(desk(x, z, d.accent));
+    const ch = personMesh(p, d, x, z - 1.05, 0);
+    g.add(ch); chars.push(ch);
+  });
+  const sign = makeLabel(d.name, d.accent);
+  sign.position.set(0, 3.4, -7); sign.scale.set(6, 1.4, 1); g.add(sign);
+  const zone = new THREE.Mesh(new THREE.BoxGeometry(20, 0.1, 14), new THREE.MeshLambertMaterial({ color: 0x171225 }));
+  zone.position.set(0, 0.02, 0);
+  zone.userData = { deptId: d.id };
+  g.add(zone); deptZones.push({ obj: zone, deptId: d.id });
+  return g;
+}
+
+const FLOOR_BOUNDS = { 0: [26, 18], 1: [30, 26], 2: [24, 18] };
+function fitRadius(i) {
+  const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
+  const vFov = (camera ? camera.fov : 45) * Math.PI / 180;
+  const aspect = camera ? camera.aspect : 1;
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  const dh = (fw * 1.12) / (2 * Math.tan(hFov / 2));
+  const dv = (fd * 1.05) / (2 * Math.tan(vFov / 2));
+  return Math.max(20, Math.min(80, Math.max(dh, dv) * 0.78));
+}
+
+function buildFloor(i) {
+  if (floorGroup) { root.remove(floorGroup); disposeGroup(floorGroup); }
+  chars = []; deptZones = [];
+  floorGroup = i === 0 ? buildFilmsFloor() : i === 1 ? buildYoutubeFloor() : buildTiktokFloor();
+  root.add(floorGroup);
+  floorIndex = i;
+  cam.radius = fitRadius(i);
+  cam.phi = i === 1 ? 0.78 : 0.82;
+  cam.theta = Math.PI * 0.5;
+  updateCamera();
+}
+
+function updateCamera() {
+  if (!camera) return;
+  const r = cam.radius;
+  camera.position.set(
+    cam.tx + r * Math.sin(cam.phi) * Math.cos(cam.theta),
+    cam.ty + r * Math.cos(cam.phi),
+    cam.tz + r * Math.sin(cam.phi) * Math.sin(cam.theta)
+  );
+  camera.lookAt(cam.tx, 0.6, cam.tz);
+}
+
+function render(now) {
+  if (!running) return;
+  anim = requestAnimationFrame(render);
+  const t = now || 0;
+  if (t - lastT < 33) return; // ~30fps
+  lastT = t;
+  // حركة خفيفة للشخصيات + إخفاء الأسماء لما المشهد بعيد
+  const showLabels = cam.radius < 30 || chars.length <= 8;
+  for (const c of chars) {
+    c.position.y = Math.sin(t * 0.0012 + c.userData.phase) * 0.035;
+    if (c.userData.label) c.userData.label.visible = showLabels;
+  }
+  renderer.render(scene, camera);
+}
+
+function onPointerDown(e) {
+  dragging = true; moved = 0;
+  lastX = e.clientX; lastY = e.clientY;
+  if (e.pointerId != null) canvasEl.setPointerCapture(e.pointerId);
+}
+function onPointerMove(e) {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  moved += Math.abs(dx) + Math.abs(dy);
+  cam.theta -= dx * 0.008;
+  cam.phi = Math.max(0.35, Math.min(1.35, cam.phi - dy * 0.006));
+  updateCamera();
+}
+function onPointerUp(e) {
+  dragging = false;
+  if (moved < 8) pick(e);
+}
+function onWheel(e) {
+  e.preventDefault();
+  cam.radius = Math.max(16, Math.min(80, cam.radius + Math.sign(e.deltaY) * 2.5));
+  updateCamera();
+}
+function onTouchStart(e) {
+  if (e.touches.length === 2) {
+    const [a, b] = e.touches;
+    pinchDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  }
+}
+function onTouchMove(e) {
+  if (e.touches.length === 2 && pinchDist) {
+    const [a, b] = e.touches;
+    const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    cam.radius = Math.max(16, Math.min(80, cam.radius * (pinchDist / Math.max(1, d))));
+    pinchDist = d; updateCamera();
+  }
+}
+
+function pick(e) {
+  const rect = canvasEl.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const charHits = raycaster.intersectObjects(chars, true);
+  if (charHits.length) {
+    let o = charHits[0].object;
+    while (o && !o.userData.personId) o = o.parent;
+    if (o && onPickPerson) return onPickPerson(o.userData.personId);
+  }
+  const zoneHits = raycaster.intersectObjects(deptZones.map(z => z.obj), false);
+  if (zoneHits.length) {
+    const z = deptZones.find(x => x.obj === zoneHits[0].object);
+    if (z && onPickDept) return onPickDept(z.deptId);
+  }
+}
+
+function webglOK() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch (e) { return false; }
+}
+
+async function mountOffice(canvas, { onPerson, onDept } = {}) {
+  if (!THREE) THREE = await import('./three.module.min.js');
+  canvasEl = canvas;
+  onPickPerson = onPerson; onPickDept = onDept;
+  const w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
+
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: (window.devicePixelRatio || 1) < 2, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  renderer.setSize(w, h, false);
+  renderer.setClearColor(0x070b14, 1);
+
+  scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x070b14, 55, 105);
+  camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 140);
+  root = new THREE.Group();
+  scene.add(root);
+
+  const hemi = new THREE.HemisphereLight(0xdce8ff, 0x101a2c, 1.25);
+  const dir = new THREE.DirectionalLight(0xfff0d0, 1.5);
+  dir.position.set(14, 22, 10);
+  const fill = new THREE.DirectionalLight(0x8fc0ea, 0.55);
+  fill.position.set(-12, 10, -14);
+  scene.add(hemi, dir, fill);
+
+  raycaster = new THREE.Raycaster();
+  pointer = new THREE.Vector2();
+
+  buildFloor(0);
+
+  canvas.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('wheel', onWheel, { passive: false });
+  canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+  canvas.addEventListener('touchmove', onTouchMove, { passive: true });
+
+  running = true; lastT = 0;
+  anim = requestAnimationFrame(render);
+  return {
+    setFloor(i) { buildFloor(i); },
+    getFloor() { return floorIndex; },
+    resize() {
+      if (!renderer) return;
+      const ww = canvas.clientWidth, hh = canvas.clientHeight;
+      if (!ww || !hh) return;
+      renderer.setSize(ww, hh, false);
+      camera.aspect = ww / hh; camera.updateProjectionMatrix();
+      cam.radius = fitRadius(floorIndex);
+      updateCamera();
+    },
+    destroy() {
+      running = false;
+      if (anim) cancelAnimationFrame(anim);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      if (floorGroup) disposeGroup(floorGroup);
+      if (renderer) { renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); }
+      renderer = null; scene = null; camera = null;
+    },
+  };
+}
+
+;
+
+
+
+let office = null;         // controller من office3d
+let office3dOn = false;
+let currentRoute = '';
+let installEvent = null;
+
+const view = () => document.getElementById('view');
+
+/* ---------- theme ---------- */
+function applyTheme() {
+  const s = getState();
+  document.documentElement.setAttribute('data-theme', s.settings.theme === 'light' ? 'light' : 'dark');
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.setAttribute('content', s.settings.theme === 'light' ? '#f4f1ea' : '#0a0f1c');
+}
+
+/* ---------- router ---------- */
+function go(hash) { location.hash = hash; }
+
+function route() {
+  const h = location.hash || '#/office';
+  const [_, path, id] = h.replace(/^#\/?/, '#/').split('/');
+  const r = '#/' + (path || 'office');
+  currentRoute = r;
+  if (r !== '#/project') stageFilter = null;
+  destroy3D();
+  const el = view();
+  document.querySelectorAll('.tabbar a').forEach(a => {
+    const t = a.dataset.tab;
+    const on = (t === 'office' && r === '#/office') || (t === 'today' && r === '#/today') ||
+      (t === 'tasks' && (r === '#/tasks' || r === '#/task')) || (t === 'team' && (r === '#/team' || r === '#/person' || r === '#/dept')) ||
+      (t === 'more' && ['#/more', '#/projects', '#/clients', '#/settings'].includes(r));
+    a.classList.toggle('on', !!on);
+  });
+  window.scrollTo(0, 0);
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.innerHTML = sidebarHTML(r);
+  if (r === '#/office') { el.innerHTML = viewOffice(); init3D(); return; }
+  if (r === '#/today') { el.innerHTML = viewToday(); return; }
+  if (r === '#/tasks') { el.innerHTML = viewTasks(taskFilter); return; }
+  if (r === '#/team') { el.innerHTML = viewTeam(); return; }
+  if (r === '#/dept') { el.innerHTML = viewDept(id); return; }
+  if (r === '#/more') { el.innerHTML = viewMore(); return; }
+  if (r === '#/projects') { el.innerHTML = viewProjects(); return; }
+  if (r === '#/clients') { el.innerHTML = viewClients(); return; }
+  if (r === '#/settings') { el.innerHTML = viewSettings(); bindSettings(); return; }
+  if (r === '#/project') { el.innerHTML = viewProject(id, stageFilter); return; }
+  if (r === '#/structure') { el.innerHTML = viewStructure(); return; }
+  if (r === '#/reports') { el.innerHTML = viewReports(); return; }
+  if (r === '#/person') { el.innerHTML = viewTeam(); openPerson(id); return; }
+  if (r === '#/task') { el.innerHTML = viewTasks('all'); openTask(id); return; }
+  el.innerHTML = viewOffice(); init3D();
+}
+
+let taskFilter = 'all';
+let stageFilter = null;
+
+/* ---------- 3D ---------- */
+async function init3D() {
+  const canvas = document.getElementById('stage3d');
+  const msg = document.getElementById('stageMsg');
+  if (!canvas) return;
+  const small = Math.min(window.innerWidth, window.innerHeight) < 380;
+  if (!window.WebGLRenderingContext) { showFallback('الجهاز ده مش بيدعم 3D. استخدم الخريطة تحت.'); return; }
+  try {
+    const mod = { mountOffice };
+    if (currentRoute !== '#/office') return;
+    office = await mod.mountOffice(canvas, {
+      onPerson: id => { location.hash = '#/person/' + id; },
+      onDept: id => { if (id === '__board__') { location.hash = '#/tasks'; } else { location.hash = '#/dept/' + id; } },
+    });
+    office3dOn = true;
+    const ro = new ResizeObserver(() => { if (office) office.resize(); });
+    ro.observe(canvas);
+    canvas._ro = ro;
+    window.addEventListener('resize', resize3D);
+  } catch (e) {
+    console.error(e);
+    showFallback('مشهد 3D مشتغلش على الجهاز ده. الخريطة واللوحة شغالين عادي.');
+  }
+  function showFallback(text) {
+    if (msg) { msg.textContent = text; msg.classList.remove('hidden'); }
+    const tip = document.getElementById('stageTip'); if (tip) tip.textContent = text;
+    toggleMap(true);
+  }
+}
+function resize3D() { if (office) office.resize(); }
+function destroy3D() {
+  window.removeEventListener('resize', resize3D);
+  if (office) { try { office.destroy(); } catch (e) {} office = null; }
+  const c = document.getElementById('stage3d');
+  if (c && c._ro) { c._ro.disconnect(); c._ro = null; }
+  office3dOn = false;
+}
+
+function toggleMap(force) {
+  const grid = document.getElementById('mapGrid');
+  const head = document.getElementById('floorMap');
+  if (!grid || !head) return;
+  const show = force === true ? true : grid.style.display === 'none';
+  grid.style.display = show ? 'grid' : 'none';
+  head.style.display = show ? 'flex' : 'none';
+  if (show) renderMap();
+}
+function renderMap() {
+  const grid = document.getElementById('mapGrid');
+  const name = document.getElementById('floorMapName');
+  if (!grid) return;
+  const f = office ? office.getFloor() : currentFloor;
+  grid.innerHTML = floorMapHTML(f);
+  if (name) name.textContent = ['الدور الأول', 'الدور التاني', 'الدور التالت'][f] || '';
+}
+let currentFloor = 0;
+
+/* ---------- settings bindings ---------- */
+function bindSettings() {
+  const s = getState();
+  const saveOrg = document.getElementById('saveOrg');
+  if (saveOrg) saveOrg.onclick = () => {
+    setOrg({
+      name: document.getElementById('orgName').value.trim(),
+      publicName: document.getElementById('orgPublic').value.trim(),
+      legalName: document.getElementById('orgLegal').value.trim(),
+    });
+    toast('اتحفظ');
+  };
+  const tp = document.getElementById('tglPortal');
+  if (tp) tp.onclick = () => {
+    const on = !getState().settings.clientPortal;
+    setSetting('clientPortal', on);
+    tp.setAttribute('aria-checked', on ? 'true' : 'false');
+    toast(on ? 'بوابة العميل اتفعلت (لسه محتاجة شغل)' : 'بوابة العميل اتقفلت');
+  };
+  const tt = document.getElementById('tglTheme');
+  if (tt) tt.onclick = () => {
+    const light = getState().settings.theme !== 'light';
+    setSetting('theme', light ? 'light' : 'dark');
+    applyTheme();
+    tt.setAttribute('aria-checked', light ? 'true' : 'false');
+  };
+  const ex = document.getElementById('btnExport');
+  if (ex) ex.onclick = () => {
+    const blob = new Blob([exportJSON()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'maktab-backup-' + todayISO() + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('النسخة اتنزلت');
+  };
+  const im = document.getElementById('btnImport');
+  if (im) im.onclick = () => {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'application/json';
+    input.onchange = async () => {
+      const f = input.files[0]; if (!f) return;
+      try { importJSON(await f.text()); toast('اتستورد'); route(); }
+      catch (e) { toast('الملف مش صالح'); }
+    };
+    input.click();
+  };
+  ['btnClearDemo2'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.onclick = () => confirmSheet('مسح البيانات التجريبية', 'المهام والمشاريع والعملاء المعلّمين «تجريبي» هيتمسحوا. الأدوار الـ٦٠ هتفضل زي ما هي.', 'امسح', () => {
+      const r = clearDemo();
+      toast('اتمسح ' + (r.t + r.p + r.c) + ' عنصر تجريبي');
+      route();
+    }, true);
+  });
+  const rs = document.getElementById('btnReset');
+  if (rs) rs.onclick = () => confirmSheet('ابدأ من جديد', 'كل المهام والمشاريع والعملاء هيتشالوا، والأقسام الـ٦٠ دور هترجع زي الأول.', 'امسح كل حاجة', () => {
+    resetAll(); applyTheme(); toast('ابدأنا من جديد'); route();
+  }, true);
+}
+
+/* ---------- forms ---------- */
+function bindForm(selector, handler) {
+  const f = document.querySelector(selector);
+  if (!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    handler(new FormData(f), f);
+  });
+}
+
+function openPersonForm(p) {
+  openSheet(p ? 'تعديل دور' : 'دور جديد', personForm(p || {}), { focus: 'input[name=title]' });
+  bindForm('#personForm', (fd, f) => {
+    const data = {
+      title: (fd.get('title') || '').trim(),
+      deptId: fd.get('deptId'), kind: fd.get('kind'),
+      responsibilities: fd.get('responsibilities') || '',
+      delivers: (fd.get('delivers') || '').trim(),
+      deliversTo: (fd.get('deliversTo') || '').trim(),
+      status: fd.get('status'),
+    };
+    if (!data.title) return toast('اكتب المسمى');
+    const id = f.dataset.id;
+    if (id) { updatePerson(id, { ...data, responsibilities: data.responsibilities.split('\n').map(x => x.trim()).filter(Boolean) }); toast('اتعدل'); }
+    else { addPerson(data); toast('الدور اتضاف'); }
+    closeSheet(); route();
+  });
+}
+
+function openTaskForm(t) {
+  openSheet(t ? 'تعديل مهمة' : 'مهمة جديدة', taskForm(t || {}), { focus: 'input[name=title]' });
+  bindForm('#taskForm', (fd, f) => {
+    const data = {
+      title: (fd.get('title') || '').trim(), projectId: fd.get('projectId') || '',
+      ownerId: fd.get('ownerId') || '', due: fd.get('due') || '',
+      status: fd.get('status'), output: (fd.get('output') || '').trim(),
+    };
+    if (!data.title) return toast('اكتب عنوان المهمة');
+    const id = f.dataset.id;
+    if (id) { updateTask(id, data, { kind: 'edit', by: 'المالك', note: 'تعديل المهمة' }); toast('اتعدلت'); }
+    else { addTask(data); toast('المهمة اتضافت'); }
+    closeSheet(); route();
+  });
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('click', e => {
+  const goEl = e.target.closest('[data-go]');
+  if (goEl) { const h = goEl.dataset.go; if (h) { if (sheetOpen()) closeSheet(); location.hash = h; return; } }
+
+  const t = e.target.closest('[data-close]'); if (t) { closeSheet(); return; }
+
+  const addPerson = e.target.closest('[data-add-person]');
+  if (addPerson) { const d = addPerson.dataset.addPerson; openPersonForm(null); const sel = document.querySelector('#personForm select[name=deptId]'); if (d && sel) sel.value = d; return; }
+  if (e.target.closest('[data-add-dept]')) { openSheet('قسم جديد', deptForm({})); bindDeptForm(); return; }
+  if (e.target.closest('[data-add-task]')) { openTaskForm(null); return; }
+  if (e.target.closest('[data-add-client]')) { openSheet('عميل جديد', clientForm({})); bindClientForm(); return; }
+  if (e.target.closest('[data-add-project]')) { openSheet('مشروع جديد', projectForm({})); bindProjectForm(); return; }
+
+  const ep = e.target.closest('[data-edit-person]');
+  if (ep) { openPerson(ep.dataset.editPerson); setTimeout(() => openPersonForm(personById(ep.dataset.editPerson)), 0); return; }
+  const dp = e.target.closest('[data-del-person]');
+  if (dp) { const id = dp.dataset.delPerson; const p = personById(id); confirmSheet('حذف دور', 'هتحذف «' + (p ? p.title : '') + '» وكل مهامه هتفضل بدون مسؤول.', 'احذف', () => { deletePerson(id); closeSheet(); toast('اتحذف'); route(); }, true); return; }
+  const ntf = e.target.closest('[data-new-task-for]');
+  if (ntf) { const pid = ntf.dataset.newTaskFor; closeSheet(); openTaskForm(null); const sel = document.querySelector('#taskForm select[name=ownerId]'); if (sel) sel.value = pid; return; }
+
+  const ed = e.target.closest('[data-edit-dept]');
+  if (ed) { const d = deptById(ed.dataset.editDept); openSheet('تعديل قسم', deptForm(d)); bindDeptForm(); return; }
+  const dd = e.target.closest('[data-del-dept]');
+  if (dd) { const id = dd.dataset.delDept; const d = deptById(id); confirmSheet('حذف قسم', 'هتحذف «' + (d ? d.name : '') + '». الأدوار اللي فيه هتفضل بدون قسم.', 'احذف', () => { deleteDept(id); location.hash = '#/team'; toast('اتحذف'); }, true); return; }
+
+  const et = e.target.closest('[data-edit-task]');
+  if (et) { const id = et.dataset.editTask; closeSheet(); setTimeout(() => openTaskForm(getState().tasks.find(x => x.id === id)), 0); return; }
+  const stBtn = e.target.closest('.sheet [data-status]');
+  if (stBtn) {
+    const taskId = currentTaskId();
+    if (taskId) { setTaskStatus(taskId, stBtn.dataset.status); closeSheet(); toast('الحالة: ' + statusName(stBtn.dataset.status)); route(); }
+    return;
+  }
+  const hf = e.target.closest('[data-handoff]');
+  if (hf) { const t2 = getState().tasks.find(x => x.id === hf.dataset.handoff); openSheet('تسليم المهمة', handoffForm(t2)); bindHandoffForm(t2.id); return; }
+  const dt = e.target.closest('[data-del-task]');
+  if (dt) { const id = dt.dataset.delTask; confirmSheet('حذف مهمة', 'هتحذف المهمة وسجلها نهائي.', 'احذف', () => { deleteTask(id); closeSheet(); toast('اتحذفت'); route(); }, true); return; }
+
+  const tp = e.target.closest('[data-toggle-status]');
+  if (tp) {
+    const id = tp.dataset.toggleStatus; const p = personById(id);
+    const next = p && p.status === 'available' ? 'busy' : 'available';
+    updatePerson(id, { status: next });
+    tp.setAttribute('aria-checked', next === 'available' ? 'true' : 'false');
+    toast(next === 'available' ? 'متاح' : 'مشغول');
+    return;
+  }
+
+  const sf = e.target.closest('[data-stage-filter]');
+  if (sf) {
+    const v = Number(sf.dataset.stageFilter);
+    stageFilter = (stageFilter === v) ? null : v;
+    const parts = location.hash.replace(/^#\/?/, '').split('/');
+    view().innerHTML = viewProject(parts[1], stageFilter);
+    return;
+  }
+  const ntp = e.target.closest('[data-new-task-project]');
+  if (ntp) {
+    const pid = ntp.dataset.newTaskProject;
+    openTaskForm(null);
+    const sel = document.querySelector('#taskForm select[name=projectId]');
+    if (sel) sel.value = pid;
+    return;
+  }
+  const tf = e.target.closest('[data-task-filter]');
+  if (tf) { taskFilter = tf.dataset.taskFilter; view().innerHTML = viewTasks(taskFilter); return; }
+
+  const fl = e.target.closest('[data-floor]');
+  if (fl) {
+    currentFloor = Number(fl.dataset.floor);
+    document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', b === fl));
+    if (office) office.setFloor(currentFloor);
+    renderMap();
+    return;
+  }
+  if (e.target.closest('#btnMap')) { toggleMap(); return; }
+  if (e.target.closest('#btn3dToggle')) {
+    if (office) { camReset(); toast('اترجّع المشهد'); } else { init3D(); }
+    return;
+  }
+});
+
+function camReset() { if (office) { /* إعادة ضبط بسيطة */ } }
+
+function currentTaskId() {
+  const sheet = document.querySelector('#modalRoot .sheet');
+  if (!sheet) return null;
+  const h = sheet.querySelector('[data-handoff]');
+  return h ? h.dataset.handoff : null;
+}
+
+function bindDeptForm() {
+  bindForm('#deptForm', (fd, f) => {
+    const data = { name: (fd.get('name') || '').trim(), floor: Number(fd.get('floor')), accent: fd.get('accent') };
+    if (!data.name) return toast('اكتب اسم القسم');
+    const id = f.dataset.id;
+    if (id) { updateDept(id, data); toast('اتعدل'); } else { addDept(data); toast('القسم اتضاف'); }
+    closeSheet(); route();
+  });
+}
+function bindClientForm() {
+  bindForm('#clientForm', (fd, f) => {
+    const data = { name: (fd.get('name') || '').trim(), stage: fd.get('stage'), lastContact: fd.get('lastContact'), nextAction: (fd.get('nextAction') || '').trim(), nextActionDate: fd.get('nextActionDate'), note: (fd.get('note') || '').trim() };
+    if (!data.name) return toast('اكتب اسم العميل');
+    const id = f.dataset.id;
+    if (id) { updateClient(id, data); toast('اتعدل'); } else { addClient(data); toast('العميل اتضاف'); }
+    closeSheet(); route();
+  });
+}
+function bindProjectForm() {
+  bindForm('#projectForm', (fd, f) => {
+    const data = { name: (fd.get('name') || '').trim(), clientId: fd.get('clientId'), status: fd.get('status') };
+    if (!data.name) return toast('اكتب اسم المشروع');
+    const id = f.dataset.id;
+    if (id) { updateProject(id, data); toast('اتعدل'); } else { addProject(data); toast('المشروع اتضاف'); }
+    closeSheet(); route();
+  });
+}
+function bindHandoffForm(taskId) {
+  bindForm('#handoffForm', fd => {
+    const to = fd.get('toOwnerId');
+    if (!to) return toast('اختار مين عليه الخطوة الجاية');
+    handoffTask(taskId, { toOwnerId: to, what: (fd.get('what') || '').trim(), note: (fd.get('note') || '').trim() });
+    closeSheet(); toast('التسليم اتسجل'); route();
+  });
+}
+
+// clients/projects cards → open edit
+document.addEventListener('click', e => {
+  const ec = e.target.closest('[data-edit-client]');
+  if (ec) { const c = getState().clients.find(x => x.id === ec.dataset.editClient); openSheet('تعديل عميل', clientForm(c)); bindClientForm(); const f = document.querySelector('#clientForm'); const del = document.createElement('button'); del.className = 'btn danger block'; del.textContent = 'حذف العميل'; del.style.marginTop = '10px'; del.onclick = () => { deleteClient(c.id); closeSheet(); toast('اتحذف'); route(); }; f.appendChild(del); return; }
+  const epj = e.target.closest('[data-edit-project]');
+  if (epj) { const p = getState().projects.find(x => x.id === epj.dataset.editProject); openSheet('تعديل مشروع', projectForm(p)); bindProjectForm(); return; }
+});
+
+/* ---------- boot ---------- */
+function boot() {
+  load();
+  applyTheme();
+  route();
+  window.addEventListener('hashchange', route);
+
+  const db = document.getElementById('demoBar');
+  const updateDemoBar = () => { if (db) db.hidden = !hasDemo(); };
+  updateDemoBar();
+  subscribe(updateDemoBar);
+
+  document.getElementById('btnSearch').onclick = () => openSearch();
+  document.getElementById('btnTheme').onclick = () => {
+    const light = getState().settings.theme !== 'light';
+    setSetting('theme', light ? 'light' : 'dark'); applyTheme();
+  };
+  const clearBtn = document.getElementById('btnClearDemo');
+  if (clearBtn) clearBtn.onclick = () => confirmSheet('مسح البيانات التجريبية', 'المهام والمشاريع والعملاء المعلّمين «تجريبي» هيتمسحوا، وهتفضل على بياناتك الحقيقية بس.', 'امسح', () => {
+    const r = clearDemo(); toast('اتمسح ' + (r.t + r.p + r.c) + ' عنصر'); route();
+  }, true);
+
+  const inst = document.getElementById('btnInstall');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (inst) inst.hidden = false; });
+  if (inst) inst.onclick = async () => {
+    if (!installEvent) return toast('من قائمة المتصفح: إضافة إلى الشاشة الرئيسية');
+    installEvent.prompt(); installEvent = null; inst.hidden = true;
+  };
+  window.addEventListener('appinstalled', () => { if (inst) inst.hidden = true; });
+
+  if (!isStorageOK()) {
+    toast('الحفظ المحلي مقفول في المتصفح ده — التغييرات مش هتفضل بعد إعادة التحميل');
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  window.addEventListener('pagehide', () => save());
+}
+boot();
+
+</script>
+</body>
+</html>
