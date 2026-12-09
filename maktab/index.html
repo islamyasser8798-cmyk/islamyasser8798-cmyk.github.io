@@ -1382,7 +1382,7 @@ function buildFilmsFloor() {
   const g = new THREE.Group();
   const dept = getState().departments.find(d => d.kind === 'films') || { accent: '#d9b26a', name: 'الأفلام' };
   // أرضية الدور
-  g.add(plate(26, 18, 0x3c5478));
+  g.add(plate(70, 56, 0x3c5478));
 
   // حوائط الدور
   const backWall = wall(26, 5.4, 0.4, 0x51698f); backWall.position.set(0, 2.7, -9); g.add(backWall);
@@ -1463,7 +1463,7 @@ function buildFilmsFloor() {
 
 function buildYoutubeFloor() {
   const g = new THREE.Group();
-  g.add(plate(30, 26, 0x172338));
+  g.add(plate(80, 70, 0x2f4468));
   const depts = getState().departments.filter(d => d.kind === 'youtube');
   const cols = 4, cellW = 7, cellD = 6.4;
   depts.forEach((d, i) => {
@@ -1495,7 +1495,7 @@ function buildYoutubeFloor() {
 
 function buildTiktokFloor() {
   const g = new THREE.Group();
-  g.add(plate(24, 18, 0x1d1830));
+  g.add(plate(70, 56, 0x3b3355));
   const d = getState().departments.find(x => x.kind === 'tiktok') || { accent: '#ef6b6b', id: 'tiktok', name: 'تيك توك' };
   const ppl = peopleOf(d.id);
   ppl.forEach((p, i) => {
@@ -1522,7 +1522,7 @@ function fitRadius(i) {
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
   const dh = (fw * 1.12) / (2 * Math.tan(hFov / 2));
   const dv = (fd * 1.05) / (2 * Math.tan(vFov / 2));
-  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.80));
+  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.76));
 }
 
 function collectSigns() {
@@ -1538,9 +1538,9 @@ function buildFloor(i) {
   root.add(floorGroup);
   floorIndex = i;
   cam.radius = fitRadius(i);
-  cam.phi = i === 1 ? 0.78 : 0.78;
+  cam.phi = i === 1 ? 0.78 : 0.74;
   cam.ty = i === 1 ? 2.4 : 1.5;
-  cam.tz = i === 1 ? 0 : 1.0;
+  cam.tz = i === 1 ? 0 : 2.6;
   cam.theta = Math.PI * 0.5;
   collectSigns();
   updateCamera();
@@ -2132,4 +2132,4 @@ boot();
 
 </script>
 </body>
-  </html>
+              </html>
