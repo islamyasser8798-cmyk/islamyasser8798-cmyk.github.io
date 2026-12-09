@@ -266,6 +266,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .ic-txt span{font-size:11px;color:var(--muted);line-height:1.35}
 .ic-x{background:none;border:0;color:var(--muted-2);font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
 
+/* scenes / Flow */
+.scene{margin-bottom:8px}
+.scene textarea{min-height:64px}
+.scene .btn.tiny{min-height:30px}
+
 </style>
 </head>
 <body>
@@ -632,6 +637,38 @@ function deleteProject(id) {
   state.tasks.forEach(t => { if (t.projectId === id) t.projectId = ''; });
   commit();
 }
+/* ---------- scenes & Veo prompts (generation happens in his own Flow account) ---------- */
+function scenesOf(projectId) {
+  const p = state.projects.find(x => x.id === projectId);
+  if (!p) return [];
+  if (!Array.isArray(p.scenes)) p.scenes = [];
+  return p.scenes;
+}
+function addScene(projectId, data = {}) {
+  const p = state.projects.find(x => x.id === projectId); if (!p) return null;
+  if (!Array.isArray(p.scenes)) p.scenes = [];
+  const n = p.scenes.length + 1;
+  const c = state.clients.find(x => x.id === p.clientId);
+  const cl = c && !String(p.name).includes(c.name) ? ' — ' + c.name : '';
+  const sc = {
+    id: uid('sc'),
+    title: data.title || ('مشهد ' + n),
+    prompt: data.prompt || `${p.name}${cl} | مشهد ${n}: [نوع اللقطة] [المكان] [حركة الكاميرا] [الإضاءة] | ٨ ثواني، عمودي ٩:١٦، من غير كلام`,
+    videoUrl: '',
+    createdAt: nowISO(),
+  };
+  p.scenes.push(sc); commit(); return sc;
+}
+function updateScene(projectId, sceneId, patch) {
+  const p = state.projects.find(x => x.id === projectId); if (!p || !Array.isArray(p.scenes)) return null;
+  const sc = p.scenes.find(x => x.id === sceneId); if (!sc) return null;
+  Object.assign(sc, patch); commit(); return sc;
+}
+function deleteScene(projectId, sceneId) {
+  const p = state.projects.find(x => x.id === projectId); if (!p || !Array.isArray(p.scenes)) return;
+  p.scenes = p.scenes.filter(x => x.id !== sceneId); commit();
+}
+
 function addClient(data) {
   const c = { id: uid('c'), name: data.name || 'عميل جديد', stage: data.stage || 'new', lastContact: data.lastContact || todayISO(), nextAction: data.nextAction || '', nextActionDate: data.nextActionDate || '', note: data.note || '', isDemo: false };
   state.clients.unshift(c); commit(); return c;
@@ -1149,7 +1186,7 @@ function viewMore() {
     </div>
     <div class="sect"><h2>الربط</h2></div>
     <div class="list">${s.integrations.map(i => `<div class="item" style="cursor:default">
-      <div class="grow"><div class="t">${esc(i.name)} <span class="pill off">غير متصل</span></div><div class="s">${esc(i.note)} — مش مربوط بالتطبيق، فمفيش إرسال أو نشر منه.</div></div>
+      <div class="grow"><div class="t">${esc(i.name)} <span class="pill off">غير متصل</span></div><div class="s">${esc(i.note)}${i.id === 'flow' ? ' — مش مربوط، بس بيتفتح من جوه المشروع وانت اللي بتولّد بحسابك.' : ' — مش مربوط بالتطبيق، فمفيش إرسال أو نشر منه.'}</div></div>
     </div>`).join('')}</div>
     <p class="mut2" style="margin-top:12px">المساعد الوحيد المتصل فعليًا هو مساعد واتساب اللي بيستقبل الأوردر منك ويشغّل الأدوار بالترتيب. باقي الأدوار شخصيات عرض.</p>`;
 }
@@ -1242,6 +1279,21 @@ function viewProject(id, stageFilter) {
     <div class="row between" style="margin-bottom:8px"><h2 style="font-size:15px">${f == null ? 'كل المهام' : 'مرحلة: ' + esc(stageLabel(f))} (${shown.length})</h2>
       <div class="row" style="gap:6px"><button class="btn tiny primary" data-new-task-project="${esc(p.id)}">+ مهمة</button><button class="btn tiny" data-edit-project="${esc(p.id)}">تعديل</button></div></div>
     <div class="list">${shown.length ? shown.map(taskRow).join('') : '<div class="empty">مفيش مهام في المرحلة دي.</div>'}</div>
+    <div class="sect"><h2>المشاهد والتوليد في Flow</h2><button class="btn tiny" data-add-scene="${esc(p.id)}">+ مشهد</button></div>
+    <div class="mut2" style="font-size:12px;margin-bottom:8px">التوليد بيحصل في حسابك على Google Flow. التطبيق بيكتب البرومبت وينسخه ويفتح Flow، وبتحفظ هنا رابط الفيديو اللي رجع.</div>
+    ${(scenesOf(p.id)).length ? scenesOf(p.id).map((sc, i) => `<div class="scene card tight" data-scene-card="${esc(sc.id)}">
+      <div class="row between" style="margin-bottom:8px">
+        <b style="font-size:13px">${i + 1}. ${esc(sc.title || 'مشهد')}</b>
+        <span class="pill ${sc.videoUrl ? 'done' : 'off'}">${sc.videoUrl ? 'الفيديو رجع' : 'لسه ما اتولدش'}</span>
+      </div>
+      <textarea class="sc-prompt" rows="3" data-scene-prompt="${esc(sc.id)}" data-scene-project="${esc(p.id)}" placeholder="برومبت المشهد">${esc(sc.prompt || '')}</textarea>
+      <div class="row" style="gap:8px;margin-top:8px">
+        <button class="btn tiny primary" data-scene-copy="${esc(sc.id)}" data-scene-project="${esc(p.id)}">انسخ البرومبت وافتح Flow</button>
+        <button class="btn tiny ghost" data-del-scene="${esc(sc.id)}" data-scene-project="${esc(p.id)}">حذف</button>
+      </div>
+      <input class="sc-url" data-scene-url="${esc(sc.id)}" data-scene-project="${esc(p.id)}" placeholder="رابط الفيديو اللي رجع من Flow" value="${esc(sc.videoUrl || '')}" style="margin-top:8px">
+      ${sc.videoUrl ? `<div style="margin-top:8px"><a class="btn tiny" href="${esc(sc.videoUrl)}" target="_blank" rel="noopener">اتفرج على الفيديو</a></div>` : ''}
+    </div>`).join('') : '<div class="empty">مفيش مشاهد لسه — اضغط «+ مشهد» واكتب برومبت المشهد.</div>'}
     <div class="sect"><h2>آخر التسليمات</h2></div>
     ${handoffs.length ? handoffs.map(h => `<div class="handoff-line"><b>${esc(h.from || '')}</b>${h.fromDept ? ' (' + esc(h.fromDept) + ')' : ''} → <b>${esc(h.to || '')}</b>${h.toDept ? ' (' + esc(h.toDept) + ')' : ''}<br>
       <span class="mut2">${esc(h.task.title)} · اتسلّم: ${esc(h.what || '—')} · ${esc(fmtWhen(h.at))}</span></div>`).join('')
@@ -1786,6 +1838,18 @@ let installEvent = null;
 
 const view = () => document.getElementById('view');
 
+/* ---------- clipboard (for the Veo prompt → Flow) ---------- */
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return !!ok;
+  } catch (e) { return false; }
+}
+
 /* ---------- theme ---------- */
 function applyTheme() {
   const s = getState();
@@ -2063,6 +2127,27 @@ document.addEventListener('click', e => {
     view().innerHTML = viewProject(parts[1], stageFilter);
     return;
   }
+  const scCopy = e.target.closest('[data-scene-copy]');
+  if (scCopy) {
+    const pid = scCopy.dataset.sceneProject, sid = scCopy.dataset.sceneCopy;
+    const card = scCopy.closest('[data-scene-card]');
+    const ta = card ? card.querySelector('.sc-prompt') : null;
+    const p = projectById(pid);
+    const sc = p && (p.scenes || []).find(x => x.id === sid);
+    const text = ((ta && ta.value) || (sc && sc.prompt) || '').trim();
+    if (ta && text) updateScene(pid, sid, { prompt: text });
+    copyText(text).then(ok => toast(ok ? 'البرومبت اتنسخ — الصقه في Flow' : 'البرومبت في الخانة — انسخه بإيدك'));
+    window.open('https://flow.google.com/', '_blank', 'noopener');
+    return;
+  }
+  const scAdd = e.target.closest('[data-add-scene]');
+  if (scAdd) { addScene(scAdd.dataset.addScene); route(); toast('مشهد جديد — اكتب برومبته'); return; }
+  const scDel = e.target.closest('[data-del-scene]');
+  if (scDel) {
+    const pid = scDel.dataset.sceneProject, sid = scDel.dataset.delScene;
+    confirmSheet('حذف مشهد', 'هيتحذف المشهد وبرومبته من المشروع.', 'احذف', () => { deleteScene(pid, sid); closeSheet(); route(); }, true);
+    return;
+  }
   const ntp = e.target.closest('[data-new-task-project]');
   if (ntp) {
     const pid = ntp.dataset.newTaskProject;
@@ -2140,6 +2225,20 @@ document.addEventListener('click', e => {
   if (ec) { const c = getState().clients.find(x => x.id === ec.dataset.editClient); openSheet('تعديل عميل', clientForm(c)); bindClientForm(); const f = document.querySelector('#clientForm'); const del = document.createElement('button'); del.className = 'btn danger block'; del.textContent = 'حذف العميل'; del.style.marginTop = '10px'; del.onclick = () => { deleteClient(c.id); closeSheet(); toast('اتحذف'); route(); }; f.appendChild(del); return; }
   const epj = e.target.closest('[data-edit-project]');
   if (epj) { const p = getState().projects.find(x => x.id === epj.dataset.editProject); openSheet('تعديل مشروع', projectForm(p)); bindProjectForm(); return; }
+});
+
+/* scenes: save the prompt / the returned video link as he types */
+document.addEventListener('change', e => {
+  const pr = e.target.closest('[data-scene-prompt]');
+  if (pr) { updateScene(pr.dataset.sceneProject, pr.dataset.scenePrompt, { prompt: pr.value }); return; }
+  const ur = e.target.closest('[data-scene-url]');
+  if (ur) {
+    const v = ur.value.trim();
+    updateScene(ur.dataset.sceneProject, ur.dataset.sceneUrl, { videoUrl: v });
+    toast(v ? 'رابط الفيديو اتحفظ' : 'الرابط اتمسح');
+    route();
+    return;
+  }
 });
 
 /* ---------- boot ---------- */
