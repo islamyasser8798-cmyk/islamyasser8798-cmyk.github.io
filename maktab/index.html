@@ -1214,6 +1214,13 @@ function viewClients() {
 }
 
 /* ---------- more / settings ---------- */
+const INTEGRATION_TRUTH = {
+  youtube: { connected: true, name: 'يوتيوب', line: 'قناة مانشيت ع السريع (@mancheet-alsaree3). النشر عليها شغال.', url: 'https://www.youtube.com/@mancheet-alsaree3' },
+  github: { connected: true, name: 'GitHub Pages', line: 'منه بيتنشر الموقع والتطبيقات: البورتفوليو و /ky/ و /office/ و /maktab/.' },
+  whatsapp: { connected: true, name: 'واتساب 01002114412', line: 'منه بتيجي الأوردرات والموافقات.' },
+  flow: { connected: false, name: 'Google Flow (Veo)', line: 'مش مربوط. بتولّد انت بحسابك على Flow وترجّع الرابط هنا في المشروع، فمفيش حساب بتاعنا.' },
+  tiktok: { connected: false, name: 'تيك توك', line: 'مش مربوط.' },
+};
 function viewMore() {
   const s = st(); const c = counts();
   const link = (href, icon, title, sub) => `<div class="item" data-go="${href}"><div class="grow"><div class="t">${icon} ${esc(title)}</div><div class="s">${esc(sub)}</div></div></div>`;
@@ -1227,10 +1234,13 @@ function viewMore() {
       ${link('#/settings', '⚙', 'الإعدادات والبيانات', 'الاسم، البوابة، التصدير، مسح التجريبي')}
     </div>
     <div class="sect"><h2>الربط</h2></div>
-    <div class="list">${s.integrations.map(i => `<div class="item" style="cursor:default">
-      <div class="grow"><div class="t">${esc(i.name)} <span class="pill off">غير متصل</span></div><div class="s">${esc(i.note)}${i.id === 'flow' ? ' — مش مربوط، بس بيتفتح من جوه المشروع وانت اللي بتولّد بحسابك.' : ' — مش مربوط بالتطبيق، فمفيش إرسال أو نشر منه.'}</div></div>
-    </div>`).join('')}</div>
-    <p class="mut2" style="margin-top:12px">المساعد الوحيد المتصل فعليًا هو مساعد واتساب اللي بيستقبل الأوردر منك ويشغّل الأدوار بالترتيب. باقي الأدوار شخصيات عرض.</p>`;
+    <p class="mut2" style="margin:0 0 10px">الربط بيتم من إنستنكت على واتساب، مش من جوّه التطبيق.</p>
+    <div class="list">${s.integrations.map(i => {
+      const on = INTEGRATION_TRUTH[i.id];
+      if (!on) return `<div class="item" style="cursor:default"><div class="grow"><div class="t">${esc(i.name)} <span class="pill off">غير متصل</span></div><div class="s">${esc(i.note)}</div></div></div>`;
+      return `<div class="item" style="cursor:default"><div class="grow"><div class="t">${esc(on.name || i.name)} <span class="pill ${on.connected ? 'done' : 'off'}">${on.connected ? 'متصل' : 'غير متصل'}</span></div><div class="s">${esc(on.line)}</div>${on.url ? `<div class="s"><a href="${esc(on.url)}" target="_blank" rel="noopener">${esc(on.url)}</a></div>` : ''}</div></div>`;
+    }).join('')}</div>
+    <p class="mut2" style="margin-top:12px">المساعد المتصل فعليًا هو إنستنكت على واتساب. الأدوار هنا شخصيات عرض مش حسابات.</p>`;
 }
 
 function viewSettings() {
@@ -2357,4 +2367,4 @@ boot();
 
 </script>
 </body>
-      </html>
+  </html>
