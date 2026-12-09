@@ -1481,7 +1481,7 @@ function fitRadius(i) {
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
   const dh = (fw * 1.12) / (2 * Math.tan(hFov / 2));
   const dv = (fd * 1.05) / (2 * Math.tan(vFov / 2));
-  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.72));
+  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.66));
 }
 
 function collectSigns() {
@@ -1497,8 +1497,9 @@ function buildFloor(i) {
   root.add(floorGroup);
   floorIndex = i;
   cam.radius = fitRadius(i);
-  cam.phi = i === 1 ? 0.92 : 0.95;
+  cam.phi = i === 1 ? 0.8 : 0.8;
   cam.ty = i === 1 ? 2.4 : 1.5;
+  cam.tz = i === 1 ? 0 : 1.0;
   cam.theta = Math.PI * 0.5;
   collectSigns();
   updateCamera();
@@ -1637,6 +1638,9 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   pointer = new THREE.Vector2();
 
   buildFloor(0);
+  if (typeof location !== 'undefined' && /[?&]dbg=1/.test(location.search)) {
+    window.__maktab = { cam, updateCamera, buildFloor, get camera() { return camera; } };
+  }
 
   canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
@@ -2081,4 +2085,4 @@ boot();
 
 </script>
 </body>
-</html>
+                                                                          </html>
