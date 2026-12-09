@@ -1266,7 +1266,7 @@ let anim = null, running = false, lastT = 0, frames = 0;
 let floorGroup = null, floorIndex = 0;
 let chars = [], deptZones = [], signs = [], tmpV = null;
 let dragging = false, lastX = 0, lastY = 0, pinchDist = 0, moved = 0;
-const cam = { theta: Math.PI * 0.5, phi: 0.95, radius: 34, tx: 0, ty: 1.5, tz: 0 };
+const cam = { theta: Math.PI * 0.72, phi: 0.95, radius: 34, tx: 0, ty: 1.5, tz: 0 };
 let onPickPerson = null, onPickDept = null;
 let canvasEl = null;
 
@@ -1534,7 +1534,7 @@ function fitRadius(i) {
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
   const dh = (fw * 1.12) / (2 * Math.tan(hFov / 2));
   const dv = (fd * 1.05) / (2 * Math.tan(vFov / 2));
-  return Math.max(18, Math.min(70, Math.max(dh, dv) * 0.86));
+  return Math.max(18, Math.min(70, Math.max(dh, dv) * 1.05));
 }
 
 function collectSigns() {
@@ -1552,7 +1552,8 @@ function buildFloor(i) {
   cam.radius = fitRadius(i);
   cam.phi = i === 1 ? 0.95 : 0.95;
   cam.ty = i === 1 ? 2.4 : 1.5;
-  cam.tz = i === 1 ? 0 : 0;
+  cam.tz = 0;
+  cam.tx = i === 1 ? 0 : -2.2;
   cam.theta = Math.PI * 0.72;
   collectSigns();
   updateCamera();
@@ -2144,4 +2145,4 @@ boot();
 
 </script>
 </body>
-                                   </html>
+             </html>
