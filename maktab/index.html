@@ -300,6 +300,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .wk-chain{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px}.wk-chain i{opacity:.5;font-style:normal}
 .wk-n{padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}.wk-n.on{background:#d4af37;color:#111;border-color:#d4af37;font-weight:700}
 .chkbox{display:flex;flex-direction:column;gap:6px}.chk{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.live-strip{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:13px;background:rgba(240,180,41,.06)}
+.wk-n small{opacity:.7;font-size:10px}
 
 </style>
 </head>
@@ -599,7 +601,22 @@ function newsFix2(s) {
     output: 'اتنشرت على يوتيوب شورتس', link: e.link, createdAt: e.at, updatedAt: e.at, isDemo: false,
     history: [{ at: e.at, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, '') + ' (' + e.note + ')', link: e.link }] });
 }
-function ensureNews(s) {
+const NAMES_M = ['أحمد','محمود','كريم','عمر','يوسف','مصطفى','حسام','طارق','ياسر','وليد','هشام','شريف','عادل','خالد','ماجد','باسم','سامح','تامر','أيمن','رامي','هاني','نبيل','عماد','فادي','صلاح','زياد','مروان','بلال','سيف','حازم','جمال','أسامة','ناصر','إبراهيم','علي','حمزة','معتز','أنس','رضا','لؤي','مازن','شادي','ثروت','فتحي'];
+const NAMES_F = ['منى','سارة','نادين','هدى','رنا','دينا','ياسمين','مريم','فرح','سلمى','ليلى','نهى','إيمان','هبة','شيماء','آية','ندى','جيهان','رشا','داليا','سهى','أميرة','نوران','حنان','لبنى','ريم','سمر','غادة','مي','أسماء','هالة','دعاء','عبير','بسمة','نجلاء','وفاء'];
+const FEM_TITLES = ['المنسّق', 'منسّق النشرة', 'كاتب المحتوى', 'الباحث ومدقق الحقائق', 'باحث الترندات والحقائق', 'مصمم الصور المرجعية'];
+function applyNames(s) {
+  if (s.settings.namesV1) return;
+  s.settings.namesV1 = true;
+  let m = 0, f = 0;
+  s.people.forEach(p => {
+    if (p.name) return;
+    p.name = FEM_TITLES.includes(p.title) ? NAMES_F[f++ % NAMES_F.length] : NAMES_M[m++ % NAMES_M.length];
+  });
+}
+const personName = p => (p ? (p.name || p.title) : '');
+const personFull = p => (p ? (p.name ? p.name + ' — ' + p.title : p.title) : '');
+function ensureNews(s) { ensureNews0(s); applyNames(s); }
+function ensureNews0(s) {
   if (s.settings.newsDeskV1) { newsFix2(s); applyNewsTiktok(s); return; }
   s.settings.newsDeskV1 = true;
   s.settings.newsDeskV2 = true;
@@ -643,7 +660,7 @@ function isStorageOK() { return storageOK; }
 /* ---------- people ---------- */
 function addPerson(data) {
   const p = {
-    id: uid('p'), title: data.title || 'دور جديد', deptId: data.deptId || (state.departments[0] || {}).id,
+    id: uid('p'), name: (data.name || '').trim(), title: data.title || 'دور جديد', deptId: data.deptId || (state.departments[0] || {}).id,
     responsibilities: (data.responsibilities || '').split('\n').map(x => x.trim()).filter(Boolean),
     delivers: data.delivers || '', deliversTo: data.deliversTo || '',
     kind: data.kind || 'persona', status: data.status || 'available',
@@ -713,9 +730,9 @@ function handoffTask(id, { toOwnerId, what, note }) {
   t.history.unshift({
     at: nowISO(), kind: 'handoff',
     fromId: fromOwner ? fromOwner.id : '', toId: toOwner ? toOwner.id : '',
-    from: fromOwner ? fromOwner.title : 'بدون مالك',
+    from: fromOwner ? personFull(fromOwner) : 'بدون مالك',
     fromDept: fromDept ? fromDept.name : '',
-    to: toOwner ? toOwner.title : 'بدون مالك',
+    to: toOwner ? personFull(toOwner) : 'بدون مالك',
     toDept: toDept ? toDept.name : '',
     what: what || t.output || '', note: note || '',
   });
@@ -725,7 +742,7 @@ function handoffTask(id, { toOwnerId, what, note }) {
 function addOrder(data) {
   const coord = (data.deptId && state.people.find(p => p.deptId === data.deptId)) || state.people.find(p => p.deptId === 'films') || state.people[0];
   const t = addTask({ title: data.title, projectId: data.projectId || '', ownerId: coord ? coord.id : '', status: 'doing', stage: 0, output: data.output || '', due: data.due || '' });
-  t.history.unshift({ at: nowISO(), kind: 'note', by: 'المالك', note: 'طلب جديد اتسجّل واستلمه ' + (coord ? coord.title : 'أول دور') });
+  t.history.unshift({ at: nowISO(), kind: 'note', by: 'المالك', note: 'طلب جديد اتسجّل واستلمه ' + (coord ? personFull(coord) : 'أول دور') });
   t.isOrder = true; commit(); return t;
 }
 function orderChain(taskId) {
@@ -733,10 +750,31 @@ function orderChain(taskId) {
   const hs = (t.history || []).filter(h => h.kind === 'handoff').slice().reverse();
   const find = (id, title) => state.people.find(p => p.id === id) || state.people.find(p => p.title === title) || null;
   const out = [];
-  const push = (id, title) => { const p = find(id, title); const e = { id: p ? p.id : '', title: p ? p.title : title }; if (!out.length || out[out.length - 1].id !== e.id || !e.id) out.push(e); };
+  const push = (id, title) => { const p = find(id, title); const e = { id: p ? p.id : '', title: p ? personName(p) : title, role: p ? p.title : '' }; if (!out.length || out[out.length - 1].id !== e.id || !e.id) out.push(e); };
   if (hs.length) { push(hs[0].fromId, hs[0].from); hs.forEach(h => push(h.toId, h.to)); }
   else { const o = state.people.find(p => p.id === t.ownerId); if (o) push(o.id, o.title); }
   return out;
+}
+function lastHandoff() {
+  let best = null;
+  for (const t of state.tasks) {
+    if (t.status === 'done') continue;
+    for (const h of (t.history || [])) {
+      if (h.kind !== 'handoff') continue;
+      if (!best || h.at > best.h.at) best = { task: t, h };
+    }
+  }
+  if (!best) return null;
+  const { task, h } = best;
+  const fp = state.people.find(p => p.id === h.fromId) || state.people.find(p => p.title === h.from) || null;
+  const tp = state.people.find(p => p.id === h.toId) || state.people.find(p => p.title === h.to) || null;
+  return { taskId: task.id, title: task.title, at: h.at, what: h.what || '', fromId: fp ? fp.id : '', toId: tp ? tp.id : '', from: fp ? personFull(fp) : h.from, to: tp ? personFull(tp) : h.to };
+}
+function currentOrderOwner() {
+  const open = state.tasks.filter(t => t.status !== 'done' && t.ownerId && t.isOrder);
+  if (!open.length) return null;
+  open.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  const t = open[0]; return { taskId: t.id, title: t.title, ownerId: t.ownerId, at: t.updatedAt || t.createdAt || '' };
 }
 function addMeeting(data) {
   const m = { id: uid('m'), title: data.title || 'اجتماع', taskId: data.taskId || '', callerId: data.callerId || '', attendeeIds: data.attendeeIds || [], agenda: data.agenda || '', status: 'open', createdAt: nowISO(), decisions: '', actions: [], closedAt: null };
@@ -951,7 +989,7 @@ function confirmSheet(title, text, okLabel, onOk, danger) {
 
 /* ---------- small renderers ---------- */
 function avatar(p, dept) {
-  const name = p.title || '?';
+  const name = p.name || p.title || '?';
   const initials = name.replace(/^ال/, '').slice(0, 2);
   const accent = (dept && dept.accent) || '#d9b26a';
   return `<span class="avatar" style="background:linear-gradient(160deg,${esc(accent)},#ffffff55)">${esc(initials)}</span>`;
@@ -972,7 +1010,7 @@ function personRow(p) {
   return `<div class="item" data-go="#/person/${esc(p.id)}">
     ${avatar(p, d)}
     <div class="grow">
-      <div class="t">${esc(p.title)} ${open ? `<span class="pill doing">${open} مهمة</span>` : ''}</div>
+      <div class="t">${esc(personName(p))}${p.name ? ` <span class="mut2" style="font-weight:400">· ${esc(p.title)}</span>` : ''} ${open ? `<span class="pill doing">${open} مهمة</span>` : ''}</div>
       <div class="s">${esc(d ? d.name : 'بدون قسم')} · ${esc(p.delivers || 'مفيش مخرج محدد')}</div>
     </div>
     <span class="dot ${esc(p.status || 'off')}" title="${esc(p.status || '')}"></span>
@@ -986,7 +1024,7 @@ function taskRow(t) {
   return `<div class="item" data-go="#/task/${esc(t.id)}">
     <div class="grow">
       <div class="t">${esc(t.title)} ${statusPill(t.status)} ${overdue ? '<span class="pill overdue">متأخرة</span>' : ''} ${demoPill(t)}</div>
-      <div class="s">${esc(owner ? owner.title : 'بدون مسؤول')}${proj ? ' · ' + esc(proj.name) : ''} · ${esc(fmtDate(t.due))}</div>
+      <div class="s">${esc(owner ? personFull(owner) : 'بدون مسؤول')}${proj ? ' · ' + esc(proj.name) : ''} · ${esc(fmtDate(t.due))}</div>
     </div>
   </div>`;
 }
@@ -997,6 +1035,7 @@ const opt = (v, label, sel) => `<option value="${esc(v)}" ${String(sel) === Stri
 function personForm(p = {}) {
   const depts = getState().departments.map(d => opt(d.id, d.name, p.deptId)).join('');
   return `<form id="personForm" data-id="${esc(p.id || '')}">
+    <div class="field"><label>الاسم (اسم عرض، تقدر تغيّره)</label><input name="name" value="${esc(p.name || '')}" placeholder="مثال: منى"></div>
     <div class="field"><label>المسمى الوظيفي</label><input name="title" required value="${esc(p.title || '')}" placeholder="مثال: كاتب المحتوى"></div>
     <div class="field-2">
       <div class="field"><label>القسم</label><select name="deptId">${depts}</select></div>
@@ -1036,7 +1075,7 @@ function deptForm(d = {}) {
 
 function taskForm(t = {}) {
   const st = getState();
-  const people = st.people.map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, t.ownerId)).join('');
+  const people = st.people.map(p => opt(p.id, `${personFull(p)} — ${(deptById(p.deptId) || {}).name || ''}`, t.ownerId)).join('');
   const projects = ['<option value="">بدون مشروع</option>'].concat(st.projects.map(p => opt(p.id, p.name, t.projectId))).join('');
   return `<form id="taskForm" data-id="${esc(t.id || '')}">
     <div class="field"><label>عنوان المهمة</label><input name="title" required value="${esc(t.title || '')}" placeholder="مثال: سكريبت إعلان الوافل"></div>
@@ -1065,13 +1104,13 @@ function orderForm() {
     <div class="btn-row"><button class="btn primary" type="submit">سجّل الطلب</button><button class="btn ghost" type="button" data-close>إلغاء</button></div>
   </form>`;
 }
-const peopleOpts = (sel) => getState().people.map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, sel)).join('');
+const peopleOpts = (sel) => getState().people.map(p => opt(p.id, `${personFull(p)} — ${(deptById(p.deptId) || {}).name || ''}`, sel)).join('');
 function meetingForm(taskId) {
   const t = getState().tasks.find(x => x.id === taskId);
   const chain = t ? orderChain(taskId) : [];
   const coord = getState().people.find(p => p.deptId === 'films');
   const sug = [...new Set([...(chain.map(c => c.id).filter(Boolean)), t && t.ownerId, coord && coord.id].filter(Boolean))];
-  const chk = getState().people.filter(p => sug.includes(p.id)).map(p => `<label class="chk"><input type="checkbox" name="att" value="${esc(p.id)}" checked> ${esc(p.title)}</label>`).join('');
+  const chk = getState().people.filter(p => sug.includes(p.id)).map(p => `<label class="chk"><input type="checkbox" name="att" value="${esc(p.id)}" checked> ${esc(personFull(p))}</label>`).join('');
   const orders = getState().tasks.filter(x => x.status !== 'done').map(x => opt(x.id, x.title, taskId || '')).join('');
   return `<form id="meetingForm">
     <div class="field"><label>الاجتماع بخصوص</label><select name="taskId"><option value="">اجتماع عام</option>${orders}</select></div>
@@ -1095,9 +1134,9 @@ function handoffForm(t) {
   const st = getState();
   const cur = personById(t.ownerId);
   const people = st.people.filter(p => p.id !== t.ownerId)
-    .map(p => opt(p.id, `${p.title} — ${(deptById(p.deptId) || {}).name || ''}`, '')).join('');
+    .map(p => opt(p.id, `${personFull(p)} — ${(deptById(p.deptId) || {}).name || ''}`, '')).join('');
   return `<form id="handoffForm" data-id="${esc(t.id)}">
-    <p class="mut2">التسليم الحالي: <b>${esc(cur ? cur.title : 'بدون مسؤول')}</b></p>
+    <p class="mut2">التسليم الحالي: <b>${esc(cur ? personFull(cur) : 'بدون مسؤول')}</b></p>
     <div class="field"><label>مين عليه الخطوة الجاية</label><select name="toOwnerId" required><option value="">اختر</option>${people}</select></div>
     <div class="field"><label>إيه اللي اتسلّم</label><textarea name="what" placeholder="مثال: السكريبت النهائي ٣ جمل">${esc(t.output || '')}</textarea></div>
     <div class="field"><label>ملاحظة (اختياري)</label><input name="note" placeholder="أي تفاصيل للخطوة الجاية"></div>
@@ -1146,7 +1185,7 @@ function openPerson(id) {
   const open = tasks.filter(t => t.status !== 'done');
   const body = `
     <div class="row" style="margin-bottom:12px">${avatar(p, d)}
-      <div class="grow"><div class="t" style="font-weight:700">${esc(p.title)}</div>
+      <div class="grow"><div class="t" style="font-weight:700">${esc(personName(p))}</div>${p.name ? `<div class="mut2">${esc(p.title)}</div>` : ''}
       <div class="mut2">${esc(d ? d.name : 'بدون قسم')} · ${esc(d ? (d.kind === 'youtube' ? 'يوتيوب' : d.kind === 'films' ? 'أفلام وإعلانات' : d.kind === 'tiktok' ? 'تيك توك' : 'قسم') : '')}</div></div>
       ${kindPill(p.kind)}
     </div>
@@ -1166,7 +1205,7 @@ function openPerson(id) {
       <button class="btn" data-new-task-for="${esc(p.id)}">مهمة جديدة</button>
       <button class="btn danger" data-del-person="${esc(p.id)}">حذف</button>
     </div>`;
-  openSheet(p.title, body);
+  openSheet(personName(p), body);
 }
 
 function openTask(id) {
@@ -1184,7 +1223,7 @@ function openTask(id) {
     <div class="field"><label>المخرج المطلوب</label><div>${esc(t.output || '—')}</div></div>
     ${t.link ? `<div class="field"><label>الرابط المنشور</label><a class="btn tiny primary" href="${esc(t.link)}" target="_blank" rel="noopener">افتح على يوتيوب</a></div>` : ''}
     ${t.recurring ? '<div class="field"><label>النوع</label><div><span class="pill doing">متكررة · شغالة</span></div></div>' : ''}
-    <div class="field"><label>مسؤول التسليم</label><div>${owner ? esc(owner.title) + ' — ' + esc((deptById(owner.deptId) || {}).name || '') : 'بدون'}</div></div>
+    <div class="field"><label>مسؤول التسليم</label><div>${owner ? esc(personFull(owner)) + ' — ' + esc((deptById(owner.deptId) || {}).name || '') : 'بدون'}</div></div>
     <div class="field"><label>الموعد</label><div>${esc(fmtDate(t.due))}</div></div>
     <div class="field"><label>حرّك الحالة</label>
       <div class="btn-row">${['new', 'doing', 'review', 'done'].map(s => `<button class="btn tiny ${t.status === s ? 'primary' : ''}" data-status="${esc(s)}">${esc(statusName(s))}</button>`).join('')}</div>
@@ -1217,6 +1256,16 @@ const st = () => getState();
 
 /* ---------- office ---------- */
 const firstWord = t => String(t || '').split(' ')[0];
+function liveStripHTML(info) {
+  const lh = lastHandoff();
+  const cur = currentOrderOwner();
+  if (!cur && !lh) return '<span class="mut2">مفيش طلب شغال دلوقتي. «+ طلب جديد» تحت هيظهر على الأرضية.</span>';
+  const owner = cur ? personById(cur.ownerId) : null;
+  let txt = cur ? `التوكن الدهبي = الطلب «${esc(cur.title)}» · عند <b>${esc(personFull(owner))}</b>` : '';
+  if (info && !info.onFloor && info.floor != null) txt += ` <span class="mut2">(في دور تاني)</span>`;
+  const last = lh ? `<div class="mut2" style="margin-top:4px">آخر تسليم: ${esc(lh.from)} ← ${esc(lh.to)}${lh.what ? ' · ' + esc(lh.what) : ''}</div>` : '';
+  return `<div>${txt}</div>${last}<div class="row" style="gap:6px;margin-top:6px">${lh ? '<button class="btn tiny" data-replay>أعد عرض آخر تسليم</button>' : ''}${cur ? '<button class="btn tiny" data-locate>روح لمكان الطلب</button>' : ''}</div>`;
+}
 function workStripHTML() {
   const s = st();
   const open = s.tasks.filter(t => t.status !== 'done' && t.ownerId).slice(0, 6);
@@ -1224,9 +1273,9 @@ function workStripHTML() {
   const cards = open.map(t => {
     const ch = orderChain(t.id);
     const last = (t.history || [])[0];
-    const chain = ch.map((c, i) => `<span class="wk-n ${i === ch.length - 1 ? 'on' : ''}">${esc(firstWord(c.title))}</span>`).join('<i>›</i>');
+    const chain = ch.map((c, i) => `<span class="wk-n ${i === ch.length - 1 ? 'on' : ''}">${esc(firstWord(c.title))}${c.role ? ` <small>${esc(firstWord(c.role))}</small>` : ''}</span>`).join('<i>›</i>');
     const owner = personById(t.ownerId);
-    return `<button class="wk-card" data-open-task="${esc(t.id)}"><div class="wk-chain">${chain}</div><div class="t">${esc(t.title)} ${statusPill(t.status)}</div><div class="s">عند ${esc(owner ? owner.title : '—')}${last ? ' · ' + esc(last.kind === 'handoff' ? 'اتسلّم: ' + (last.what || '—') : last.note || '') : ''}</div></button>`;
+    return `<button class="wk-card" data-open-task="${esc(t.id)}"><div class="wk-chain">${chain}</div><div class="t">${esc(t.title)} ${statusPill(t.status)}</div><div class="s">عند ${esc(owner ? personFull(owner) : '—')}${last ? ' · ' + esc(last.kind === 'handoff' ? 'اتسلّم: ' + (last.what || '—') : last.note || '') : ''}</div></button>`;
   }).join('');
   return `<div class="sect"><h2>الشغل الحي</h2><span class="mut2" style="font-size:11.5px">التسليم بيتسجّل هنا من عندك</span></div>
     <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn primary grow" data-new-order>+ طلب جديد</button><button class="btn" data-new-meeting>اجتماع${meets.length ? ' · ' + meets.length + ' مفتوح' : ''}</button></div>
@@ -1235,12 +1284,12 @@ function workStripHTML() {
 function viewMeetings() {
   const s = st();
   const card = m => {
-    const att = m.attendeeIds.map(id => personById(id)).filter(Boolean).map(p => `<span class="pill off">${esc(p.title)}</span>`).join(' ');
+    const att = m.attendeeIds.map(id => personById(id)).filter(Boolean).map(p => `<span class="pill off">${esc(personFull(p))}</span>`).join(' ');
     const t = s.tasks.find(x => x.id === m.taskId);
     const caller = personById(m.callerId);
-    const acts = (m.actions || []).map(a => { const o = personById(a.ownerId); return `<li>${esc(a.text)} <span class="mut2">← ${esc(o ? o.title : 'من غير مسؤول')}</span></li>`; }).join('');
+    const acts = (m.actions || []).map(a => { const o = personById(a.ownerId); return `<li>${esc(a.text)} <span class="mut2">← ${esc(o ? personFull(o) : 'من غير مسؤول')}</span></li>`; }).join('');
     return `<div class="card tight" style="margin-bottom:8px"><div class="row between"><b>${esc(m.title)}</b><span class="pill ${m.status === 'open' ? 'doing' : 'done'}">${m.status === 'open' ? 'مفتوح' : 'اتقفل'}</span></div>
-      <div class="mut2" style="font-size:12px;margin:4px 0">${esc(caller ? 'دعا: ' + caller.title : 'دعا: المالك')}${t ? ' · الطلب: ' + esc(t.title) : ''} · ${esc(fmtWhen(m.createdAt))}</div>
+      <div class="mut2" style="font-size:12px;margin:4px 0">${esc(caller ? 'دعا: ' + personFull(caller) : 'دعا: المالك')}${t ? ' · الطلب: ' + esc(t.title) : ''} · ${esc(fmtWhen(m.createdAt))}</div>
       <div class="chips" style="margin:6px 0">${att || '<span class="mut2">من غير حضور مسجّل</span>'}</div>
       ${m.agenda ? `<div class="mut2" style="font-size:12.5px">جدول الأعمال: ${esc(m.agenda)}</div>` : ''}
       ${m.status === 'done' ? `<div class="divider"></div><div><b>اتقرر:</b> ${esc(m.decisions || '—')}</div>${acts ? `<ul style="margin:6px 0 0;padding-inline-start:18px">${acts}</ul>` : ''}` : `<div class="btn-row" style="margin-top:8px"><button class="btn tiny primary" data-close-meeting="${esc(m.id)}">اقفل وسجّل القرارات</button></div>`}
@@ -1275,6 +1324,7 @@ function viewOffice() {
     </div>
     <div class="stage-tip" id="stageTip">اسحب لتدوير المكتب · دوس على أي شخصية تفتح بطاقتها</div>
   </div>
+  <div id="liveStrip" class="live-strip">${liveStripHTML(null)}</div>
   <button class="nr-entry" data-go="#/newsroom"><span class="nr-live"><i></i></span><span class="grow"><b>غرفة مانشيت ع السريع</b><small>شغالة النهارده · دوس تدخلها</small></span><span>‹</span></button>
   <div id="floorMap" class="sect" style="display:none"><h2>خريطة الدور</h2><span class="mut2" id="floorMapName"></span></div>
   <div id="mapGrid" class="map" style="display:none"></div>
@@ -1377,7 +1427,7 @@ function viewNewsroom() {
   const last = eds[eds.length - 1];
   const tile = p => {
     const role = p.id === 'pn1' && mon ? 'الرصد شغال · كل ٣٠ دقيقة' : p.id === 'pn5' && last ? 'آخر نشرة: ' + last.title.replace(/^نشرة \S+ — /, '') : p.id === 'pn6' ? 'بيوقف قبل النشر لموافقتك' : (p.delivers || '');
-    return `<button class="nr-tile" data-open-person="${esc(p.id)}"><span class="nr-scr"><i></i><i></i><i></i></span><b>${esc(p.title)}</b><small>${esc(role)}</small></button>`;
+    return `<button class="nr-tile" data-open-person="${esc(p.id)}"><span class="nr-scr"><i></i><i></i><i></i></span><b>${esc(personName(p))}</b><small>${esc(p.name ? p.title + ' · ' : '')}${esc(role)}</small></button>`;
   };
   return `<div class="nr">
     <div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button><span class="nr-live"><i></i> شغالة النهارده</span></div>
@@ -1607,89 +1657,145 @@ function disposeGroup(g) {
   });
 }
 
-function makeLabel(text, color, isSign) {
+function makeLabel(text, color, isSign, sub) {
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 64;
+  c.width = 256; c.height = sub ? 88 : 64;
   const x = c.getContext('2d');
   x.fillStyle = 'rgba(8,12,22,0.72)';
   x.beginPath();
   const r = 18;
-  x.roundRect ? x.roundRect(2, 10, 252, 44, r) : x.rect(2, 10, 252, 44);
+  x.roundRect ? x.roundRect(2, 10, 252, sub ? 68 : 44, r) : x.rect(2, 10, 252, sub ? 68 : 44);
   x.fill();
   x.strokeStyle = color; x.lineWidth = 3; x.stroke();
   x.fillStyle = '#f4efe3';
   x.font = '600 27px Cairo, Tahoma, sans-serif';
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const t = text.length > 18 ? text.slice(0, 17) + '…' : text;
-  x.fillText(t, 128, 33);
+  x.fillText(t, 128, sub ? 33 : 33);
+  if (sub) { x.fillStyle = color; x.font = '600 20px Cairo, Tahoma, sans-serif'; x.fillText(sub.length > 26 ? sub.slice(0, 25) + '…' : sub, 128, 62); }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
   const sp = new THREE.Sprite(mat);
-  sp.scale.set(2.1, 0.54, 1);
+  sp.scale.set(2.1, sub ? 0.72 : 0.54, 1);
   if (isSign) sp.userData.sign = true;
   return sp;
 }
 
-function personMesh(person, dept, x, z, facing) {
-  const accent = new THREE.Color(dept ? dept.accent : '#d9b26a');
+let tileTex = null, scrTex = null, QUALITY = { weak: false, shadows: true };
+function mkTileTex() {
+  if (tileTex) return tileTex;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#41577a'; x.fillRect(0, 0, 128, 128);
+  x.fillStyle = '#4a6285'; x.fillRect(0, 0, 64, 64); x.fillRect(64, 64, 64, 64);
+  x.strokeStyle = 'rgba(10,18,34,.35)'; x.lineWidth = 2; x.strokeRect(0, 0, 128, 128);
+  tileTex = new THREE.CanvasTexture(c); tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping; tileTex.colorSpace = THREE.SRGBColorSpace;
+  return tileTex;
+}
+function mkScrTex() {
+  if (scrTex) return scrTex;
+  const c = document.createElement('canvas'); c.width = 128; c.height = 80;
+  const x = c.getContext('2d');
+  x.fillStyle = '#0e1c33'; x.fillRect(0, 0, 128, 80);
+  x.fillStyle = '#d9b26a'; x.fillRect(8, 8, 40, 5);
+  const cols = ['#6ea8d8', '#9fd4ff', '#8fb6a0', '#d9b26a'];
+  for (let i = 0; i < 8; i++) { x.fillStyle = cols[i % 4]; x.fillRect(8 + (i % 3) * 6, 20 + i * 7, 30 + ((i * 37) % 70), 3); }
+  scrTex = new THREE.CanvasTexture(c); scrTex.colorSpace = THREE.SRGBColorSpace;
+  return scrTex;
+}
+const SKINS = [0xf0d3b0, 0xe2b98f, 0xc89368, 0x9c6a45, 0x7a5033];
+const HAIRS = [0x15110d, 0x2a1c12, 0x4a3320, 0x0e0e12, 0x6b5a45];
+function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function std(color, rough = 0.7, metal = 0.05) { return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal }); }
+function box(w, h, d, mat, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; }
+
+function chairMesh(lowLod) {
   const g = new THREE.Group();
-  // كرسي: قاعدة + مسند
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.09, 0.5), new THREE.MeshLambertMaterial({ color: 0x24334d }));
-  seat.position.y = 0.46;
-  const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.5, 0.08), new THREE.MeshLambertMaterial({ color: 0x2c3e5c }));
-  backRest.position.set(0, 0.72, -0.22);
-  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.44, 0.1), new THREE.MeshLambertMaterial({ color: 0x1b2740 }));
-  pole.position.y = 0.22;
-  // جسم قاعد: كبسولة قصيرة فوق الكرسي
-  const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.26, 0.46, 3, 8),
-    new THREE.MeshLambertMaterial({ color: accent.clone().multiplyScalar(0.7) })
-  );
-  body.position.y = 0.82;
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.24, 12, 10),
-    new THREE.MeshLambertMaterial({ color: 0xf0d3b0 })
-  );
-  head.position.y = 1.28;
-  g.add(seat, backRest, pole, body, head);
-  const lab = makeLabel(person.title, dept ? dept.accent : '#d9b26a');
-  lab.position.set(0, 1.85, 0);
-  g.add(lab);
-  g.position.set(x, 0, z);
-  g.rotation.y = facing;
-  g.userData = { personId: person.id, baseY: 0, phase: Math.random() * 6.28, label: lab };
-  body.userData.personId = person.id; head.userData.personId = person.id; seat.userData.personId = person.id;
+  const fabric = std(0x2a3b5a, 0.85, 0), dark = std(0x141c2e, 0.5, 0.4);
+  const seat = box(0.56, 0.1, 0.52, fabric, 0, 0.48, 0);
+  const back = box(0.54, 0.56, 0.08, fabric, 0, 0.78, -0.24);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.34, 8), dark); pole.position.y = 0.27;
+  g.add(seat, back, pole);
+  if (!lowLod) {
+    g.add(box(0.06, 0.04, 0.34, dark, 0.3, 0.64, -0.02), box(0.06, 0.04, 0.34, dark, -0.3, 0.64, -0.02));
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const leg = box(0.42, 0.04, 0.05, dark, Math.cos(a) * 0.2, 0.1, Math.sin(a) * 0.2); leg.rotation.y = -a; g.add(leg);
+      const wh = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 6), dark); wh.position.set(Math.cos(a) * 0.4, 0.05, Math.sin(a) * 0.4); g.add(wh);
+    }
+  } else g.add(box(0.46, 0.05, 0.46, dark, 0, 0.06, 0));
   return g;
 }
 
-function desk(x, z, accent, scale = 1) {
+function personMesh(person, dept, x, z, facing, lowLod) {
+  const accent = new THREE.Color(dept ? dept.accent : '#d9b26a');
+  const hs = hashStr(person.id || person.title || 'x');
+  const skin = std(SKINS[hs % 5], 0.8, 0), hairM = std(HAIRS[(hs >> 3) % 5], 0.9, 0);
+  const shirt = std(accent.clone().multiplyScalar(0.72), 0.75, 0), pants = std(0x1c2538, 0.85, 0);
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 0.85), new THREE.MeshLambertMaterial({ color: 0xeaf0f9 }));
-  top.position.y = 0.78;
-  const legs = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.72, 0.12), new THREE.MeshLambertMaterial({ color: 0x33425e }));
-  legs.position.y = 0.38;
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.03, 0.06), new THREE.MeshLambertMaterial({ color: new THREE.Color(accent) }));
-  strip.position.set(0, 0.84, 0.44);
-  // شاشة مضيئة + حاملة
-  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.1), new THREE.MeshLambertMaterial({ color: 0x22324c }));
-  stand.position.set(0, 0.94, -0.18);
-  const screen = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.44, 0.04), new THREE.MeshBasicMaterial({ color: 0x9fd4ff }));
-  screen.position.set(0, 1.22, -0.18);
-  screen.rotation.y = Math.PI;
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.03), new THREE.MeshLambertMaterial({ color: 0x1b2740 }));
-  frame.position.set(0, 1.22, -0.15);
-  // كيبورد + كوباية + ورق
-  const kb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.16), new THREE.MeshLambertMaterial({ color: 0xcfd8e6 }));
-  kb.position.set(0, 0.84, 0.16);
-  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.12, 8), new THREE.MeshLambertMaterial({ color: 0xd9b26a }));
-  cup.position.set(0.52, 0.89, 0.1);
-  const papers = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.02, 0.34), new THREE.MeshLambertMaterial({ color: 0xf7f9fc }));
-  papers.position.set(-0.5, 0.84, 0.08);
-  papers.rotation.y = 0.2;
-  g.add(top, legs, strip, stand, frame, screen, kb, cup, papers);
+  const chair = chairMesh(lowLod); g.add(chair);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.34, 3, 8), shirt); torso.position.set(0, 0.92, 0.0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 12), skin); head.position.set(0, 1.42, 0.04);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hairM); hair.position.set(0, 1.45, 0.02);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 8), skin); neck.position.set(0, 1.27, 0.03);
+  g.add(torso, neck, head, hair);
+  // دراعين ممدودين ناحية الكيبورد + رجلين قاعدين
+  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.34, 3, 6), shirt); armL.position.set(-0.3, 0.95, 0.2); armL.rotation.x = -1.15;
+  const armR = armL.clone(); armR.position.x = 0.3;
+  const thL = box(0.2, 0.14, 0.46, pants, -0.14, 0.6, 0.16), thR = box(0.2, 0.14, 0.46, pants, 0.14, 0.6, 0.16);
+  g.add(armL, armR, thL, thR);
+  if (!lowLod) {
+    g.add(box(0.17, 0.5, 0.15, pants, -0.14, 0.3, 0.4), box(0.17, 0.5, 0.15, pants, 0.14, 0.3, 0.4));
+    const eyeM = new THREE.MeshBasicMaterial({ color: 0x10131a });
+    const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), eyeM); e1.position.set(-0.07, 1.44, 0.22);
+    const e2 = e1.clone(); e2.position.x = 0.07; g.add(e1, e2);
+  }
+  g.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  const lab = person.name ? makeLabel(person.name, dept ? dept.accent : '#d9b26a', false, person.title) : makeLabel(person.title, dept ? dept.accent : '#d9b26a');
+  lab.position.set(0, 2.0, 0);
+  g.add(lab);
+  g.position.set(x, 0, z);
+  g.rotation.y = facing;
+  g.userData = { personId: person.id, personName: person.name || person.title, baseY: 0, phase: Math.random() * 6.28, label: lab, arms: [armL, armR], head };
+  [torso, head, hair, neck, armL, armR, thL, thR].forEach(m => { m.userData.personId = person.id; });
+  chair.traverse(m => { m.userData.personId = person.id; });
+  return g;
+}
+
+function desk(x, z, accent, scale = 1, lowLod, plateText) {
+  const g = new THREE.Group();
+  const topM = std(0xe9eef6, 0.45, 0.08), steel = std(0x2b3a56, 0.5, 0.45);
+  g.add(box(1.5, 0.07, 0.85, topM, 0, 0.78, 0));
+  g.add(box(0.07, 0.75, 0.8, steel, -0.7, 0.38, 0), box(0.07, 0.75, 0.8, steel, 0.7, 0.38, 0));
+  g.add(box(1.34, 0.4, 0.04, steel, 0, 0.55, 0.34));
+  g.add(box(1.5, 0.03, 0.05, new THREE.MeshStandardMaterial({ color: new THREE.Color(accent), emissive: new THREE.Color(accent), emissiveIntensity: 0.55 }), 0, 0.83, -0.44));
+  // شاشة بتعرض خطوط شغل + حاملة + كيبورد
+  g.add(box(0.08, 0.2, 0.08, steel, 0, 0.93, 0.1));
+  g.add(box(0.8, 0.5, 0.04, std(0x0e1626, 0.4, 0.5), 0, 1.24, 0.1));
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.42), new THREE.MeshBasicMaterial({ map: mkScrTex() }));
+  scr.position.set(0, 1.24, 0.078); scr.rotation.y = Math.PI; g.add(scr);
+  g.add(box(0.5, 0.025, 0.16, std(0x9aa7bd, 0.5, 0.3), 0, 0.83, -0.22));
+  if (!lowLod) {
+    g.add(box(0.07, 0.03, 0.11, std(0x9aa7bd, 0.5, 0.3), 0.4, 0.83, -0.2));
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.11, 10), std(0xd9b26a, 0.4, 0.3)); cup.position.set(0.58, 0.88, -0.05); g.add(cup);
+    const pp = box(0.26, 0.015, 0.34, std(0xf7f9fc, 0.9, 0), -0.55, 0.82, -0.15); pp.rotation.y = 0.2; g.add(pp);
+    const lampB = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.025, 10), steel); lampB.position.set(-0.62, 0.83, 0.3);
+    const lampA = box(0.025, 0.3, 0.025, steel, -0.62, 0.98, 0.3);
+    g.add(lampB, lampA);
+  }
+  if (plateText && !lowLod) {
+    const c = document.createElement('canvas'); c.width = 192; c.height = 48; const cx = c.getContext('2d');
+    cx.fillStyle = '#10192b'; cx.fillRect(0, 0, 192, 48); cx.strokeStyle = accent; cx.lineWidth = 3; cx.strokeRect(2, 2, 188, 44);
+    cx.fillStyle = '#f4efe3'; cx.font = '700 26px Cairo, Tahoma, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(plateText.slice(0, 14), 96, 26);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const np = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.105), new THREE.MeshBasicMaterial({ map: tx }));
+    np.position.set(0, 0.9, -0.34); np.rotation.set(-0.35, Math.PI, 0); g.add(np);
+  }
+  g.traverse(m => { if (m.isMesh) { m.castShadow = !lowLod || m === g.children[0]; m.receiveShadow = true; } });
   g.position.set(x, 0, z);
   g.scale.setScalar(scale);
+  g.userData.isDesk = true;
   return g;
 }
 
@@ -1700,6 +1806,11 @@ function wall(w, h, d, color) {
 function plate(w, d, color) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshLambertMaterial({ color }));
   m.position.y = -0.08;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.2, d - 0.2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.1 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = 0.082; fl.userData.isFloor = true;
+  if (!QUALITY.weak) { const tx = mkTileTex().clone(); tx.needsUpdate = true; tx.repeat.set((w - 0.2) / 2.2, (d - 0.2) / 2.2); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; fl.material.map = tx; }
+  else fl.material.color.set(color);
+  m.add(fl);
   return m;
 }
 
@@ -1721,6 +1832,36 @@ function glassWall(w, h, d, x, y, z) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: 0xa8d2f0, transparent: true, opacity: 0.26 }));
   m.position.set(x, y, z);
   return m;
+}
+
+function meetScreen(m) {
+  const c = document.createElement('canvas'); c.width = 320; c.height = 180; const x = c.getContext('2d');
+  x.fillStyle = '#0b1424'; x.fillRect(0, 0, 320, 180);
+  x.strokeStyle = m ? '#5de0a0' : '#d9b26a'; x.lineWidth = 6; x.strokeRect(3, 3, 314, 174);
+  x.fillStyle = m ? '#5de0a0' : '#d9b26a'; x.font = '700 30px Cairo, Tahoma, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(m ? 'اجتماع شغال' : 'غرفة الاجتماعات', 160, 52);
+  x.fillStyle = '#f4efe3'; x.font = '600 24px Cairo, Tahoma, sans-serif';
+  x.fillText(m ? (m.title.length > 22 ? m.title.slice(0, 21) + '…' : m.title) : 'مفيش اجتماع مفتوح', 160, 106);
+  x.fillStyle = '#9fb0cc'; x.font = '20px Cairo, Tahoma, sans-serif';
+  x.fillText(m ? m.attendeeIds.length + ' حاضر مسجّل' : 'اطلب اجتماع من «الشغل الحي»', 160, 144);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const grp = new THREE.Group();
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.7, 3.0), std(0x10192b, 0.4, 0.5));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.58), new THREE.MeshBasicMaterial({ map: tx }));
+  face.rotation.y = Math.PI / 2; face.position.x = 0.06;
+  grp.add(frame, face); grp.position.set(-11.2, 1.9, 2.5);
+  return grp;
+}
+
+function ceilingFor(w, d, cx, cz, y) {
+  const g = new THREE.Group();
+  const cl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: 0x2a3855, roughness: 0.95 }));
+  cl.rotation.x = Math.PI / 2; cl.position.set(cx, y, cz); g.add(cl);
+  const pm = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
+  for (let ix = -2; ix <= 2; ix++) for (let iz = -1; iz <= 1; iz++) {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.7), pm); p.rotation.x = Math.PI / 2; p.position.set(cx + ix * 5, y - 0.02, cz + iz * 5.5 - 1); g.add(p);
+  }
+  return g;
 }
 
 function buildFilmsFloor() {
@@ -1770,14 +1911,22 @@ function buildFilmsFloor() {
   const fPost1 = wall(0.14, 2.5, 0.14, frameMat); fPost1.position.set(-11.4, 1.25, -1.1); g.add(fPost1);
   const fPost2 = wall(0.14, 2.5, 0.14, frameMat); fPost2.position.set(-5.6, 1.25, -1.1); g.add(fPost2);
   const sideGlass = glassWall(6.2, 2.5, 0.16, -8.5, 1.25, 6.1); g.add(sideGlass);
+  const openMeet = getState().meetings.find(m => m.status === 'open') || null;
+  const attIds = openMeet ? openMeet.attendeeIds.slice(0, 6) : [];
   for (let i = 0; i < 6; i++) {
-    const s = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshLambertMaterial({ color: 0x2f4a6e }));
-    const a = (i / 6) * Math.PI * 2;
-    s.position.set(-8.5 + Math.cos(a) * 3.2, 0.45, 2.5 + Math.sin(a) * 2.0);
-    g.add(s);
+    const a = (i / 6) * Math.PI * 2 + 0.52;
+    const cx = -8.5 + Math.cos(a) * 3.0, cz = 2.5 + Math.sin(a) * 1.95, th = Math.atan2(-Math.cos(a), -Math.sin(a));
+    const pid = attIds[i], who = pid ? personById(pid) : null;
+    if (who) {
+      const dep = deptById(who.deptId);
+      const pm = personMesh(who, dep, cx, cz, th, true); pm.userData.guest = true; pm.scale.setScalar(0.95); g.add(pm); chars.push(pm);
+    } else { const ch = chairMesh(true); ch.position.set(cx, 0, cz); ch.rotation.y = th; ch.traverse(m => { if (m.isMesh) m.castShadow = true; }); g.add(ch); }
   }
+  g.add(meetScreen(openMeet));
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.05, 1.1), new THREE.MeshBasicMaterial({ color: openMeet ? 0x5de0a0 : 0xfff0cf })); lamp.position.set(-8.5, 3.0, 2.5); g.add(lamp);
   g.add(plant(-11.8, 6.6, 0.9));
 
+  if (!QUALITY.weak) g.add(ceilingFor(26.4, 18.4, 0, 0, 5.2));
   // لوحة المهام على الحيطة الخلفية
   const board = new THREE.Mesh(new THREE.BoxGeometry(9, 4.4, 0.24), new THREE.MeshLambertMaterial({ color: 0xd8c6a3 }));
   board.position.set(6, 2.6, -8.4); g.add(board);
@@ -1802,8 +1951,8 @@ function buildFilmsFloor() {
   const gridX = [-4.6, 4.6], gridZ = [-3.6, 1.6];
   ppl.forEach((p, i) => {
     const x = gridX[i % 2], z = gridZ[Math.floor(i / 2) % 2];
-    g.add(desk(x, z, dept.accent));
-    const ch = personMesh(p, dept, x, z - 1.15, 0);
+    g.add(desk(x, z, dept.accent, 1, false, p.name || p.title));
+    const ch = personMesh(p, dept, x, z - 1.15, 0, false);
     ch.scale.setScalar(1.1);
     g.add(ch); chars.push(ch);
   });
@@ -1850,8 +1999,8 @@ function buildYoutubeFloor() {
       const row2 = Math.floor(j / 4), col2 = j % 4;
       const px = cx + (col2 - 1.5) * 1.45;
       const pz = cz - 0.9 + row2 * 1.9;
-      g.add(desk(px, pz + 1.0, d.accent, 0.82));
-      const ch = personMesh(p, d, px, pz + 0.15, 0);
+      g.add(desk(px, pz + 1.0, d.accent, 0.82, true));
+      const ch = personMesh(p, d, px, pz + 0.15, 0, true);
       ch.scale.setScalar(0.88);
       ch.userData.label.position.y = 2.1;
       g.add(ch); chars.push(ch);
@@ -1868,8 +2017,8 @@ function buildTiktokFloor() {
   ppl.forEach((p, i) => {
     const col = i % 4, row = Math.floor(i / 4);
     const x = (col - 1.5) * 4.4, z = (row - 0.5) * 4.6;
-    g.add(desk(x, z, d.accent));
-    const ch = personMesh(p, d, x, z - 1.15, 0);
+    g.add(desk(x, z, d.accent, 1, QUALITY.weak));
+    const ch = personMesh(p, d, x, z - 1.15, 0, QUALITY.weak);
     ch.scale.setScalar(1.05);
     g.add(ch); chars.push(ch);
   });
@@ -1885,6 +2034,73 @@ function buildTiktokFloor() {
   return g;
 }
 
+function upgradeMaterials(g) {
+  g.traverse(m => {
+    if (!m.isMesh) return;
+    const mt = m.material;
+    if (mt && mt.isMeshLambertMaterial) {
+      const glass = mt.transparent && mt.opacity < 0.5;
+      const ns = new THREE.MeshStandardMaterial({ color: mt.color, roughness: glass ? 0.08 : 0.72, metalness: glass ? 0 : 0.06, transparent: mt.transparent, opacity: mt.opacity, emissive: mt.emissive ? mt.emissive : new THREE.Color(0) });
+      m.material = ns; mt.dispose();
+      m.castShadow = !glass && !QUALITY.weak; m.receiveShadow = !QUALITY.weak;
+    } else if (mt && mt.isMeshStandardMaterial) { m.receiveShadow = !QUALITY.weak; }
+  });
+}
+
+/* ---------- التوكن: الطلب بيتنقل بين المكاتب من سجل التسليم الحقيقي ---------- */
+let tokenObj = null, tokenAnim = null, bubbles = [], lastTokenInfo = null;
+function deskTopOf(pid) {
+  const c = chars.find(k => k.userData.personId === pid && !k.userData.guest);
+  if (!c) return null;
+  return { x: c.position.x, y: 1.95, z: c.position.z + 1.15 * (c.scale.z || 1), c };
+}
+function floorOfPerson(pid) {
+  const p = personById(pid); if (!p) return null;
+  const d = deptById(p.deptId); return d ? Number(d.floor) : null;
+}
+function makeToken(text) {
+  const g = new THREE.Group();
+  const card = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 0.36), new THREE.MeshStandardMaterial({ color: 0xf0c75e, emissive: 0xf0b429, emissiveIntensity: 0.9, roughness: 0.4, metalness: 0.3 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.025, 8, 28), new THREE.MeshBasicMaterial({ color: 0xffe08a }));
+  ring.rotation.x = Math.PI / 2;
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.8, 6), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.55 }));
+  beam.position.y = -0.45;
+  const lab = makeLabel(text, '#f0b429', false); lab.position.y = 0.62; lab.scale.set(2.3, 0.6, 1);
+  g.add(card, ring, beam, lab);
+  g.userData = { card, ring };
+  return g;
+}
+function addBubble(c, text) {
+  const b = makeLabel(text, '#5de0a0', false); b.position.set(0, 2.75, 0); b.scale.set(2.6, 0.68, 1);
+  c.add(b); bubbles.push({ obj: b, parent: c, until: performance.now() + 9000 });
+  c.userData.pulseUntil = performance.now() + 1400;
+}
+function clearToken() {
+  if (tokenObj && tokenObj.parent) { tokenObj.parent.remove(tokenObj); disposeGroup(tokenObj); }
+  tokenObj = null; tokenAnim = null; bubbles = bubbles.filter(b => { if (b.obj.parent === b.parent) { b.parent.remove(b.obj); } return false; });
+}
+function tokenInfo() { return lastTokenInfo; }
+function syncToken(play) {
+  clearToken(); lastTokenInfo = null;
+  if (!floorGroup) return;
+  const cur = currentOrderOwner(); if (!cur) return;
+  const lh = lastHandoff();
+  const owner = personById(cur.ownerId);
+  const tgt = deskTopOf(cur.ownerId);
+  lastTokenInfo = { title: cur.title, ownerName: personFull(owner), onFloor: !!tgt, floor: floorOfPerson(cur.ownerId) };
+  if (!tgt) return;
+  const short = cur.title.length > 16 ? cur.title.slice(0, 15) + '…' : cur.title;
+  tokenObj = makeToken(short); floorGroup.add(tokenObj);
+  tokenObj.position.set(tgt.x, tgt.y, tgt.z);
+  const same = lh && lh.taskId === cur.taskId && lh.toId === cur.ownerId;
+  const fresh = play && Date.now() - new Date(same ? lh.at : cur.at).getTime() < 90000;
+  if (fresh) {
+    const src = same ? deskTopOf(lh.fromId) : null;
+    const from = src ? { x: src.x, y: src.y, z: src.z } : { x: tgt.x, y: tgt.y + 7, z: tgt.z - 9 };
+    tokenAnim = { from, to: { x: tgt.x, y: tgt.y, z: tgt.z }, t0: performance.now(), dur: 2200, text: same ? (lh.what || 'استلم الشغل') : 'استلم الطلب', who: tgt.c, fromName: same ? lh.from : '' };
+    tokenObj.position.set(from.x, from.y, from.z);
+  }
+}
 const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 16], 2: [16.4, 12.4] };
 function fitRadius(i) {
   const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
@@ -1906,6 +2122,7 @@ function buildFloor(i) {
   if (floorGroup) { root.remove(floorGroup); disposeGroup(floorGroup); }
   chars = []; deptZones = [];
   floorGroup = i === 0 ? buildFilmsFloor() : i === 1 ? buildYoutubeFloor() : buildTiktokFloor();
+  if (!QUALITY.weak) upgradeMaterials(floorGroup);
   root.add(floorGroup);
   floorIndex = i;
   cam.radius = fitRadius(i);
@@ -1915,6 +2132,9 @@ function buildFloor(i) {
   cam.tx = i === 0 ? -2.2 : 0;
   cam.theta = Math.PI * 0.72;
   collectSigns();
+  syncToken(!!buildFloor.play);
+  buildFloor.play = false;
+  if (renderer) renderer.shadowMap.needsUpdate = true;
   updateCamera();
 }
 
@@ -1937,10 +2157,26 @@ function render(now) {
   lastT = t;
   // حركة خفيفة للشخصيات + إخفاء الأسماء لما المشهد بعيد
   const showLabels = cam.radius < 24 || chars.length <= 6;
+  const nowP = performance.now();
   for (const c of chars) {
-    c.position.y = Math.sin(t * 0.0012 + c.userData.phase) * 0.035;
+    c.position.y = Math.sin(t * 0.0012 + c.userData.phase) * 0.02;
+    if (c.userData.arms && !c.userData.guest) { c.userData.arms[0].rotation.x = -1.15 + Math.sin(t * 0.011 + c.userData.phase) * 0.09; c.userData.arms[1].rotation.x = -1.15 + Math.sin(t * 0.013 + c.userData.phase * 2) * 0.09; }
+    const pu = c.userData.pulseUntil; const base = c.userData.baseScale || (c.userData.baseScale = c.scale.x);
+    c.scale.setScalar(pu && nowP < pu ? base * (1 + 0.12 * Math.sin((1 - (pu - nowP) / 1400) * Math.PI)) : base);
     if (c.userData.label) c.userData.label.visible = showLabels;
   }
+  if (tokenObj) {
+    const ud = tokenObj.userData;
+    ud.ring.rotation.z = t * 0.004; ud.card.rotation.y = t * 0.0025;
+    if (tokenAnim) {
+      const p = Math.min(1, (nowP - tokenAnim.t0) / tokenAnim.dur), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      tokenObj.position.set(tokenAnim.from.x + (tokenAnim.to.x - tokenAnim.from.x) * e, tokenAnim.from.y + (tokenAnim.to.y - tokenAnim.from.y) * e + Math.sin(Math.PI * e) * 2.6, tokenAnim.from.z + (tokenAnim.to.z - tokenAnim.from.z) * e);
+      if (renderer) renderer.shadowMap.needsUpdate = true;
+      if (p >= 1) { const ta = tokenAnim; tokenAnim = null; if (ta.who) addBubble(ta.who, ta.text); }
+    } else { tokenObj.position.y += Math.sin(t * 0.003) * 0.004; }
+  }
+  for (let i = bubbles.length - 1; i >= 0; i--) if (nowP > bubbles[i].until) { bubbles[i].parent.remove(bubbles[i].obj); bubbles.splice(i, 1); }
+  if (renderer && renderer.shadowMap.enabled && frames++ % 8 === 0) renderer.shadowMap.needsUpdate = true;
   // لوحة اسم واحدة بس: أقرب غرفة للكاميرا. الباقي يتعرف عليه بالدوس على المكان.
   if (signs.length) {
     if (!tmpV) tmpV = new THREE.Vector3();
@@ -2024,10 +2260,15 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   onPickPerson = onPerson; onPickDept = onDept;
   const w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
 
+  const qLow = /[?&]q=low/.test(location.search);
+  QUALITY.weak = qLow || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || false;
+  tileTex = null; scrTex = null;
   renderer = new THREE.WebGLRenderer({ canvas, antialias: (window.devicePixelRatio || 1) < 2, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.setSize(w, h, false);
   renderer.setClearColor(0x070b14, 1);
+  if (!QUALITY.weak) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; }
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
 
   scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x070b14, 55, 105);
@@ -2036,7 +2277,7 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   scene.add(root);
 
   // أرضية كبيرة تحت المشهد: تمنع السواد حوالين الدور وتدي إحساس بالمسافة
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshLambertMaterial({ color: 0x0b1220 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.14;
   scene.add(ground);
@@ -2046,9 +2287,13 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   dir.position.set(14, 26, 12);
   const fill = new THREE.DirectionalLight(0xbcd8ff, 0.85);
   fill.position.set(-14, 12, -16);
+  if (!QUALITY.weak) {
+    dir.castShadow = true; dir.shadow.mapSize.set(1536, 1536);
+    const sc = dir.shadow.camera; sc.left = -24; sc.right = 24; sc.top = 24; sc.bottom = -24; sc.near = 4; sc.far = 80; dir.shadow.bias = -0.0006; dir.shadow.normalBias = 0.03;
+  }
   scene.add(hemi, dir, fill);
   // إضاءة دافية من السقف: تفصل المكاتب عن الأرضية
-  [[0, 7, -2.5], [-8.5, 6, 2.5], [6, 7, -6], [0, 6, 7]].forEach(([px, py, pz]) => {
+  (QUALITY.weak ? [] : [[0, 4.6, -2.5], [-8.5, 4.4, 2.5]]).forEach(([px, py, pz]) => {
     const pl = new THREE.PointLight(0xffd9a8, 0.85, 26, 2);
     pl.position.set(px, py, pz);
     scene.add(pl);
@@ -2057,7 +2302,9 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
 
-  buildFloor(0);
+  buildFloor.play = true;
+  const cf0 = currentOrderOwner(); const f0 = cf0 ? floorOfPerson(cf0.ownerId) : null;
+  buildFloor(f0 == null ? 0 : f0);
   if (typeof location !== 'undefined' && /[?&]dbg=1/.test(location.search)) {
     window.__maktab = { cam, updateCamera, buildFloor, get camera() { return camera; } };
   }
@@ -2073,6 +2320,26 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   anim = requestAnimationFrame(render);
   return {
     setFloor(i) { buildFloor(i); },
+    tokenInfo,
+    focusOrder() {
+      const cur = currentOrderOwner(); if (!cur) return null;
+      const f = floorOfPerson(cur.ownerId); if (f == null) return null;
+      if (f !== floorIndex) { buildFloor.play = true; buildFloor(f); } else { syncToken(true); }
+      return f;
+    },
+    replay() {
+      const lh = lastHandoff(); if (!lh) return null;
+      const f = floorOfPerson(lh.toId); if (f == null) return null;
+      const doIt = () => {
+        const tgt = deskTopOf(lh.toId), src = deskTopOf(lh.fromId); if (!tgt || !tokenObj) return;
+        const from = src || { x: tgt.x, y: tgt.y + 7, z: tgt.z - 9 };
+        tokenAnim = { from: { x: from.x, y: from.y, z: from.z }, to: { x: tgt.x, y: tgt.y, z: tgt.z }, t0: performance.now(), dur: 2200, text: lh.what || 'استلم الشغل', who: tgt.c, fromName: lh.from };
+        tokenObj.position.set(from.x, from.y, from.z);
+      };
+      if (f !== floorIndex) buildFloor(f); else syncToken(false);
+      doIt();
+      return f;
+    },
     getFloor() { return floorIndex; },
     resize() {
       if (!renderer) return;
@@ -2088,6 +2355,7 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
       if (anim) cancelAnimationFrame(anim);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      clearToken(); tokenObj = null;
       if (floorGroup) disposeGroup(floorGroup);
       if (renderer) { renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); }
       renderer = null; scene = null; camera = null;
@@ -2184,7 +2452,10 @@ async function init3D() {
       onDept: id => { if (id === '__board__') { location.hash = '#/tasks'; } else if (id === 'yt-manshit') { location.hash = '#/newsroom'; } else { location.hash = '#/dept/' + id; } },
     });
     office3dOn = true;
+    currentFloor = office.getFloor();
+    document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === currentFloor));
     hideLoader();
+    refreshLiveStrip();
     const ro = new ResizeObserver(() => { if (office) office.resize(); });
     ro.observe(canvas);
     canvas._ro = ro;
@@ -2205,6 +2476,10 @@ async function init3D() {
     ld.classList.add('hidden');
     setTimeout(() => { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 520);
   }
+}
+function refreshLiveStrip() {
+  const el = document.getElementById('liveStrip'); if (!el) return;
+  el.innerHTML = liveStripHTML(office ? office.tokenInfo() : null);
 }
 function resize3D() { if (office) office.resize(); }
 function destroy3D() {
@@ -2309,6 +2584,7 @@ function openPersonForm(p) {
   openSheet(p ? 'تعديل دور' : 'دور جديد', personForm(p || {}), { focus: 'input[name=title]' });
   bindForm('#personForm', (fd, f) => {
     const data = {
+      name: (fd.get('name') || '').trim(),
       title: (fd.get('title') || '').trim(),
       deptId: fd.get('deptId'), kind: fd.get('kind'),
       responsibilities: fd.get('responsibilities') || '',
@@ -2367,7 +2643,7 @@ document.addEventListener('click', e => {
   const ep = e.target.closest('[data-edit-person]');
   if (ep) { openPerson(ep.dataset.editPerson); setTimeout(() => openPersonForm(personById(ep.dataset.editPerson)), 0); return; }
   const dp = e.target.closest('[data-del-person]');
-  if (dp) { const id = dp.dataset.delPerson; const p = personById(id); confirmSheet('حذف دور', 'هتحذف «' + (p ? p.title : '') + '» وكل مهامه هتفضل بدون مسؤول.', 'احذف', () => { deletePerson(id); closeSheet(); toast('اتحذف'); route(); }, true); return; }
+  if (dp) { const id = dp.dataset.delPerson; const p = personById(id); confirmSheet('حذف دور', 'هتحذف «' + (p ? personName(p) : '') + '» وكل مهامه هتفضل بدون مسؤول.', 'احذف', () => { deletePerson(id); closeSheet(); toast('اتحذف'); route(); }, true); return; }
   const ntf = e.target.closest('[data-new-task-for]');
   if (ntf) { const pid = ntf.dataset.newTaskFor; closeSheet(); openTaskForm(null); const sel = document.querySelector('#taskForm select[name=ownerId]'); if (sel) sel.value = pid; return; }
 
@@ -2439,11 +2715,14 @@ document.addEventListener('click', e => {
   const tf = e.target.closest('[data-task-filter]');
   if (tf) { taskFilter = tf.dataset.taskFilter; view().innerHTML = viewTasks(taskFilter); return; }
 
+  if (e.target.closest('[data-replay]')) { if (office) { const f = office.replay(); if (f != null) { currentFloor = f; document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === f)); } else toast('مفيش تسليم متسجّل يتعرض'); refreshLiveStrip(); } return; }
+  if (e.target.closest('[data-locate]')) { if (office) { const f = office.focusOrder(); if (f != null) { currentFloor = f; document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === f)); } refreshLiveStrip(); } return; }
   const fl = e.target.closest('[data-floor]');
   if (fl) {
     currentFloor = Number(fl.dataset.floor);
     document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', b === fl));
     if (office) office.setFloor(currentFloor);
+    refreshLiveStrip();
     renderMap();
     return;
   }
