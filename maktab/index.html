@@ -562,6 +562,22 @@ const NEWS_EDITIONS = [
   { id: 'tn4', title: 'نشرة ٤ — الأهلي قدام كاس النهاردة في قضية ريبيرو', link: 'https://youtube.com/shorts/iX3chgTjJd4', note: '٠:٢٥', at: '2026-12-09T12:28:00+02:00' },
   { id: 'tn3', title: 'نشرة ٣ — المنتخب تاني في مجموعته بتمانية نقاط', link: 'https://youtube.com/shorts/cxGW-SetCAY' },
 ];
+const TIKTOK_URL = 'https://www.tiktok.com/@mancheet.alsaree3';
+/* روابط نشرات تيك توك: ضيف الرابط هنا أول ما النشرة تنزل. بتتطبق على كل تحميل ومفيش لها علم مرة واحدة */
+const NEWS_TIKTOK = {
+  tn1: 'https://www.tiktok.com/@mancheet.alsaree3/video/7717334313745779989',
+  tn2: 'https://www.tiktok.com/@mancheet.alsaree3/video/7717334737970384134',
+  tn3: 'https://www.tiktok.com/@mancheet.alsaree3/video/7717335058331225365',
+  tn4: 'https://www.tiktok.com/@mancheet.alsaree3/video/7717335359490690322',
+};
+function applyNewsTiktok(s) {
+  for (const [id, url] of Object.entries(NEWS_TIKTOK)) {
+    const t = s.tasks.find(x => x.id === id);
+    if (!t || !url || t.tiktok === url) continue;
+    t.tiktok = url;
+    (t.history = t.history || []).push({ at: nowISO(), kind: 'publish', by: 'النشر', note: 'اتنشرت كمان على تيك توك', link: url });
+  }
+}
 function newsFix2(s) {
   if (s.settings.newsDeskV2) return;
   s.settings.newsDeskV2 = true;
@@ -574,7 +590,7 @@ function newsFix2(s) {
     history: [{ at: e.at, kind: 'publish', by: 'النشر', note: 'اتنشرت على يوتيوب شورتس — ' + e.title.replace(/^نشرة \S+ — /, '') + ' (' + e.note + ')', link: e.link }] });
 }
 function ensureNews(s) {
-  if (s.settings.newsDeskV1) { newsFix2(s); return; }
+  if (s.settings.newsDeskV1) { newsFix2(s); applyNewsTiktok(s); return; }
   s.settings.newsDeskV1 = true;
   s.settings.newsDeskV2 = true;
   if (s.departments.some(d => d.id === NEWS_DEPT.id)) return;
@@ -1239,17 +1255,18 @@ function viewNewsroom() {
   };
   return `<div class="nr">
     <div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button><span class="nr-live"><i></i> شغالة النهارده</span></div>
-    <div class="nr-hero"><div class="nr-mark">م</div><div class="grow"><h1>مانشيت ع السريع</h1><div class="sub">غرفة الأخبار · نشرات يوتيوب شورتس</div></div></div>
+    <div class="nr-hero"><div class="nr-mark">م</div><div class="grow"><h1>مانشيت ع السريع</h1><div class="sub">غرفة الأخبار · نشرات يوتيوب شورتس وتيك توك</div></div></div>
     <div class="nr-stats"><div><b>${eds.length}</b><span>نشرات اتنشرت النهارده</span></div><div><b>٣٠ د</b><span>دورة الرصد</span></div><div><b>${ppl.length}</b><span>أدوار</span></div></div>
     <div class="sect"><h2>الأدوار</h2><span class="mut2" style="font-size:12px">دوس على أي دور</span></div>
     <div class="nr-grid">${ppl.map(tile).join('')}</div>
     <div class="sect"><h2>مكتب النشرة</h2></div>
     <div class="nr-desk">
-      ${last ? `<div class="mut2" style="font-size:12px">آخر نشرة</div><div class="nr-last">${esc(last.title)}</div><a class="btn tiny primary" href="${esc(last.link)}" target="_blank" rel="noopener">افتح على يوتيوب</a>` : '<div class="empty">مفيش نشرات لسه.</div>'}
-      <div class="list" style="margin-top:10px">${eds.slice().reverse().map(t => `<button class="item nr-ed" data-open-task="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div><div class="s">${esc(fmtWhen(t.updatedAt))} · سجل التسليم والرابط</div></div></button>`).join('')}</div>
+      ${last ? `<div class="mut2" style="font-size:12px">آخر نشرة</div><div class="nr-last">${esc(last.title)}</div><a class="btn tiny primary" href="${esc(last.link)}" target="_blank" rel="noopener">افتح على يوتيوب</a>${last.tiktok ? ` <a class="btn tiny" href="${esc(last.tiktok)}" target="_blank" rel="noopener">افتح على تيك توك</a>` : ''}` : '<div class="empty">مفيش نشرات لسه.</div>'}
+      <div class="list" style="margin-top:10px">${eds.slice().reverse().map(t => `<button class="item nr-ed" data-open-task="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div><div class="s">${esc(fmtWhen(t.updatedAt))} · يوتيوب${t.tiktok ? ' + تيك توك' : ''} · سجل التسليم والرابط</div></div></button>`).join('')}</div>
     </div>
     <div class="sect"><h2>القناة</h2></div>
     <a class="item" href="https://www.youtube.com/@mancheet-alsaree3" target="_blank" rel="noopener"><div class="grow"><div class="t">@mancheet-alsaree3</div><div class="s">يوتيوب · مانشيت ع السريع</div></div></a>
+    <a class="item" href="${TIKTOK_URL}" target="_blank" rel="noopener"><div class="grow"><div class="t">@mancheet.alsaree3</div><div class="s">تيك توك · نفس النشرة في نفس اللحظة</div></div></a>
     <p class="mut2" style="margin-top:12px;font-size:12px">النشر بيوقف عند موافقتك. الرصد بيشتغل خارج التطبيق وهو مش بيرسل سجل كل دورة هنا.</p>
   </div>`;
 }
@@ -1286,7 +1303,7 @@ const INTEGRATION_TRUTH = {
   github: { connected: true, name: 'GitHub Pages', line: 'منه بيتنشر الموقع والتطبيقات: البورتفوليو و /ky/ و /office/ و /maktab/.' },
   whatsapp: { connected: true, name: 'واتساب 01002114412', line: 'منه بتيجي الأوردرات والموافقات.' },
   flow: { connected: false, name: 'Google Flow (Veo)', line: 'مش مربوط. بتولّد انت بحسابك على Flow وترجّع الرابط هنا في المشروع، فمفيش حساب بتاعنا.' },
-  tiktok: { connected: false, name: 'تيك توك', line: 'مش مربوط.' },
+  tiktok: { connected: true, name: 'تيك توك', line: 'حساب مانشيت ع السريع (@mancheet.alsaree3). أي نشرة بتنزل يوتيوب بتنزل عليه في نفس اللحظة.', url: 'https://www.tiktok.com/@mancheet.alsaree3' },
 };
 function viewMore() {
   const s = st(); const c = counts();
@@ -2445,4 +2462,4 @@ boot();
 
 </script>
 </body>
-    </html>
+  </html>
