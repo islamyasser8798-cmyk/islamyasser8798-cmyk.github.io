@@ -2071,10 +2071,11 @@ function makeToken(text) {
   const lab = makeLabel(text, '#f0b429', false); lab.position.y = 0.62; lab.scale.set(2.3, 0.6, 1);
   g.add(card, ring, beam, lab);
   g.userData = { card, ring };
+  g.scale.setScalar(1.9);
   return g;
 }
 function addBubble(c, text) {
-  const b = makeLabel(text, '#5de0a0', false); b.position.set(0, 2.75, 0); b.scale.set(2.6, 0.68, 1);
+  const b = makeLabel(text, '#5de0a0', false); b.position.set(0, 3.0, 0); b.scale.set(3.4, 0.9, 1);
   c.add(b); bubbles.push({ obj: b, parent: c, until: performance.now() + 9000 });
   c.userData.pulseUntil = performance.now() + 1400;
 }
@@ -2106,7 +2107,7 @@ function syncToken(play) {
 }
 const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 16], 2: [16.4, 12.4] };
 function fitRadius(i) {
-  if (i === 0 && camera && camera.aspect < 1) return 31;
+  if (i === 0 && camera && camera.aspect < 1) return 37;
   const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
   const vFov = (camera ? camera.fov : 45) * Math.PI / 180;
   const aspect = camera ? camera.aspect : 1;
@@ -2135,7 +2136,7 @@ function buildFloor(i) {
   cam.tz = 0;
   cam.tx = 0;
   cam.theta = i === 0 && camera && camera.aspect < 1 ? Math.PI * 0.1 : Math.PI * 0.72;
-  if (i === 0 && camera && camera.aspect < 1) { cam.tz = 0; cam.tx = -1; }
+  if (i === 0 && camera && camera.aspect < 1) { cam.tz = 2.2; cam.tx = -2; }
   collectSigns();
   bigWalls = [];
   floorGroup.traverse(m => { if (m.userData && m.userData.bigWall) bigWalls.push(m); });
