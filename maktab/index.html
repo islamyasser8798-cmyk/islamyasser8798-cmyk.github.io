@@ -1496,7 +1496,10 @@ function buildFilmsFloor() {
 
 function buildYoutubeFloor() {
   const g = new THREE.Group();
-  g.add(plate(80, 70, 0x2f4468));
+  g.add(plate(30, 15.5, 0x2f4468));
+  const ytBack = wall(30, 5, 0.4, 0x3d5378); ytBack.position.set(0, 2.5, -7.8); g.add(ytBack);
+  const ytL = wall(0.4, 5, 15.5, 0x3a4f72); ytL.position.set(-15, 2.5, 0); g.add(ytL);
+  const ytR = wall(0.4, 5, 15.5, 0x3a4f72); ytR.position.set(15, 2.5, 0); g.add(ytR);
   const depts = getState().departments.filter(d => d.kind === 'youtube');
   const cols = 4, cellW = 7, cellD = 6.4;
   depts.forEach((d, i) => {
@@ -1529,7 +1532,7 @@ function buildYoutubeFloor() {
 
 function buildTiktokFloor() {
   const g = new THREE.Group();
-  g.add(plate(24.4, 18.4, 0x3b3355));
+  g.add(plate(18.4, 13.4, 0x3b3355));
   const d = getState().departments.find(x => x.kind === 'tiktok') || { accent: '#ef6b6b', id: 'tiktok', name: 'تيك توك' };
   const ppl = peopleOf(d.id);
   ppl.forEach((p, i) => {
@@ -1540,19 +1543,19 @@ function buildTiktokFloor() {
     ch.scale.setScalar(1.05);
     g.add(ch); chars.push(ch);
   });
-  const tw1 = wall(24.4, 5, 0.4, 0x5a4a72); tw1.position.set(0, 2.5, -9.2); g.add(tw1);
-  const tw2 = wall(0.4, 5, 18.4, 0x51436a); tw2.position.set(-12.2, 2.5, 0); g.add(tw2);
-  const tw3 = wall(0.4, 5, 18.4, 0x51436a); tw3.position.set(12.2, 2.5, 0); g.add(tw3);
+  const tw1 = wall(18.4, 5, 0.4, 0x5a4a72); tw1.position.set(0, 2.5, -6.7); g.add(tw1);
+  const tw2 = wall(0.4, 5, 13.4, 0x51436a); tw2.position.set(-9.2, 2.5, 0); g.add(tw2);
+  const tw3 = wall(0.4, 5, 13.4, 0x51436a); tw3.position.set(9.2, 2.5, 0); g.add(tw3);
   const sign = makeLabel(d.name, d.accent, true);
-  sign.position.set(0, 3.4, -8.9); sign.scale.set(6, 1.4, 1); g.add(sign);
-  const zone = new THREE.Mesh(new THREE.BoxGeometry(20, 0.1, 14), new THREE.MeshLambertMaterial({ color: 0x4a3f66 }));
+  sign.position.set(0, 3.4, -6.4); sign.scale.set(6, 1.4, 1); g.add(sign);
+  const zone = new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.1, 10.5), new THREE.MeshLambertMaterial({ color: 0x4a3f66 }));
   zone.position.set(0, 0.02, 0);
   zone.userData = { deptId: d.id };
   g.add(zone); deptZones.push({ obj: zone, deptId: d.id });
   return g;
 }
 
-const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 26], 2: [24.4, 18.4] };
+const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 15.5], 2: [18.4, 13.4] };
 function fitRadius(i) {
   const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
   const vFov = (camera ? camera.fov : 45) * Math.PI / 180;
@@ -2171,4 +2174,4 @@ boot();
 
 </script>
 </body>
-    </html>
+                                                                                                                                        </html>
