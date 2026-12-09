@@ -1309,33 +1309,36 @@ function makeLabel(text, color, isSign) {
 function personMesh(person, dept, x, z, facing) {
   const accent = new THREE.Color(dept ? dept.accent : '#d9b26a');
   const g = new THREE.Group();
+  // كرسي: قاعدة + مسند
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.09, 0.5), new THREE.MeshLambertMaterial({ color: 0x24334d }));
+  seat.position.y = 0.46;
+  const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.5, 0.08), new THREE.MeshLambertMaterial({ color: 0x2c3e5c }));
+  backRest.position.set(0, 0.72, -0.22);
+  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.44, 0.1), new THREE.MeshLambertMaterial({ color: 0x1b2740 }));
+  pole.position.y = 0.22;
+  // جسم قاعد: كبسولة قصيرة فوق الكرسي
   const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.30, 0.72, 3, 8),
-    new THREE.MeshLambertMaterial({ color: accent.clone().multiplyScalar(0.62) })
+    new THREE.CapsuleGeometry(0.26, 0.46, 3, 8),
+    new THREE.MeshLambertMaterial({ color: accent.clone().multiplyScalar(0.7) })
   );
-  body.position.y = 0.68;
+  body.position.y = 0.82;
   const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.26, 12, 10),
+    new THREE.SphereGeometry(0.24, 12, 10),
     new THREE.MeshLambertMaterial({ color: 0xf0d3b0 })
   );
-  head.position.y = 1.5;
-  const chair = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.1, 0.62),
-    new THREE.MeshLambertMaterial({ color: 0x1d2a44 })
-  );
-  chair.position.y = 0.42;
-  g.add(body, head, chair);
+  head.position.y = 1.28;
+  g.add(seat, backRest, pole, body, head);
   const lab = makeLabel(person.title, dept ? dept.accent : '#d9b26a');
-  lab.position.set(0, 1.98, 0);
+  lab.position.set(0, 1.85, 0);
   g.add(lab);
   g.position.set(x, 0, z);
   g.rotation.y = facing;
   g.userData = { personId: person.id, baseY: 0, phase: Math.random() * 6.28, label: lab };
-  body.userData.personId = person.id; head.userData.personId = person.id; chair.userData.personId = person.id;
+  body.userData.personId = person.id; head.userData.personId = person.id; seat.userData.personId = person.id;
   return g;
 }
 
-function desk(x, z, accent) {
+function desk(x, z, accent, scale = 1) {
   const g = new THREE.Group();
   const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 0.85), new THREE.MeshLambertMaterial({ color: 0xeaf0f9 }));
   top.position.y = 0.78;
@@ -1343,8 +1346,25 @@ function desk(x, z, accent) {
   legs.position.y = 0.38;
   const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.03, 0.06), new THREE.MeshLambertMaterial({ color: new THREE.Color(accent) }));
   strip.position.set(0, 0.84, 0.44);
-  g.add(top, legs, strip);
+  // شاشة مضيئة + حاملة
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.1), new THREE.MeshLambertMaterial({ color: 0x22324c }));
+  stand.position.set(0, 0.94, -0.18);
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.44, 0.04), new THREE.MeshBasicMaterial({ color: 0x9fd4ff }));
+  screen.position.set(0, 1.22, -0.18);
+  screen.rotation.y = Math.PI;
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.03), new THREE.MeshLambertMaterial({ color: 0x1b2740 }));
+  frame.position.set(0, 1.22, -0.15);
+  // كيبورد + كوباية + ورق
+  const kb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.16), new THREE.MeshLambertMaterial({ color: 0xcfd8e6 }));
+  kb.position.set(0, 0.84, 0.16);
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.12, 8), new THREE.MeshLambertMaterial({ color: 0xd9b26a }));
+  cup.position.set(0.52, 0.89, 0.1);
+  const papers = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.02, 0.34), new THREE.MeshLambertMaterial({ color: 0xf7f9fc }));
+  papers.position.set(-0.5, 0.84, 0.08);
+  papers.rotation.y = 0.2;
+  g.add(top, legs, strip, stand, frame, screen, kb, cup, papers);
   g.position.set(x, 0, z);
+  g.scale.setScalar(scale);
   return g;
 }
 
@@ -1458,7 +1478,8 @@ function buildFilmsFloor() {
   ppl.forEach((p, i) => {
     const x = gridX[i % 2], z = gridZ[Math.floor(i / 2) % 2];
     g.add(desk(x, z, dept.accent));
-    const ch = personMesh(p, dept, x, z - 1.05, 0);
+    const ch = personMesh(p, dept, x, z - 1.15, 0);
+    ch.scale.setScalar(1.1);
     g.add(ch); chars.push(ch);
   });
   g.add(plant(-11.6, -6.8, 0.85), plant(11.6, -6.8, 0.85), plant(11.6, 5.4, 0.85));
@@ -1496,9 +1517,10 @@ function buildYoutubeFloor() {
       const row2 = Math.floor(j / 4), col2 = j % 4;
       const px = cx + (col2 - 1.5) * 1.45;
       const pz = cz - 0.9 + row2 * 1.9;
-      const ch = personMesh(p, d, px, pz, 0);
-      ch.scale.setScalar(0.82);
-      ch.userData.label.position.y = 2.4;
+      g.add(desk(px, pz + 1.0, d.accent, 0.82));
+      const ch = personMesh(p, d, px, pz + 0.15, 0);
+      ch.scale.setScalar(0.88);
+      ch.userData.label.position.y = 2.1;
       g.add(ch); chars.push(ch);
     });
   });
@@ -1507,26 +1529,30 @@ function buildYoutubeFloor() {
 
 function buildTiktokFloor() {
   const g = new THREE.Group();
-  g.add(plate(70, 56, 0x3b3355));
+  g.add(plate(24.4, 18.4, 0x3b3355));
   const d = getState().departments.find(x => x.kind === 'tiktok') || { accent: '#ef6b6b', id: 'tiktok', name: 'تيك توك' };
   const ppl = peopleOf(d.id);
   ppl.forEach((p, i) => {
     const col = i % 4, row = Math.floor(i / 4);
     const x = (col - 1.5) * 4.4, z = (row - 0.5) * 4.6;
     g.add(desk(x, z, d.accent));
-    const ch = personMesh(p, d, x, z - 1.05, 0);
+    const ch = personMesh(p, d, x, z - 1.15, 0);
+    ch.scale.setScalar(1.05);
     g.add(ch); chars.push(ch);
   });
+  const tw1 = wall(24.4, 5, 0.4, 0x5a4a72); tw1.position.set(0, 2.5, -9.2); g.add(tw1);
+  const tw2 = wall(0.4, 5, 18.4, 0x51436a); tw2.position.set(-12.2, 2.5, 0); g.add(tw2);
+  const tw3 = wall(0.4, 5, 18.4, 0x51436a); tw3.position.set(12.2, 2.5, 0); g.add(tw3);
   const sign = makeLabel(d.name, d.accent, true);
-  sign.position.set(0, 3.4, -7); sign.scale.set(6, 1.4, 1); g.add(sign);
-  const zone = new THREE.Mesh(new THREE.BoxGeometry(20, 0.1, 14), new THREE.MeshLambertMaterial({ color: 0x171225 }));
+  sign.position.set(0, 3.4, -8.9); sign.scale.set(6, 1.4, 1); g.add(sign);
+  const zone = new THREE.Mesh(new THREE.BoxGeometry(20, 0.1, 14), new THREE.MeshLambertMaterial({ color: 0x4a3f66 }));
   zone.position.set(0, 0.02, 0);
   zone.userData = { deptId: d.id };
   g.add(zone); deptZones.push({ obj: zone, deptId: d.id });
   return g;
 }
 
-const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 26], 2: [24, 18] };
+const FLOOR_BOUNDS = { 0: [28.4, 20.4], 1: [30, 26], 2: [24.4, 18.4] };
 function fitRadius(i) {
   const [fw, fd] = FLOOR_BOUNDS[i] || [26, 18];
   const vFov = (camera ? camera.fov : 45) * Math.PI / 180;
@@ -2145,4 +2171,4 @@ boot();
 
 </script>
 </body>
-             </html>
+    </html>
