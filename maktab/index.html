@@ -1345,7 +1345,7 @@ function liveStripHTML(info) {
 const ar = n => String(n);
 function mediaOf(j, ver) {
   const m = ver ? { src: ver.src, poster: ver.poster, kind: ver.kind || 'video', label: ver.label } : (j.media || null);
-  return m && m.src ? m : null;
+  return (m && (m.src || (m.parts && m.parts.length))) ? m : null;
 }
 function ytID(m) {
   if (m.yt) return m.yt;
@@ -3156,4 +3156,4 @@ boot();
 
 </script>
 </body>
-  </html>
+                                                                                                                                                          </html>
