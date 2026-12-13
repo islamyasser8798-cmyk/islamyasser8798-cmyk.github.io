@@ -4,39 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>مقر إسلام ياسر</title>
+<title>مقر إسلام ياسر — مكان الشغل</title>
 <meta name="theme-color" content="#0a0f1c">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--gold:#d9b26a;--gold-2:#f0d79f;--bg:#0a0f1c;--panel:#121a2b;--line:#243149;--muted:#9aa8bf}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 0%,#12203a 0%,#0a0f1c 60%,#070b14 100%);color:#eef2f8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-.gate{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:340px;background:linear-gradient(170deg,var(--panel),#0d1424);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.mark{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:1px;color:#171204;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
-h1{font-size:17px;margin:0 0 6px}
-p{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.6}
-input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:#0b1220;color:#eef2f8;padding:0 12px;font-size:16px;text-align:center;margin-bottom:10px;font-family:inherit}
-input:focus{outline:none;border-color:var(--gold)}
-button{width:100%;height:44px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#171204;font-weight:700;font-size:14px;font-family:inherit}
-.err{color:#ffb3b3;font-size:12px;margin-top:8px}
-.foot{color:#6b7891;font-size:11px;margin-top:14px;line-height:1.6}
+body{margin:0;background:#0a0f1c;color:#eef2f8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#12203a 0%,#0a0f1c 60%,#070b14 100%);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate[hidden]{display:none}
+.gate-card{width:100%;max-width:340px;background:linear-gradient(170deg,#121a2b,#0d1424);border:1px solid #243149;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.gate-mark{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:1px;color:#171204;background:linear-gradient(180deg,#f0d79f,#d9b26a)}
+.gate-card h1{font-size:17px;margin:0 0 6px}
+.gate-card p{font-size:12.5px;color:#9aa8bf;margin:0 0 14px;line-height:1.6}
+.gate-card input{width:100%;height:44px;border-radius:12px;border:1px solid #243149;background:#0b1220;color:#eef2f8;padding:0 12px;font-size:16px;text-align:center;margin-bottom:10px;font-family:inherit;box-sizing:border-box}
+.gate-card input:focus{outline:none;border-color:#d9b26a}
+.gate-card button{width:100%;height:44px;border-radius:12px;border:1px solid #d9b26a;background:linear-gradient(180deg,#f0d79f,#d9b26a);color:#171204;font-weight:700;font-size:14px;font-family:inherit}
+.gate-err{color:#ffb3b3;font-size:12px;margin-top:8px}
+.gate-foot{color:#6b7891;font-size:11px;margin-top:14px;line-height:1.6}
+body:not(.ready) .topbar,body:not(.ready) .shell,body:not(.ready) .tabbar,body:not(.ready) .demobar{display:none}
 </style>
 </head>
 <body>
-<div class="gate">
-  <div class="card">
-    <div class="mark">IY</div>
+</div>
+<header class="topbar">
+  <button class="brand" data-go="#/office" aria-label="المقر">
+    <span class="monogram">IY</span>
+    <span class="brand-txt"><b>ISLAM YASSER</b><small>مقر الشغل</small></span>
+  </button>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnSearch" title="بحث">⌕</button>
+    <button class="icon-btn" id="btnInstall" title="ثبّت التطبيق" hidden>⤓</button>
+    <button class="icon-btn" id="btnTheme" title="الوضع">◐</button>
+  </div>
+</header>
+
+<div class="demobar" id="demoBar" hidden>
+  <span>في بيانات تجريبية معلّمة في التطبيق.</span>
+  <button class="btn tiny" id="btnClearDemo">امسحها</button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="view" class="view"></main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#/office" data-tab="office"><i>◉</i><span>المقر</span></a>
+  <a href="#/today" data-tab="today"><i>☀</i><span>اليوم</span></a>
+  <a href="#/tasks" data-tab="tasks"><i>☑</i><span>المهام</span></a>
+  <a href="#/team" data-tab="team"><i>☺</i><span>الفريق</span></a>
+  <a href="#/more" data-tab="more"><i>⋯</i><span>أكتر</span></a>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" hidden></div>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-mark">IY</div>
     <h1>مقر إسلام ياسر</h1>
-    <p id="msg">الصفحة دي لصاحبها بس. اكتب كلمة السر عشان تفتح.</p>
-    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="كلمة السر">
-    <button id="go">افتح</button>
-    <div class="err" id="err" hidden>كلمة السر غلط</div>
-    <div class="foot" id="foot">مفيش أي بيانات على السيرفر — كل حاجة على الجهاز اللي بتفتح منه.</div>
+    <p id="gateMsg">الصفحة دي لصاحبها بس. اكتب كلمة السر عشان تفتح.</p>
+    <input id="gatePw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="كلمة السر">
+    <button id="gateGo" class="btn primary block">افتح</button>
+    <div id="gateErr" class="gate-err" hidden>كلمة السر غلط</div>
+    <div class="gate-foot" id="gateFoot">مفيش أي بيانات على السيرفر — كل حاجة على الجهاز اللي بتفتح منه.</div>
   </div>
 </div>
 <script>
 var SALT='lEk5Upzi2P6KNJ1aFEKLvg==', HASH='fHv6q2Gy/hHA5zYADf9dmh8Xa29Pts5zWmcQgAXHfEM=', KEY='maktab.unlock.v1';
-var msg=document.getElementById('msg'), foot=document.getElementById('foot');
 function b64u8(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 async function h(pw){
   var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
@@ -44,21 +77,29 @@ async function h(pw){
   var u=new Uint8Array(bits),o='';for(var i=0;i<u.length;i++)o+=String.fromCharCode(u[i]);return btoa(o);
 }
 async function start(){
-  msg.textContent='بيت حمّل المكتب…'; foot.textContent='';
+  var msg=document.getElementById('gateMsg'), foot=document.getElementById('gateFoot');
+  if(msg) msg.textContent='بيت حمّل المكتب…';
+  if(foot) foot.textContent='';
   try{
     var parts=[],i;
-    for(i=1;i<=3;i++){ var r=await fetch('app.pack'+i+'.b64',{cache:'force-cache'}); if(!r.ok) throw new Error('part'+i); parts.push(await r.text()); }
+    for(i=1;i<=3;i++){ var r=await fetch('app.pack'+i+'.b64?v=1',{cache:'force-cache'}); if(!r.ok) throw new Error('part'+i); parts.push(await r.text()); }
     var bin=b64u8(parts.join('').replace(/\s+/g,''));
     var txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     var pack=JSON.parse(txt);
     var st=document.createElement('style'); st.textContent=pack.css; document.head.appendChild(st);
+    document.body.classList.add('ready');
+    var g=document.getElementById('gate'); if(g) g.hidden=true;
     var sc=document.createElement('script'); sc.textContent=pack.js; document.body.appendChild(sc);
-    document.querySelector('.gate').remove();
-  }catch(e){ msg.textContent='المكتب مش بيتحمّل دلوقتي.'; foot.textContent='جرّب تحدّث الصفحة بعد شوية.'; }
+    if(g) g.remove();
+  }catch(e){
+    if(msg) msg.textContent='المكتب مش بيتحمّل دلوقتي.';
+    if(foot) foot.textContent='جرّب تحدّث الصفحة بعد شوية.';
+  }
 }
 (function(){
   try{ if(localStorage.getItem(KEY)===HASH){ start(); return; } }catch(e){}
-  var pw=document.getElementById('pw'), go=document.getElementById('go'), err=document.getElementById('err');
+  var pw=document.getElementById('gatePw'), go=document.getElementById('gateGo'), err=document.getElementById('gateErr');
+  if(!pw||!go) return;
   async function submit(){
     if(!pw.value.trim())return;
     go.disabled=true; go.textContent='بيتحقق…';
