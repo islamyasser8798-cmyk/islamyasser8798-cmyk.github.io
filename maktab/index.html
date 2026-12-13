@@ -303,6 +303,41 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);outlin
 .live-strip{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:13px;background:rgba(240,180,41,.06)}
 .wk-n small{opacity:.7;font-size:10px}
 
+/* ---------- الشغل الجاري: كارت لكل شغل بيتعمل ---------- */
+.jobs{display:flex;flex-direction:column;gap:8px}
+.jobcard{background:linear-gradient(170deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--r);padding:11px 11px 10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;position:relative;overflow:hidden}
+.jobcard:before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),transparent)}
+.jobcard.done:before{background:#5de0a0}
+.jc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jc-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold-2);font-weight:600}
+.jc-live i{width:7px;height:7px;border-radius:50%;background:#5de0a0;box-shadow:0 0 0 0 rgba(93,224,160,.7);animation:jcp 1.8s infinite}
+@keyframes jcp{0%{box-shadow:0 0 0 0 rgba(93,224,160,.55)}70%{box-shadow:0 0 0 7px rgba(93,224,160,0)}100%{box-shadow:0 0 0 0 rgba(93,224,160,0)}}
+.jc-pct{font-size:12px;font-weight:700;color:var(--gold-2)}
+.jc-title{font-size:14.5px;font-weight:700;line-height:1.35}
+.jc-sub{font-size:11.5px;color:var(--muted)}
+.jc-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.jc-bar.big{height:9px;margin:10px 0}
+.jc-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:99px;transition:width .4s}
+.jc-step{font-size:12px;color:var(--muted-2)}
+.jc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;align-items:center}
+.jnote{font-size:11.5px;color:var(--muted-2);margin:-2px 0 8px}
+.jplay{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#05080f;display:flex;align-items:center;justify-content:center;min-height:130px}
+.jplay.small{min-height:96px;margin-top:4px}
+.jposter{display:block;width:100%;max-height:62vh;object-fit:cover;opacity:.88}
+.jposter.blank{height:130px;background:#0a0f1c}
+.jplaybtn{position:absolute;inset-inline:0;bottom:12px;margin:auto;width:max-content;max-width:92%;background:rgba(10,15,28,.88);border:1px solid var(--gold);color:var(--gold-2);font-weight:700;padding:9px 16px;border-radius:99px;font-size:13px;backdrop-filter:blur(6px)}
+.jvid{display:block;width:100%;max-height:70vh;background:#000}
+.jmiss{padding:18px 12px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r);font-size:13px;color:var(--muted)}
+.jsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.jsteps li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:7px 10px;border-radius:var(--r-sm);background:var(--panel)}
+.jsteps li.now{color:#fff;border:1px solid var(--gold-dim)}
+.jsteps li.ok{color:var(--muted-2)}
+.jdot{width:8px;height:8px;border-radius:50%;background:var(--line-2);flex:0 0 auto}
+.jsteps li.ok .jdot{background:#5de0a0}
+.jsteps li.now .jdot{background:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.18)}
+.jver{padding:9px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
+.jaudio{padding:10px;border:1px solid var(--line);border-radius:var(--r)}
+
 </style>
 </head>
 <body>
@@ -489,6 +524,7 @@ function blankState() {
     tasks: [],
     clients: [],
     meetings: [],
+    jobs: [],
     integrations: INTEGRATIONS.map(i => ({ ...i, connected: false })),
   };
 }
@@ -798,6 +834,45 @@ function closeMeeting(id, { decisions, actions, handoffToId }) {
   return m;
 }
 const meetingById = id => state.meetings.find(m => m.id === id) || null;
+
+/* ---------- الشغل الجاري: فيد حقيقي بيتسحب من jobs.json ---------- */
+const FEED_KEY = 'maktab.feed.v1';
+let feed = null, feedAt = 0, feedErr = '', feedBusy = false;
+const feedURL = () => 'jobs.json';
+function getFeed() { return { feed, at: feedAt, err: feedErr, busy: feedBusy }; }
+function loadCachedFeed() {
+  if (feed) return feed;
+  try { const raw = localStorage.getItem(FEED_KEY); if (raw) { feed = JSON.parse(raw); feedAt = 0; } } catch (e) {}
+  return feed;
+}
+function applyFeed(data) {
+  if (!data || !Array.isArray(data.jobs)) throw new Error('فيد مش صالح');
+  feed = data; feedAt = Date.now(); feedErr = '';
+  try { localStorage.setItem(FEED_KEY, JSON.stringify(data)); } catch (e) {}
+  commit(false);
+  return feed;
+}
+function feedFailed(msg) { feedErr = msg || 'مش عارف أحدّث'; commit(false); }
+function feedLoading(on) { feedBusy = !!on; commit(false); }
+function liveJobs() {
+  const j = feed && Array.isArray(feed.jobs) ? feed.jobs : [];
+  return j.filter(x => x && x.id && !x.hidden).map(x => ({ ...x, demo: !!x.demo }));
+}
+const jobById = id => liveJobs().find(j => j.id === id) || null;
+function jobProgress(j) {
+  if (!j) return 0;
+  if (typeof j.progress === 'number' && isFinite(j.progress)) return Math.max(0, Math.min(100, Math.round(j.progress)));
+  const st = Array.isArray(j.steps) ? j.steps.length : 0;
+  if (!st) return 0;
+  const i = Number(j.stepIndex || 0);
+  return Math.round(((i + (j.status === 'done' ? 1 : 0.5)) / st) * 100);
+}
+const jobStep = j => {
+  const st = (j && Array.isArray(j.steps)) ? j.steps : [];
+  const i = Math.max(0, Math.min(st.length - 1, Number((j && j.stepIndex) || 0)));
+  return { list: st, i, name: st[i] || '', total: st.length };
+};
+const jobStatusName = s => ({ working: 'شغال دلوقتي', review: 'مستني مراجعتك', done: 'خلص', paused: 'واقف' }[s] || 'شغال دلوقتي');
 function deleteTask(id) { state.tasks = state.tasks.filter(t => t.id !== id); commit(); }
 
 /* ---------- projects & clients ---------- */
@@ -1266,6 +1341,87 @@ function liveStripHTML(info) {
   const last = lh ? `<div class="mut2" style="margin-top:4px">آخر تسليم: ${esc(lh.from)} ← ${esc(lh.to)}${lh.what ? ' · ' + esc(lh.what) : ''}</div>` : '';
   return `<div>${txt}</div>${last}<div class="row" style="gap:6px;margin-top:6px">${lh ? '<button class="btn tiny" data-replay>أعد عرض آخر تسليم</button>' : ''}${cur ? '<button class="btn tiny" data-locate>روح لمكان الطلب</button>' : ''}</div>`;
 }
+/* ---------- الشغل الجاري (فيد jobs.json) ---------- */
+const ar = n => String(n);
+function mediaOf(j, ver) {
+  const m = ver ? { src: ver.src, poster: ver.poster, kind: ver.kind || 'video', label: ver.label } : (j.media || null);
+  return m && m.src ? m : null;
+}
+function ytID(m) {
+  if (m.yt) return m.yt;
+  const s = String(m.src || '');
+  const a = s.match(/[?&]v=([\w-]{6,})/) || s.match(/youtu\.be\/([\w-]{6,})/) || s.match(/shorts\/([\w-]{6,})/);
+  return a ? a[1] : '';
+}
+function playerHTML(j, ver) {
+  const m = mediaOf(j, ver);
+  if (!m) return `<div class="jmiss"><b>النسخة الحالية لسه مش مرفوعة هنا</b><div class="mut2" style="margin-top:4px">${esc(j.mediaNote || 'أول ما تتحمّل هتتشغّل من جوه المكتب.')}</div></div>`;
+  const label = ver ? ver.label : (m.label || '');
+  if (m.parts && m.parts.length) {
+    const poster = m.poster ? `<img class="jposter" src="${esc(m.poster)}" alt="">` : '<div class="jposter blank"></div>';
+    return `<div class="jplay">${poster}<button class="jplaybtn" data-play-parts="${esc(j.id)}" data-ver="${ver && ver.n ? esc(ver.n) : ''}">▶ شغّل ${esc(label || 'النسخة الحالية')}</button></div>`;
+  }
+  if (m.kind === 'youtube') {
+    const id = ytID(m);
+    if (!id) return `<div class="jmiss">الرابط مش واضح.</div>`;
+    return `<div class="jplay"><iframe class="jvid" src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(label || j.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  }
+  if (m.kind === 'image') return `<div class="jplay"><img class="jvid" src="${esc(m.src)}" alt="${esc(label || j.title)}"></div>`;
+  if (m.kind === 'audio') return `<div class="jaudio"><div class="mut2">${esc(label || 'النسخة الحالية')}</div><audio class="jaud" controls preload="metadata" src="${esc(m.src)}"></audio></div>`;
+  return `<div class="jplay"><video class="jvid" controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} src="${esc(m.src)}"></video></div>`;
+}
+function jobsStripHTML() {
+  const f = getFeed();
+  const jobs = liveJobs();
+  const note = f.err
+    ? `<span class="mut2">${esc(f.err)}</span>`
+    : f.at ? `<span class="mut2">آخر تحديث ${esc(fmtWhen(new Date(f.at).toISOString()))}</span>`
+      : (f.feed && f.feed.updatedAt ? `<span class="mut2">آخر نسخة محفوظة · ${esc(fmtWhen(f.feed.updatedAt))}</span>` : '<span class="mut2">بيتحدّث من برّه التطبيق</span>');
+  const cards = jobs.map(j => {
+    const p = jobProgress(j), stp = jobStep(j), m = mediaOf(j);
+    return `<div class="jobcard ${j.status === 'done' ? 'done' : ''}" data-open-job="${esc(j.id)}">
+      <div class="jc-top"><span class="jc-live"><i></i> ${esc(jobStatusName(j.status))}</span><span class="jc-pct">${ar(p)}٪</span></div>
+      <div class="jc-title">${esc(j.title)} ${j.demo ? '<span class="pill demo">تجريبي</span>' : ''}</div>
+      <div class="jc-sub">${esc([j.client, j.by].filter(Boolean).join(' · '))}</div>
+      <div class="jc-bar"><i style="width:${p}%"></i></div>
+      <div class="jc-step">${stp.total ? `الخطوة ${stp.i + 1} من ${stp.total} · ${esc(stp.name)}` : esc(j.note || '')}</div>
+      <div class="jc-actions">
+        ${m ? `<button class="btn tiny primary" data-play-job="${esc(j.id)}">▶ شغّل ${esc((m.label || 'النسخة الحالية'))}</button>` : '<span class="pill off">النسخة مش مرفوعة</span>'}
+        <button class="btn tiny" data-open-job="${esc(j.id)}">التفاصيل</button>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div id="jobsSection"><div class="sect"><h2>بيتعمل دلوقتي</h2><button class="btn tiny" data-refresh-jobs>${f.busy ? '…' : 'حدّث'}</button></div>
+    <div class="jnote">${note}</div>
+    <div id="jobsStrip" class="jobs">${cards || '<div class="empty">مفيش شغل جاري مسجّل دلوقتي. أول ما يبدأ شغل هيظهر هنا وهو بيتعمل.</div>'}</div></div>`;
+}
+function viewJob(id) {
+  const j = jobById(id);
+  if (!j) return `<div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button></div><div class="empty">الشغل ده مش موجود في الفيد.</div>`;
+  const p = jobProgress(j), stp = jobStep(j);
+  const steps = stp.list.map((s, i) => `<li class="${i < stp.i ? 'ok' : i === stp.i ? (j.status === 'done' ? 'ok' : 'now') : ''}"><span class="jdot"></span><span>${esc(s)}</span>${i === stp.i && j.status !== 'done' ? '<span class="pill doing">دلوقتي</span>' : ''}</li>`).join('');
+  const vers = (j.versions || []).slice().reverse().map(v => `<div class="jver">
+      <div class="row between"><b>${esc(v.label || 'نسخة')}</b><span class="mut2">${esc(fmtWhen(v.at))}</span></div>
+      ${v.note ? `<div class="mut2" style="font-size:12px;margin:2px 0 6px">${esc(v.note)}</div>` : ''}
+      ${v.parts && v.parts.length ? `<div class="jplay small"><img class="jposter" src="${esc(v.poster || '')}" alt=""><button class="jplaybtn" data-play-parts="${esc(j.id)}" data-ver="${esc(v.n || '')}">▶ شغّل ${esc(v.label || '')}</button></div>` : v.src ? `<div class="jplay small"><video class="jvid" controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.src)}"></video></div>` : '<span class="pill off">مش مرفوعة</span>'}
+    </div>`).join('');
+  const f = getFeed();
+  return `<div class="row between" style="margin-bottom:10px"><button class="btn tiny" data-go="#/office">← رجوع للمقر</button><button class="btn tiny" data-refresh-jobs>${f.busy ? '…' : 'حدّث'}</button></div>
+    <div class="hero"><h1>${esc(j.title)} ${j.demo ? '<span class="pill demo">تجريبي</span>' : ''}</h1>
+      <div class="sub">${esc([j.client, j.by, jobStatusName(j.status)].filter(Boolean).join(' · '))}</div></div>
+    <div class="sect"><h2>النسخة الحالية</h2><span class="jc-pct">${ar(p)}٪ خلص</span></div>
+    <div id="jobPlayer">${playerHTML(j)}</div>
+    ${j.media && j.media.meta ? `<div class="jnote">${esc(j.media.meta)}</div>` : ''}
+    <div class="jc-bar big"><i style="width:${p}%"></i></div>
+    <div class="sect"><h2>واقف على إيه</h2></div>
+    <ul class="jsteps">${steps || '<li>مفيش خطوات مسجّلة</li>'}</ul>
+    ${j.note ? `<div class="card tight" style="margin-top:8px"><b>ملاحظة الشغل</b><div class="mut2" style="margin-top:4px">${esc(j.note)}</div></div>` : ''}
+    <div class="sect"><h2>النسخ</h2><span class="mut2" style="font-size:11.5px">كل نسخة بتتفتح لوحدها</span></div>
+    <div class="list">${vers || '<div class="empty">لسه مفيش نسخ مرفوعة.</div>'}</div>
+    <div class="sect"><h2>مصدر الحالة</h2></div>
+    <p class="mut2" style="font-size:12px">الحالة دي بتتحدّث من برّه التطبيق عند كل خطوة (${esc((f.feed && f.feed.by) || 'المنفّذ')})، والتطبيق بيسحبها أول ما يفتح. آخر سحب: ${f.at ? esc(fmtWhen(new Date(f.at).toISOString())) : 'لسه'}.${f.err ? ' آخر محاولة فشلت: ' + esc(f.err) : ''}</p>`;
+}
+
 function workStripHTML() {
   const s = st();
   const open = s.tasks.filter(t => t.status !== 'done' && t.ownerId).slice(0, 6);
@@ -1329,6 +1485,7 @@ function viewOffice() {
   <div id="floorMap" class="sect" style="display:none"><h2>خريطة الدور</h2><span class="mut2" id="floorMapName"></span></div>
   <div id="mapGrid" class="map" style="display:none"></div>
 
+  ${jobsStripHTML()}
   <div class="rail-chips">${[['#/tasks', 'المهام'], ['#/projects', 'المشاريع'], ['#/clients', 'العملاء'], ['#/meetings', 'الاجتماعات'], ['#/newsroom', 'مانشيت'], ['#/today', 'اليوم'], ['#/team', 'الفريق'], ['#/more', 'الربط']].map(c => `<button data-go="${c[0]}">${c[1]}</button>`).join('')}</div>
   ${workStripHTML()}
   <div class="kpi" style="margin-top:12px">
@@ -1410,6 +1567,7 @@ function viewDept(id) {
     ${gatesList.length ? `<div class="sect"><h2>محطات الموافقة</h2></div><div class="chips">${gatesList.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</div>` : ''}
     <div class="row" style="gap:8px;margin-bottom:8px"><button class="btn primary grow" data-new-order data-dept="${esc(d.id)}">+ طلب لـ ${esc(d.name)}</button><button class="btn" data-new-meeting>اجتماع</button></div>
     <div class="sect"><h2>شغل القسم دلوقتي</h2></div>
+    ${(() => { const js = liveJobs().filter(j => j.deptId === d.id); return js.length ? '<div class="jobs" style="margin-bottom:8px">' + js.map(j => `<div class="jobcard" data-open-job="${esc(j.id)}"><div class="jc-top"><span class="jc-live"><i></i> ${esc(jobStatusName(j.status))}</span><span class="jc-pct">${jobProgress(j)}٪</span></div><div class="jc-title">${esc(j.title)}</div><div class="jc-bar"><i style="width:${jobProgress(j)}%"></i></div><div class="jc-step">${esc(jobStep(j).name)}</div></div>`).join('') + '</div>' : ''; })()}
     <div class="list">${(() => { const ids = ppl.map(p => p.id); const ts = st().tasks.filter(t => ids.includes(t.ownerId) && t.status !== 'done'); return ts.length ? ts.map(taskRow).join('') : '<div class="empty">مفيش شغل مفتوح عند القسم ده. سجّل طلب.</div>'; })()}</div>
     <div class="sect"><h2>الأدوار</h2></div>
     <div class="list">${ppl.length ? ppl.map(personRow).join('') : '<div class="empty">مفيش أدوار.</div>'}</div>`;
@@ -2061,6 +2219,29 @@ function floorOfPerson(pid) {
   const p = personById(pid); if (!p) return null;
   const d = deptById(p.deptId); return d ? Number(d.floor) : null;
 }
+/* ---------- شغل جاري: علامة فوق القسم اللي فيه شغل بيتعمل ---------- */
+let jobBadges = [], jobList = [];
+function paintJobBadges() {
+  for (const b of jobBadges) { if (b.parent) b.parent.remove(b); disposeGroup(b); }
+  jobBadges = [];
+  if (!floorGroup) return;
+  for (const j of jobList) {
+    const z = deptZones.find(k => k.deptId === j.deptId);
+    if (!z || !z.obj) continue;
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.07, 8, 30), new THREE.MeshBasicMaterial({ color: 0xffc85e, transparent: true, opacity: 0.9 }));
+    ring.rotation.x = Math.PI / 2;
+    const core = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), new THREE.MeshBasicMaterial({ color: 0xffe6a8 }));
+    core.rotation.x = -Math.PI / 2;
+    const t = String(j.title || '');
+    const lab = makeLabel('بيتعمل: ' + (t.length > 20 ? t.slice(0, 19) + '…' : t), '#f0b429', false);
+    lab.position.y = 1.5; lab.scale.set(4.6, 1.15, 1);
+    g.add(ring, core, lab);
+    g.position.set(z.obj.position.x, 3.1, z.obj.position.z);
+    g.userData.ring = ring;
+    floorGroup.add(g); jobBadges.push(g);
+  }
+}
 function makeToken(text) {
   const g = new THREE.Group();
   const card = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 0.36), new THREE.MeshStandardMaterial({ color: 0xf0c75e, emissive: 0xf0b429, emissiveIntensity: 0.9, roughness: 0.4, metalness: 0.3 }));
@@ -2138,6 +2319,7 @@ function buildFloor(i) {
   cam.theta = i === 0 && camera && camera.aspect < 1 ? Math.PI * 0.1 : Math.PI * 0.72;
   if (i === 0 && camera && camera.aspect < 1) { cam.tz = 2.2; cam.tx = -2; }
   collectSigns();
+  paintJobBadges();
   bigWalls = [];
   floorGroup.traverse(m => { if (m.userData && m.userData.bigWall) bigWalls.push(m); });
   syncToken(!!buildFloor.play);
@@ -2190,6 +2372,7 @@ function render(now) {
       if (p >= 1) { const ta = tokenAnim; tokenAnim = null; if (ta.who) addBubble(ta.who, ta.text); }
     } else { tokenObj.position.y += Math.sin(t * 0.003) * 0.004; }
   }
+  for (const b of jobBadges) { if (b.userData.ring) b.userData.ring.rotation.z = t * 0.0018; }
   for (let i = bubbles.length - 1; i >= 0; i--) if (nowP > bubbles[i].until) { bubbles[i].parent.remove(bubbles[i].obj); bubbles.splice(i, 1); }
   if (renderer && renderer.shadowMap.enabled && frames++ % 8 === 0) renderer.shadowMap.needsUpdate = true;
   // لوحة اسم واحدة بس: أقرب غرفة للكاميرا. الباقي يتعرف عليه بالدوس على المكان.
@@ -2335,6 +2518,7 @@ async function mountOffice(canvas, { onPerson, onDept } = {}) {
   anim = requestAnimationFrame(render);
   return {
     setFloor(i) { buildFloor(i); },
+    setJobs(list) { jobList = list || []; paintJobBadges(); },
     tokenInfo,
     focusOrder() {
       const cur = currentOrderOwner(); if (!cur) return null;
@@ -2442,11 +2626,76 @@ function route() {
   if (r === '#/clients') { el.innerHTML = viewClients(); return; }
   if (r === '#/settings') { el.innerHTML = viewSettings(); bindSettings(); return; }
   if (r === '#/project') { el.innerHTML = viewProject(id, stageFilter); return; }
+  if (r === '#/job') { el.innerHTML = viewJob(id); bindJobMedia(); return; }
   if (r === '#/structure') { el.innerHTML = viewStructure(); return; }
   if (r === '#/reports') { el.innerHTML = viewReports(); return; }
   if (r === '#/person') { el.innerHTML = viewTeam(); openPerson(id); return; }
   if (r === '#/task') { el.innerHTML = viewTasks('all'); openTask(id); return; }
   el.innerHTML = viewOffice(); init3D();
+}
+
+/* ---------- فيد الشغل الجاري (jobs.json) ---------- */
+async function refreshFeed() {
+  try {
+    feedLoading(true); paintJobs();
+    const res = await fetch(feedURL() + '?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    applyFeed(data);
+    feedLoading(false);
+  } catch (e) {
+    feedLoading(false);
+    feedFailed('مش عارف أحدّث الحالة دلوقتي — اللي تحت آخر نسخة محفوظة');
+  }
+  paintJobs();
+  if (office) { try { office.setJobs(liveJobs()); } catch (err) {} }
+}
+function paintJobs() {
+  const sec = document.getElementById('jobsSection');
+  if (!sec) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = jobsStripHTML();
+  const fresh = tmp.firstElementChild;
+  if (fresh) sec.replaceWith(fresh);
+  bindJobMedia();
+}
+async function loadParts(btn) {
+  const j = jobById(btn.dataset.playParts); if (!j) return;
+  const ver = btn.dataset.ver ? (j.versions || []).find(v => String(v.n) === String(btn.dataset.ver)) : null;
+  const m = ver || j.media || {};
+  const parts = m.parts || [];
+  const wrap = btn.closest('.jplay');
+  if (!parts.length || !wrap) return;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = 'بيتحمّل…';
+  try {
+    const txts = await Promise.all(parts.map(u => fetch(u, { cache: 'force-cache' }).then(r => { if (!r.ok) throw new Error(u); return r.text(); })));
+    const b64 = txts.join('').replace(/\s+/g, '');
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' }));
+    const v = document.createElement('video');
+    v.className = 'jvid'; v.controls = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    if (m.poster) v.poster = m.poster;
+    wrap.replaceWith(v);
+    const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (err) {
+    btn.disabled = false; btn.textContent = old;
+    toast('النسخة مش بتحمّل — جرّب تاني');
+  }
+}
+function bindJobMedia() {
+  document.querySelectorAll('video.jvid').forEach(v => {
+    if (v.dataset.bound) return;
+    v.dataset.bound = '1';
+    v.addEventListener('error', () => {
+      const box = v.closest('.jplay') || v.parentNode;
+      if (box && !box.querySelector('.jmiss')) {
+        box.innerHTML = '<div class="jmiss"><b>النسخة مش مرفوعة على السيرفر</b><div class="mut2" style="margin-top:4px">الرابط في الفيد بس الملف مش موجود.</div></div>';
+      }
+    });
+  });
 }
 
 let taskFilter = 'all';
@@ -2468,6 +2717,7 @@ async function init3D() {
     });
     office3dOn = true;
     currentFloor = office.getFloor();
+    try { office.setJobs(liveJobs()); } catch (e) {}
     document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === currentFloor));
     hideLoader();
     refreshLiveStrip();
@@ -2730,6 +2980,19 @@ document.addEventListener('click', e => {
   const tf = e.target.closest('[data-task-filter]');
   if (tf) { taskFilter = tf.dataset.taskFilter; view().innerHTML = viewTasks(taskFilter); return; }
 
+  const oj = e.target.closest('[data-open-job]');
+  if (oj) { location.hash = '#/job/' + oj.dataset.openJob; return; }
+  const pj = e.target.closest('[data-play-job]');
+  if (pj) {
+    const j = jobById(pj.dataset.playJob);
+    const hasParts = j && j.media && j.media.parts && j.media.parts.length;
+    location.hash = '#/job/' + pj.dataset.playJob;
+    if (j && !hasParts) setTimeout(() => { const v = document.querySelector('#jobPlayer video'); if (v) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }, 60);
+    return;
+  }
+  const ppb = e.target.closest('[data-play-parts]');
+  if (ppb) { loadParts(ppb); return; }
+  if (e.target.closest('[data-refresh-jobs]')) { toast('بحدّث الحالة…'); refreshFeed().then(() => { if (currentRoute === '#/job') route(); }); return; }
   if (e.target.closest('[data-replay]')) { if (office) { const f = office.replay(); if (f != null) { currentFloor = f; document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === f)); } else toast('مفيش تسليم متسجّل يتعرض'); refreshLiveStrip(); } return; }
   if (e.target.closest('[data-locate]')) { if (office) { const f = office.focusOrder(); if (f != null) { currentFloor = f; document.querySelectorAll('#floorSwitch button').forEach(b => b.classList.toggle('on', Number(b.dataset.floor) === f)); } refreshLiveStrip(); } return; }
   const fl = e.target.closest('[data-floor]');
@@ -2818,9 +3081,13 @@ document.addEventListener('change', e => {
 /* ---------- boot ---------- */
 function boot() {
   load();
+  loadCachedFeed();
   applyTheme();
   route();
   window.addEventListener('hashchange', route);
+  refreshFeed();
+  setInterval(() => { if (!document.hidden) refreshFeed(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (getFeed().at || 0) > 45000) refreshFeed(); });
 
   const db = document.getElementById('demoBar');
   const updateDemoBar = () => { if (db) db.hidden = !hasDemo(); };
@@ -2889,4 +3156,4 @@ boot();
 
 </script>
 </body>
-</html>
+  </html>
