@@ -422,6 +422,14 @@ const WORKS = [
     cover:"sascoffe-ad-poster.jpg",
     videos:[{"src": "sascoffe-ad.mp4", "poster": "sascoffe-ad-poster.jpg", "label": "الإعلان"}],
     images:[["sascoffe-ad-poster.jpg", "البطل بكوباية sascoffe"], ["sascoffe-ad-shot1.jpg", "المجموعة مستنية الأسانسير"], ["sascoffe-ad-shot2.jpg", "كوباية sascoffe في الإيد"], ["sascoffe-ad-shot3.jpg", "لوجو sascoffe وشعار Play Mode On"]]
+  },
+  {
+    n:10, slug:"aliqaa", title:"اللقاء لونج — ALLI QAA LOUNGE", eyebrow:"إعلان فيديو — براند قهوة سعودي",
+    blurb:"مكتب زجاجي وخناقة شغل عادية، لحد ما كوباية قهوة من اللقاء لونج توصل على المكتب وتقلب المود كله. إعلان كوميدي قصير باللهجة السعودية.",
+    facts:[["البراند", "اللقاء لونج"], ["النوع", "إعلان فيديو"], ["المدة", "٤٠ ثانية"]],
+    cover:"aliqaa-logo-black.png", coverFit:"contain",
+    videos:[{"src": "aliqaa.mp4", "poster": "aliqaa-poster.jpg", "label": "الإعلان"}],
+    images:[["aliqaa-poster.jpg", "الكوباية واللوجو"], ["aliqaa-shot1.jpg", "الموظفة بتتناقش مع المدير"], ["aliqaa-shot2.jpg", "كوباية اللقاء لونج على المكتب"], ["aliqaa-shot3.jpg", "المدير رافع الكوباية"]]
   }
 ];
 
@@ -431,7 +439,7 @@ WORKS.forEach(w=>{
   el.className = 'card';
   el.innerHTML = `
     <div class="cover">
-      <img src="${w.cover}" alt="${w.title}">
+      <img src="${w.cover}" alt="${w.title}"${w.coverFit?` style="object-fit:${w.coverFit};padding:16px"`:""}>
       <span class="num">${w.n}</span>
       ${w.videos.length?`<span class="playbadge">▶ ${w.videos.length>1? w.videos.length+" فيديوهات" : "فيديو"}</span>`:""}
     </div>
