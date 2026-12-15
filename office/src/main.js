@@ -263,7 +263,8 @@ function setPlate(key, opts) {
   return sprite;
 }
 
-function applyStudio(studio) {
+function applyStudio(studio, opts = {}) {
+  const prevFilmName = PROJECT.film && PROJECT.film.name;
   const film = firstProjectFor('film');
   if (film) {
     PROJECT.film = {
@@ -294,7 +295,8 @@ function applyStudio(studio) {
     badge: ttP.kind || 'تيك توك', name: ttP.name, meta: `${ttP.scenes || 0} مشاهد`,
     progress: ttP.progress || 0, active: ttP.stage_index || 0, stages: ttP.stages || PROJECT.tiktok.stages,
   };
-  setProject(PROJECT.film);
+  if (!opts.keepSelection) setProject(PROJECT.film);
+  else if (currentCfg && prevFilmName && currentCfg.name === prevFilmName) setProject(PROJECT.film);
   renderStrip(studio);
 }
 
@@ -581,7 +583,9 @@ function closeRoomHeader() { $('#roomHead').hidden = true; }
 /* ------------------------------------------------------------------ */
 /*  bottom bar                                                         */
 /* ------------------------------------------------------------------ */
+let currentCfg = null;
 function setProject(cfg) {
+  currentCfg = cfg;
   $('#projectBadge').textContent = cfg.badge;
   $('#projectName').textContent = cfg.name;
   $('#projectLabel').textContent = cfg.meta;
@@ -839,11 +843,34 @@ function runScript(dt) {
 /* ------------------------------------------------------------------ */
 /*  boot                                                               */
 /* ------------------------------------------------------------------ */
+/* studio.json: بيتسحب كل ساعة ويتعمل re-render للكارت من غير reload */
+const STUDIO_POLL_MS = 60 * 60 * 1000;
+let lastStudioFetch = 0;
+let studioTimer = null;
+
+async function refreshStudio() {
+  if (document.hidden) return;
+  const before = lastStudioFetch;
+  const studio = await loadStudio();
+  lastStudioFetch = Date.now();
+  if (!studio || !Array.isArray(studio.projects) || !studio.projects.length) { lastStudioFetch = before; return; }
+  applyStudio(studio, { keepSelection: true });
+}
+
+function startStudioPolling() {
+  if (studioTimer) clearInterval(studioTimer);
+  studioTimer = setInterval(refreshStudio, STUDIO_POLL_MS);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastStudioFetch > STUDIO_POLL_MS) refreshStudio();
+  });
+}
+
 async function boot() {
   const bar = $('#loaderBar');
   await document.fonts.load('800 40px Cairo').catch(() => {});
   await document.fonts.ready;
   const studio = await loadStudio();
+  lastStudioFetch = Date.now();
   applyStudio(studio);
   initShell(studio, {
     onProject: (p, panel) => focusProject(p, panel !== false),
@@ -863,6 +890,7 @@ async function boot() {
   setTimeout(() => $('#loader').classList.add('is-hidden'), 200);
   if (!CAPTURE) requestAnimationFrame((n) => { lastT = n / 1000; loop(n); });
   registerSW();
+  startStudioPolling();
 }
 
 function registerSW() {
