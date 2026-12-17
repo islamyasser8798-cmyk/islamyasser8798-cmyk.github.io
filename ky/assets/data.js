@@ -19,6 +19,19 @@ const M = (f) => '/' + f;
 
 const WORKS = [
   {
+    slug: 'aliqaa',
+    title: 'حملة اللقاء لاونج — قهوة ومشروبات',
+    eyebrow: 'إعلانات براندات — براند قهوة سعودي',
+    blurb: 'حملة لبراند اللقاء لاونج: فيلم ٣٠ ثانية عن القهوة والمشروبات بستايل سينمائي، ونسخة رأسية ٥٥ ثانية بتحكي يوم شغل كامل بيتقلب بكوباية قهوة.',
+    facts: [['البراند', 'اللقاء لاونج'], ['الشغل', 'فيلم ١٦:٩ + نسخة رأسية'], ['المدة', '٣٠ و٥٥ ثانية']],
+    cover: M('aliqaa-drinks-poster.jpg'),
+    videos: [
+      { src: M('aliqaa-drinks-16x9.mp4'), poster: M('aliqaa-drinks-poster.jpg'), label: 'الفيلم — ٣٠ ثانية ١٦:٩' },
+      { src: M('aliqaa-coffee-9x16.mp4'), poster: M('aliqaa-coffee-poster.jpg'), label: 'النسخة الرأسية — ٥٥ ثانية ٩:١٦' }
+    ],
+    images: [['aliqaa-drinks-poster.jpg', 'الكوب الأخضر بلوجو اللقاء لاونج'], ['aliqaa-drinks-shot1.jpg', 'صف المشروبات الباردة'], ['aliqaa-drinks-shot2.jpg', 'مانجو بالثلج'], ['aliqaa-drinks-shot3.jpg', 'قهوة بتتصب'], ['aliqaa-coffee-poster.jpg', 'العم صالح وكوباية القهوة'], ['aliqaa-coffee-shot1.jpg', 'المدير في المكتب']]
+  },
+  {
     slug: 'shalaby',
     title: 'شلبي',
     eyebrow: 'سلسلة كوميدية — شخصية طينية',
