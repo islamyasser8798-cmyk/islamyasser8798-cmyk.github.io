@@ -2,13 +2,11 @@
    أكاديمية رماح للفروسية — main.js
    ============================================================ */
 
-/* بيانات الأكاديمية — المكان الوحيد اللي بيتعدّل فيه.
-   سيبت الرقم والعنوان فاضيين لحد ما الأكاديمية تبعتهم.
-   أول ما يتكتبوا هنا، الكروت بتتحوّل لروابط، وزر الواتساب في الحجز بيشتغل. */
+/* بيانات التواصل الرسمية للأكاديمية. */
 const ACADEMY = {
   phone: "+201558401661",       // رقم الحجز
-  phoneLabel: "0155 840 1661",  // نفس الرقم بصيغة العرض
-  address: "شارع أبو الهول، نزل المنصورية السياحي، نادي ساندس، رماح أكاديمية",
+  phoneLabel: "01558401661",  // نفس الرقم بصيغة العرض
+  address: "شارع أبو الهول، نزل المنصورية السياحي، نادي ساندس، رماح",
   whatsapp: "+201558401661"
 };
 
@@ -27,6 +25,19 @@ const burger = $("#burger");
 burger?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   burger.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav?.classList.contains("is-open")) {
+    nav.classList.remove("is-open");
+    burger?.setAttribute("aria-expanded", "false");
+    burger?.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!nav?.classList.contains("is-open")) return;
+  if (nav.contains(e.target) || burger?.contains(e.target)) return;
+  nav.classList.remove("is-open");
+  burger?.setAttribute("aria-expanded", "false");
 });
 $$("#nav a").forEach(a => a.addEventListener("click", () => {
   nav.classList.remove("is-open");
@@ -69,13 +80,15 @@ setTimeout(() => revealEls.forEach(revealNow), 2600);
 /* ---------- active nav link ---------- */
 const sections = $$("main section[id]");
 const navLinks = $$("#nav a");
-const spy = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
-  });
-}, { threshold: 0.35, rootMargin: "-30% 0px -45% 0px" });
-sections.forEach(s => spy.observe(s));
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { threshold: 0.35, rootMargin: "-30% 0px -45% 0px" });
+  sections.forEach(s => spy.observe(s));
+}
 
 /* ---------- modal helpers ---------- */
 let lastFocus = null;
