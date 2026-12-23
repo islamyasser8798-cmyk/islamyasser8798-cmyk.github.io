@@ -1,0 +1,247 @@
+/* ============================================================
+   أكاديمية رماح للفروسية — main.js
+   ============================================================ */
+
+/* بيانات الأكاديمية — المكان الوحيد اللي بيتعدّل فيه.
+   سيبت الرقم والعنوان فاضيين لحد ما الأكاديمية تبعتهم.
+   أول ما يتكتبوا هنا، الكروت بتتحوّل لروابط، وزر الواتساب في الحجز بيشتغل. */
+const ACADEMY = {
+  phone: "+201558401661",       // رقم الحجز
+  phoneLabel: "0155 840 1661",  // نفس الرقم بصيغة العرض
+  address: "شارع أبو الهول، نزل المنصورية السياحي، نادي ساندس، رماح أكاديمية",
+  whatsapp: "+201558401661"
+};
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- header ---------- */
+const head = $("#siteHead");
+const onScroll = () => head.classList.toggle("is-scrolled", window.scrollY > 24);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- mobile menu ---------- */
+const nav = $("#nav");
+const burger = $("#burger");
+burger?.addEventListener("click", () => {
+  const open = nav.classList.toggle("is-open");
+  burger.setAttribute("aria-expanded", String(open));
+});
+$$("#nav a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("is-open");
+  burger.setAttribute("aria-expanded", "false");
+}));
+
+/* ---------- reveal ---------- */
+const revealEls = $$(".reveal");
+revealEls.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; });
+
+function revealNow(el) { el.classList.add("in"); }
+
+/* 1) كل اللي ظاهر في الشاشة الأولى يظهر فورًا */
+function revealInView() {
+  const vh = window.innerHeight || 800;
+  revealEls.forEach(el => {
+    if (el.classList.contains("in")) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < vh * 0.92 && r.bottom > 0) revealNow(el);
+  });
+}
+
+/* 2) الباقي مع السكرول */
+let io = null;
+if ("IntersectionObserver" in window) {
+  io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { revealNow(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+  revealEls.forEach(el => io.observe(el));
+}
+
+/* 3) شبكة أمان: مفيش محتوى يفضل مخفي */
+revealInView();
+window.addEventListener("load", revealInView);
+window.addEventListener("scroll", revealInView, { passive: true });
+setTimeout(() => revealEls.forEach(revealNow), 2600);
+
+/* ---------- active nav link ---------- */
+const sections = $$("main section[id]");
+const navLinks = $$("#nav a");
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { threshold: 0.35, rootMargin: "-30% 0px -45% 0px" });
+sections.forEach(s => spy.observe(s));
+
+/* ---------- modal helpers ---------- */
+let lastFocus = null;
+function openModal(el) {
+  lastFocus = document.activeElement;
+  el.hidden = false;
+  document.body.style.overflow = "hidden";
+  el.querySelector(".modal-close")?.focus();
+}
+function closeModal(el) {
+  el.hidden = true;
+  document.body.style.overflow = "";
+  $$("video", el).forEach(v => v.pause());
+  lastFocus?.focus();
+}
+
+const filmModal = $("#filmModal");
+const filmMain = $("#filmMain");
+const filmClip = $("#filmClip");
+
+$$("[data-open-film]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const which = btn.dataset.openFilm;
+    filmMain.hidden = which !== "filmMain";
+    filmClip.hidden = which !== "filmClip";
+    openModal(filmModal);
+    const v = which === "filmMain" ? filmMain : filmClip;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  });
+});
+
+/* ---------- lightbox ---------- */
+const lightbox = $("#lightbox");
+const lbImg = $("#lightboxImg");
+const lbCap = $("#lightboxCap");
+$$("[data-lightbox]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lbImg.src = btn.dataset.lightbox;
+    lbImg.alt = btn.querySelector("img")?.alt || "";
+    lbCap.textContent = btn.dataset.caption || "";
+    openModal(lightbox);
+  });
+});
+
+$$(".modal").forEach(m => {
+  m.addEventListener("click", (e) => {
+    if (e.target === m || e.target.closest("[data-close]")) closeModal(m);
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") $$(".modal:not([hidden])").forEach(closeModal);
+});
+
+/* ---------- contact cards ---------- */
+function fillContacts() {
+  const phoneCard = $('[data-placeholder="phone"]');
+  const addrCard = $('[data-placeholder="address"]');
+
+  if (ACADEMY.phone && phoneCard) {
+    const card = phoneCard.parentElement;
+    const a = document.createElement("a");
+    a.href = "tel:" + ACADEMY.phone.replace(/[^\d+]/g, "");
+    a.className = "cc-value";
+    a.textContent = ACADEMY.phoneLabel || ACADEMY.phone;
+    phoneCard.replaceWith(a);
+    card?.querySelector(".cc-chip")?.remove();
+    card?.classList.add("solid");
+  }
+
+  if (ACADEMY.address && addrCard) {
+    addrCard.textContent = ACADEMY.address;
+    addrCard.classList.remove("placeholder");
+    addrCard.classList.add("addr");
+    const card = addrCard.parentElement;
+    card.querySelector(".cc-chip")?.remove();
+    card.classList.add("solid");
+    if (!card.querySelector(".cc-map")) {
+      const map = document.createElement("a");
+      map.className = "cc-map";
+      map.target = "_blank";
+      map.rel = "noopener";
+      map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ACADEMY.address);
+      map.textContent = "اعرض على الخريطة";
+      card.appendChild(map);
+    }
+  }
+}
+fillContacts();
+
+/* ---------- booking form ---------- */
+const form = $("#bookForm");
+const result = $("#bookResult");
+const out = $("#bookText");
+const hint = $("#formHint");
+const waBtn = $("#waBtn");
+const copyBtn = $("#copyBtn");
+const resetBtn = $("#resetBtn");
+
+function digits(s) { return (s || "").replace(/[^\d]/g, ""); }
+
+form?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#fName").value.trim();
+  const phone = $("#fPhone").value.trim();
+  const program = $("#fProgram").value;
+  const day = $("#fDay").value;
+  const note = $("#fNote").value.trim();
+
+  if (name.length < 2 || digits(phone).length < 8) {
+    hint.hidden = false;
+    hint.textContent = "اكتب الاسم ورقم موبايل صحيح عشان نقدر نأكد الحجز.";
+    return;
+  }
+  hint.hidden = true;
+
+  const lines = [
+    "طلب حجز — أكاديمية رماح للفروسية",
+    "الاسم: " + name,
+    "الموبايل: " + phone,
+    "البرنامج: " + program,
+    "اليوم المفضل: " + day
+  ];
+  if (note) lines.push("ملاحظات: " + note);
+  const text = lines.join("\n");
+
+  out.textContent = text;
+  result.hidden = false;
+  form.hidden = true;
+
+  const wa = digits(ACADEMY.whatsapp || ACADEMY.phone);
+  if (wa) {
+    waBtn.hidden = false;
+    waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(text);
+  } else {
+    waBtn.hidden = true;
+  }
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+copyBtn?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(out.textContent);
+    copyBtn.textContent = "اتنسخ ✓";
+    setTimeout(() => (copyBtn.textContent = "انسخ الطلب"), 2000);
+  } catch {
+    copyBtn.textContent = "اختار النص وانسخه";
+  }
+});
+
+resetBtn?.addEventListener("click", () => {
+  result.hidden = true;
+  form.hidden = false;
+  $("#fName").focus();
+});
+
+/* ---------- year ---------- */
+const y = $("#year");
+if (y) y.textContent = new Date().getFullYear();
+
+/* ---------- PWA ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(
+      () => { document.documentElement.dataset.sw = "ok"; },
+      () => { document.documentElement.dataset.sw = "fail"; }
+    );
+  });
+}
