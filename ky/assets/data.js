@@ -19,6 +19,17 @@ const M = (f) => '/' + f;
 
 const WORKS = [
   {
+    slug: 'xotic-xmas',
+    group: 'ads',
+    title: 'XOTIC XMAS — إعلان Exotic Events',
+    eyebrow: 'إعلانات براندات — شريك جديد لعائلة IY',
+    blurb: 'إعلان حفلة XOTIC XMAS من Exotic Events: بابا نويل بنظارة سودا، DJ وسترات لايت ورقص، وكارت نهاية بتفاصيل الليلة — ٢٤ ديسمبر في Nile Point، كورنيش النيل المعادي.',
+    facts: [['البراند', 'EXOTIC EVENTS'], ['الشغل', 'إعلان ٩:١٦'], ['المدة', '٢٨ ثانية'], ['الحالة', 'شريك جديد لعائلة IY']],
+    cover: M('xotic-xmas-cover.jpg'),
+    videos: [{ src: M('xotic-xmas.mp4'), poster: M('xotic-xmas-poster.jpg'), label: 'الإعلان — ٢٨ ثانية ٩:١٦' }],
+    images: [['xotic-xmas-poster.jpg', 'بابا نويل بنظارة سودا — كادر الإعلان'], ['xotic-xmas-shot1.jpg', 'بابا نويل بيمشي في الحفلة'], ['xotic-xmas-shot2.jpg', 'الـDJ على المسرح'], ['xotic-xmas-shot3.jpg', 'بابا نويل بيرقص وسط الناس']]
+  },
+  {
     slug: 'iy-film',
     group: 'films',
     title: 'فكرتك تستاهل فيلم.. مش مجرد إعلان',

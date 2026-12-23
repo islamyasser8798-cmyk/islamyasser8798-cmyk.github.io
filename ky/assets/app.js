@@ -296,7 +296,7 @@ function homePage() {
   /* كارت موقع SASCOFFE على الرئيسية كمان (نفس كارت صفحة الأعمال) */
   const homeSites = ((S.data && S.data.sites) || []).map(siteCase).join('');
 
-  const hero = works.find((w) => w.slug === 'iy-film') || works[0];
+  const hero = works.find((w) => w.slug === 'xotic-xmas') || works[0];
 
   return `
     <div class="hero">
@@ -373,13 +373,14 @@ function workCard(w) {
     </article>`;
 }
 
-/* ترتيب الأعمال: فيلم الشركة الأول، وبعده إعلانات البراندات، وبعدها الأفلام القصيرة */
+/* ترتيب الأعمال: أحدث إعلان عميل الأول، وبعده فيلم الشركة، وبعدهم إعلانات البراندات، وبعدها الأفلام القصيرة */
 function orderedWorks() {
-  const ads = S.data.works.filter((w) => kyGroupOf(w) === 'ads');
-  const films = S.data.works.filter((w) => kyGroupOf(w) !== 'ads');
-  const rest = ads.concat(films).filter((w) => w.slug !== 'iy-film');
-  const pin = S.data.works.find((w) => w.slug === 'iy-film');
-  return pin ? [pin].concat(rest) : rest;
+  const PIN = ['xotic-xmas', 'iy-film'];
+  const pinned = PIN.map((s) => S.data.works.find((w) => w.slug === s)).filter(Boolean);
+  const rest = S.data.works.filter((w) => PIN.indexOf(w.slug) < 0);
+  const ads = rest.filter((w) => kyGroupOf(w) === 'ads');
+  const films = rest.filter((w) => kyGroupOf(w) !== 'ads');
+  return pinned.concat(ads, films);
 }
 
 /* حالة موقع: موبايل بيفتح الموقع نفسه + زر طلب موقع جنبه */
