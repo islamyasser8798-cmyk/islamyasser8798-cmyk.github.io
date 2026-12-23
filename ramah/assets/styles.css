@@ -788,3 +788,32 @@ html.js .reveal.in{opacity:1;transform:none}
   .hero-main{padding-bottom:22px}
   .hero-media{aspect-ratio:3/3.4}
 }
+
+
+/* ---- luxury refinement + accessibility pass ---- */
+:focus-visible{
+  outline:2px solid var(--gold-hi);
+  outline-offset:4px;
+}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+@media (max-width:720px){
+  .site-head{padding-top:env(safe-area-inset-top)}
+  .mobilebar{padding-bottom:calc(11px + env(safe-area-inset-bottom))}
+  .book-form .field input,.book-form .field select,.book-form .field textarea{
+    min-height:48px;font-size:16px;
+  }
+  .book-form button,.book-form .btn{min-height:48px}
+  .store-filter{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .store-filter::-webkit-scrollbar{display:none}
+  .store-filter .sf-chip{flex:0 0 auto}
+}
