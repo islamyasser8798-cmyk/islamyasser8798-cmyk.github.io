@@ -35,7 +35,7 @@
 <link rel="apple-touch-startup-image" href="assets/splash/apple-750x1334.jpg" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)">
 <link rel="apple-touch-startup-image" href="assets/splash/apple-2048x2732.jpg" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2)">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/styles.css?v=ramah-v10">
+<link rel="stylesheet" href="assets/styles.css?v=ramah-v11">
 </head>
 <body>
 
@@ -53,7 +53,7 @@
         <span>الرئيسية</span>
         <svg class="bell" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.4a5.8 5.8 0 0 0-5.8 5.8c0 3.9-1.5 5.5-2.3 6.3-.4.4-.1 1.1.4 1.1h15.4c.5 0 .8-.7.4-1.1-.8-.8-2.3-2.4-2.3-6.3A5.8 5.8 0 0 0 12 2.4Z"/><path d="M10 19.2a2 2 0 0 0 4 0Z"/></svg>
       </a>
-      <a href="#store">المتجر</a>
+      <a href="store.html" class="store-nav-link">المتجر</a>
       <a href="#about">عن الأكاديمية</a>
       <a href="#programs">البرامج التدريبية</a>
       <a href="#gallery">البطولات</a>
@@ -62,15 +62,6 @@
     </nav>
 
     <div class="head-tools">
-      <form class="head-search" id="headSearch" role="search" hidden>
-        <input type="search" id="headSearchInput" placeholder="دوّر على حاجة في المتجر…" aria-label="بحث في المتجر">
-        <button type="submit" class="hicon" aria-label="ابحث">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.6 4.6"/></svg>
-        </button>
-      </form>
-      <button class="hicon" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false" aria-controls="headSearch">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.6 4.6"/></svg>
-      </button>
       <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -151,163 +142,6 @@
       </svg>
     </div>
   </section>
-
-  <!-- ============ STORE ============ -->
-  <section class="section store" id="store">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="chapter reveal"><b>٠١</b> المتجر</p>
-        <h2 class="reveal">مستلزمات الفروسية</h2>
-        <p class="section-sub reveal">حاجات الفارس والحصان اللي بتتستخدم فعلاً في التدريب — بأسعار من متاجر مصرية شغالة، ومصدر كل سعر مكتوب معاه.</p>
-      </div>
-      <div class="store-note reveal" role="note"><strong>قبل ما تطلب:</strong> الأسعار تقديرية، متجمّعة من متاجر مصرية شغالة بتاريخ ٢٣ ديسمبر ٢٠٢٦، وبتتغيّر باستمرار. السعر النهائي والتوفّر بيتأكدوا على واتساب قبل الطلب. ده دليل أسعار ومصادر — مش متجر بيع تابع للأكاديمية.</div>
-
-      <div class="store-filter" id="storeFilter" role="tablist" aria-label="تصنيفات المتجر">
-        <button class="sf-chip is-active" data-filter="all" role="tab" aria-selected="true">الكل<span class="sf-n">22</span></button>
-        <button class="sf-chip" data-filter="tack" role="tab" aria-selected="false">عدة الحصان<span class="sf-n">8</span></button>
-        <button class="sf-chip" data-filter="rider" role="tab" aria-selected="false">ملابس وأمان الفارس<span class="sf-n">6</span></button>
-        <button class="sf-chip" data-filter="care" role="tab" aria-selected="false">العناية والإسطبل<span class="sf-n">5</span></button>
-        <button class="sf-chip" data-filter="feed" role="tab" aria-selected="false">التغذية والمكملات<span class="sf-n">3</span></button>
-      </div>
-
-      <div class="store-grid" id="storeGrid">
-        <article class="store-card" data-group="tack" data-store="kheelmasr.online" data-source="https://kheelmasr.online/product/black-natural-leather-jumping-saddle-%d8%b3%d8%b1%d8%ac-%d8%ac%d9%84%d8%af-%d8%a7%d8%b3%d9%88%d8%af-%d8%b7%d8%a8%d9%8a%d8%b9%d9%8a-%d8%a8%d8%a7%d9%84%d9%83%d8%a7%d9%85%d9%84" data-read="2026-12-23">
-          <h3 class="sc-name">سرج قفز جلد طبيعي KM-01</h3>
-          <p class="sc-price"><span class="num">12,000</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B3%D8%B1%D8%AC%20%D9%82%D9%81%D8%B2%20%D8%AC%D9%84%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%20KM-01%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://kheelmasr.online/product/black-natural-leather-jumping-saddle-%d8%b3%d8%b1%d8%ac-%d8%ac%d9%84%d8%af-%d8%a7%d8%b3%d9%88%d8%af-%d8%b7%d8%a8%d9%8a%d8%b9%d9%8a-%d8%a8%d8%a7%d9%84%d9%83%d8%a7%d9%85%d9%84" target="_blank" rel="noopener nofollow">المصدر: kheelmasr.online</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="equessentials.co" data-source="https://equessentials.co/products/leather-briddle-hi-rider" data-read="2026-12-23">
-          <h3 class="sc-name">لجام جلد طبيعي Hi Rider</h3>
-          <p class="sc-price"><span class="num">5,350</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%84%D8%AC%D8%A7%D9%85%20%D8%AC%D9%84%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%20Hi%20Rider%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/leather-briddle-hi-rider" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="equessentials.co" data-source="https://equessentials.co/products/high-rider-leather-girth" data-read="2026-12-23">
-          <h3 class="sc-name">شداد جلد طبيعي</h3>
-          <p class="sc-price"><span class="num">6,900</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B4%D8%AF%D8%A7%D8%AF%20%D8%AC%D9%84%D8%AF%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/high-rider-leather-girth" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="equessentials.co" data-source="https://equessentials.co/products/aluminum-stirrups" data-read="2026-12-23">
-          <h3 class="sc-name">ركاب ألومنيوم</h3>
-          <p class="sc-price"><span class="num">3,500</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B1%D9%83%D8%A7%D8%A8%20%D8%A3%D9%84%D9%88%D9%85%D9%86%D9%8A%D9%88%D9%85%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/aluminum-stirrups" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/371382-164160-horse-riding-leadrope-for-horse-and-pony-work-black.html" data-read="2026-12-23">
-          <h3 class="sc-name">حبل قيادة للعمل</h3>
-          <p class="sc-price"><span class="num">999</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%AD%D8%A8%D9%84%20%D9%82%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%84%D9%84%D8%B9%D9%85%D9%84%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/371382-164160-horse-riding-leadrope-for-horse-and-pony-work-black.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="kheelmasr.online" data-source="https://kheelmasr.online/product/black-winter-waterproof-blanket-%d8%ac%d9%84%d8%a7%d9%84-%d8%b4%d8%aa%d9%88%d9%8a-%d8%a7%d8%b3%d9%88%d8%af/" data-read="2026-12-23">
-          <h3 class="sc-name">بطانية شتوي ضد الماء</h3>
-          <p class="sc-price"><span class="num">1,450</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%A8%D8%B7%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B4%D8%AA%D9%88%D9%8A%20%D8%B6%D8%AF%20%D8%A7%D9%84%D9%85%D8%A7%D8%A1%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://kheelmasr.online/product/black-winter-waterproof-blanket-%d8%ac%d9%84%d8%a7%d9%84-%d8%b4%d8%aa%d9%88%d9%8a-%d8%a7%d8%b3%d9%88%d8%af/" target="_blank" rel="noopener nofollow">المصدر: kheelmasr.online</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="equessentials.co" data-source="https://equessentials.co/products/syriana-front-boots" data-read="2026-12-23">
-          <h3 class="sc-name">واقيات أرجل أمامية Syriana</h3>
-          <p class="sc-price"><span class="num">2,200</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%88%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A3%D8%B1%D8%AC%D9%84%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20Syriana%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/syriana-front-boots" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="tack" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/347322-123721-horse-saddle-cloth-100-navy.html" data-read="2026-12-23">
-          <h3 class="sc-name">فوطه سرج 100</h3>
-          <p class="sc-price"><span class="num">1,599</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%81%D9%88%D8%B7%D9%87%20%D8%B3%D8%B1%D8%AC%20100%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/347322-123721-horse-saddle-cloth-100-navy.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/300621-153349-adult-and-kids-horse-riding-helmet-500-black.html" data-read="2026-12-23">
-          <h3 class="sc-name">خوذة ركوب 500</h3>
-          <p class="sc-price"><span class="num">3,299</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%AE%D9%88%D8%B0%D8%A9%20%D8%B1%D9%83%D9%88%D8%A8%20500%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/300621-153349-adult-and-kids-horse-riding-helmet-500-black.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/353907-143238-men-s-horse-riding-jodhpurs-100-black.html" data-read="2026-12-23">
-          <h3 class="sc-name">بنطلون جودبورز رجالي 100</h3>
-          <p class="sc-price"><span class="num">2,699</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86%20%D8%AC%D9%88%D8%AF%D8%A8%D9%88%D8%B1%D8%B2%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%20100%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/353907-143238-men-s-horse-riding-jodhpurs-100-black.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/306199-22396-adult-horse-riding-jodhpur-boots-100-black.html" data-read="2026-12-23">
-          <h3 class="sc-name">جزمة جودبور 100</h3>
-          <p class="sc-price"><span class="num">1,799</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%AC%D8%B2%D9%85%D8%A9%20%D8%AC%D9%88%D8%AF%D8%A8%D9%88%D8%B1%20100%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/306199-22396-adult-horse-riding-jodhpur-boots-100-black.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/348056-125089-adult-horse-riding-gloves-100-black.html" data-read="2026-12-23">
-          <h3 class="sc-name">جوانتي ركوب 100</h3>
-          <p class="sc-price"><span class="num">549</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%AC%D9%88%D8%A7%D9%86%D8%AA%D9%8A%20%D8%B1%D9%83%D9%88%D8%A8%20100%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/348056-125089-adult-horse-riding-gloves-100-black.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="equessentials.co" data-source="https://equessentials.co/products/safety-vest" data-read="2026-12-23">
-          <h3 class="sc-name">فيست أمان (واقي جسم)</h3>
-          <p class="sc-price"><span class="num">6,500</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%81%D9%8A%D8%B3%D8%AA%20%D8%A3%D9%85%D8%A7%D9%86%20%28%D9%88%D8%A7%D9%82%D9%8A%20%D8%AC%D8%B3%D9%85%29%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/safety-vest" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="rider" data-store="Decathlon Egypt" data-source="https://www.decathlon.eg/en/p/124627-157542-140-uni-horse-riding-58-cm-crop-black-grey.html" data-read="2026-12-23">
-          <h3 class="sc-name">كرباج 58 سم</h3>
-          <p class="sc-price"><span class="num">749</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%83%D8%B1%D8%A8%D8%A7%D8%AC%2058%20%D8%B3%D9%85%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://www.decathlon.eg/en/p/124627-157542-140-uni-horse-riding-58-cm-crop-black-grey.html" target="_blank" rel="noopener nofollow">المصدر: Decathlon Egypt</a>
-        </article>
-        <article class="store-card" data-group="care" data-store="equessentials.co" data-source="https://equessentials.co/products/body-brush" data-read="2026-12-23">
-          <h3 class="sc-name">فرشاة جسم</h3>
-          <p class="sc-price"><span class="num">850</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%81%D8%B1%D8%B4%D8%A7%D8%A9%20%D8%AC%D8%B3%D9%85%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/body-brush" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="care" data-store="equessentials.co" data-source="https://equessentials.co/products/hr-rubber-curry-comb" data-read="2026-12-23">
-          <h3 class="sc-name">مكشطة مطاطية</h3>
-          <p class="sc-price"><span class="num">400</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%85%D9%83%D8%B4%D8%B7%D8%A9%20%D9%85%D8%B7%D8%A7%D8%B7%D9%8A%D8%A9%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/hr-rubber-curry-comb" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="care" data-store="equessentials.co" data-source="https://equessentials.co/products/hoof-pick-with-brush" data-read="2026-12-23">
-          <h3 class="sc-name">مكشطة حوافر بفرشاة</h3>
-          <p class="sc-price"><span class="num">300</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D9%85%D9%83%D8%B4%D8%B7%D8%A9%20%D8%AD%D9%88%D8%A7%D9%81%D8%B1%20%D8%A8%D9%81%D8%B1%D8%B4%D8%A7%D8%A9%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/hoof-pick-with-brush" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="care" data-store="kheelmasr.online" data-source="https://kheelmasr.online/product/rona-horse-shampoo-premium-%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d8%ae%d9%8a%d9%84-%d8%b9%d8%a7%d9%84%d9%8a-%d8%a7%d9%84%d8%ac%d9%88%d8%af%d9%87/" data-read="2026-12-23">
-          <h3 class="sc-name">شامبو خيل طبي Rona</h3>
-          <p class="sc-price"><span class="num">850</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B4%D8%A7%D9%85%D8%A8%D9%88%20%D8%AE%D9%8A%D9%84%20%D8%B7%D8%A8%D9%8A%20Rona%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://kheelmasr.online/product/rona-horse-shampoo-premium-%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d8%ae%d9%8a%d9%84-%d8%b9%d8%a7%d9%84%d9%8a-%d8%a7%d9%84%d8%ac%d9%88%d8%af%d9%87/" target="_blank" rel="noopener nofollow">المصدر: kheelmasr.online</a>
-        </article>
-        <article class="store-card" data-group="care" data-store="equessentials.co" data-source="https://equessentials.co/products/shifaa-horse-spray" data-read="2026-12-23">
-          <h3 class="sc-name">سبراي شفاء للجلد</h3>
-          <p class="sc-price"><span class="num">500</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%20%D8%B4%D9%81%D8%A7%D8%A1%20%D9%84%D9%84%D8%AC%D9%84%D8%AF%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/shifaa-horse-spray" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="feed" data-store="procavalli.com" data-source="https://procavalli.com/products/jowadel-hippo-hay-20-kg" data-read="2026-12-23">
-          <h3 class="sc-name">دريس Hippo Hay 20 كجم</h3>
-          <p class="sc-price"><span class="num">1,230</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%AF%D8%B1%D9%8A%D8%B3%20Hippo%20Hay%2020%20%D9%83%D8%AC%D9%85%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://procavalli.com/products/jowadel-hippo-hay-20-kg" target="_blank" rel="noopener nofollow">المصدر: procavalli.com</a>
-        </article>
-        <article class="store-card" data-group="feed" data-store="equessentials.co" data-source="https://equessentials.co/products/uni-ultra-oil-1-l" data-read="2026-12-23">
-          <h3 class="sc-name">زيت Uni-Ultra 1 لتر</h3>
-          <p class="sc-price"><span class="num">1,300</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%B2%D9%8A%D8%AA%20Uni-Ultra%201%20%D9%84%D8%AA%D8%B1%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/uni-ultra-oil-1-l" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-        <article class="store-card" data-group="feed" data-store="equessentials.co" data-source="https://equessentials.co/products/electrolyte-gold" data-read="2026-12-23">
-          <h3 class="sc-name">إلكتروليت جولد (مكمل أملاح)</h3>
-          <p class="sc-price"><span class="num">4,700</span><span class="cur">ج.م</span></p>
-          <a class="sc-order" href="https://wa.me/201558401661?text=%D8%A3%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%C2%AB%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%84%D9%8A%D8%AA%20%D8%AC%D9%88%D9%84%D8%AF%20%28%D9%85%D9%83%D9%85%D9%84%20%D8%A3%D9%85%D9%84%D8%A7%D8%AD%29%C2%BB%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B1%D9%85%D8%A7%D8%AD." target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="sc-src" href="https://equessentials.co/products/electrolyte-gold" target="_blank" rel="noopener nofollow">المصدر: equessentials.co</a>
-        </article>
-      </div>
-      <p class="store-empty" id="storeEmpty" hidden>مفيش منتجات في القسم ده.</p>
-    </div>
-  </section>
-
 
   <!-- ============ MARQUEE ============ -->
   <div class="marquee" aria-hidden="true">
@@ -574,7 +408,7 @@
       </div>
     </div>
     <nav class="foot-nav" aria-label="روابط الفوتر">
-      <a href="#store">المتجر</a>
+      <a href="store.html">المتجر</a>
       <a href="#about">الأكاديمية</a>
       <a href="#programs">البرامج</a>
       <a href="#basics">الأساسيات الست</a>
@@ -622,11 +456,11 @@
   </div>
 </div>
 
-<script src="assets/main.js?v=ramah-v10" defer></script>
+<script src="assets/main.js?v=ramah-v11" defer></script>
 
   <nav class="mobilebar" aria-label="تنقل سريع">
     <a href="#hero">الرئيسية</a>
-    <a href="#store">المتجر</a>
+    <a href="store.html">المتجر</a>
     <a href="#gallery">المعرض</a>
     <a href="#booking">احجز</a>
   </nav>
