@@ -245,3 +245,93 @@ if ("serviceWorker" in navigator) {
     );
   });
 }
+
+/* ---------- store filter ---------- */
+const storeChips = $$(".sf-chip");
+if (storeChips.length) {
+  const storeCards = $$(".store-card");
+  const storeEmpty = $("#storeEmpty");
+  storeChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      storeChips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const f = chip.dataset.filter;
+      let shown = 0;
+      storeCards.forEach((card) => {
+        const ok = f === "all" || card.dataset.group === f;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (storeEmpty) storeEmpty.hidden = shown > 0;
+    });
+  });
+}
+
+/* ---------- header search ---------- */
+const searchBtn = $("#searchBtn");
+const searchForm = $("#headSearch");
+const searchInput = $("#headSearchInput");
+if (searchBtn && searchForm && searchInput) {
+  const sCards = $$(".store-card");
+  const sChips = Array.from($$(".sf-chip"));
+  const sEmpty = $("#storeEmpty");
+  const allChip = sChips.find((c) => c.dataset.filter === "all");
+  const runSearch = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) { if (allChip) allChip.click(); if (sEmpty) sEmpty.hidden = true; return; }
+    let shown = 0;
+    sCards.forEach((card) => {
+      const ok = card.textContent.toLowerCase().includes(q);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (sEmpty) sEmpty.hidden = shown > 0;
+  };
+  searchBtn.addEventListener("click", () => {
+    const opening = searchForm.hidden;
+    searchForm.hidden = !opening;
+    searchBtn.setAttribute("aria-expanded", String(opening));
+    if (opening) searchInput.focus();
+    else { searchInput.value = ""; runSearch(); }
+  });
+  searchInput.addEventListener("input", runSearch);
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const store = document.getElementById("store");
+    if (store) store.scrollIntoView({ behavior: "smooth", block: "start" });
+    runSearch();
+  });
+}
+
+/* ---------- hero video ---------- */
+const heroVideo = $("#heroVideo");
+const heroPlay = $("#heroPlay");
+if (heroVideo) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = window.matchMedia("(max-width: 720px)").matches;
+  const conn = navigator.connection || {};
+  const light = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || "");
+  const play = () => {
+    if (!heroVideo.getAttribute("src")) heroVideo.setAttribute("src", heroVideo.dataset.src);
+    heroVideo.load();
+    const p = heroVideo.play();
+    if (p && p.catch) p.catch(() => { if (heroPlay) heroPlay.hidden = false; });
+  };
+  heroVideo.addEventListener("playing", () => {
+    heroVideo.classList.add("is-playing");
+    if (heroPlay) heroPlay.hidden = true;
+  });
+  if (reduce || light) {
+    if (heroPlay) heroPlay.hidden = false;
+  } else if (small) {
+    if (heroPlay) heroPlay.hidden = false;
+  } else {
+    play();
+  }
+  if (heroPlay) {
+    heroPlay.addEventListener("click", (e) => { e.preventDefault(); play(); });
+  }
+}
