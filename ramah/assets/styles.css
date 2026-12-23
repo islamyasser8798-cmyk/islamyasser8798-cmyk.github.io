@@ -1083,3 +1083,66 @@ a.cc-value:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
   .hero-slides img{animation:none}
   .hero-slides img:first-child{opacity:1}
 }
+
+
+/* ---------------- Ramah bright visual refinement v16 ---------------- */
+/* Make the four academy photos clearly visible behind the full hero. */
+.hero{background:#173D43}
+.hero-bg{z-index:0;opacity:1}
+.hero-slides{z-index:0}
+.hero-slides img{
+  filter:brightness(.88) saturate(1.08) contrast(1.02);
+  animation-duration:28s;
+}
+.hero-slides img:nth-child(1){animation-delay:0s;opacity:1}
+.hero-slides img:nth-child(2){animation-delay:7s}
+.hero-slides img:nth-child(3){animation-delay:14s}
+.hero-slides img:nth-child(4){animation-delay:21s}
+@keyframes ramahHeroFade{
+  0%{opacity:0;transform:scale(1.035)}
+  4%,23%{opacity:1;transform:scale(1)}
+  28%,100%{opacity:0;transform:scale(1.02)}
+}
+.hero-bg::after{
+  background:linear-gradient(90deg,rgba(8,30,34,.48),rgba(8,30,34,.24) 48%,rgba(8,30,34,.42)),
+             linear-gradient(0deg,rgba(8,30,34,.48),rgba(8,30,34,.08) 58%,rgba(8,30,34,.12));
+}
+.hero-grain{opacity:.10;z-index:2}
+.hero-swoosh{opacity:.65}
+
+/* Brighter, cleaner luxury palette: warm ivory, soft teal and champagne gold. */
+:root{
+  --gold:#C99743;
+  --gold-hi:#E6C47F;
+  --navy:#174650;
+  --navy-2:#205660;
+  --charcoal:#18363B;
+  --ivory:#FFF9ED;
+  --muted:#C3D0CB;
+  --ink:#18363B;
+  --ink-2:#174650;
+  --ink-3:#285C63;
+  --surface:#2C6268;
+  --cream-dim:#E0E9E3;
+  --cream-faint:#C3D0CB;
+  --line:rgba(232,226,207,.34);
+  --line-soft:rgba(232,226,207,.20);
+}
+body{background:#18363B;color:#FFF9ED}
+.header,.site-header{background:rgba(24,54,59,.88)}
+.gallery{background:linear-gradient(145deg,#285C63 0%,#1C444B 100%)}
+.booking{background:linear-gradient(180deg,#285C63 0%,#1C444B 100%)}
+.book-form .field input,.book-form .field select,.book-form .field textarea,
+.field input,.field select,.field textarea{
+  background:rgba(255,249,237,.10);
+  border-color:rgba(230,196,127,.42);
+}
+.book-form .field input:focus,.book-form .field select:focus,
+.book-form .field textarea:focus,.field input:focus,.field select:focus,.field textarea:focus{
+  background:rgba(255,249,237,.16);
+}
+.btn,.hero-btn{box-shadow:0 10px 28px rgba(10,30,32,.18)}
+@media(prefers-reduced-motion:reduce){
+  .hero-slides img{animation:none}
+  .hero-slides img:first-child{opacity:1}
+}
