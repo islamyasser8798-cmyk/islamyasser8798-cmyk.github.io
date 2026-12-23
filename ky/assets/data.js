@@ -19,6 +19,17 @@ const M = (f) => '/' + f;
 
 const WORKS = [
   {
+    slug: 'iy-film',
+    group: 'films',
+    title: 'فكرتك تستاهل فيلم.. مش مجرد إعلان',
+    eyebrow: 'فيلم الشركة — إنتاج IY Creative Films',
+    blurb: 'فيلم الشركة نفسها: مشهد سينمائي في مكتب، والحوار بيوصل للسؤال اللي كل عميل بيسأله — «عابر تعمل إعلانات؟» — والرد إن فكرته تستاهل فيلم مش مجرد إعلان.',
+    facts: [['النوع', 'فيلم الشركة'], ['الإنتاج', 'IY Creative Films'], ['المدة', '٣٨ ثانية']],
+    cover: M('iy-film-poster.jpg'),
+    videos: [{ src: M('iy-film.mp4'), poster: M('iy-film-poster.jpg'), label: 'الفيلم — ٣٨ ثانية ١٦:٩' }],
+    images: [['iy-film-poster.jpg', 'اللقطة الواسعة — المكتب'], ['iy-film-shot1.jpg', 'إسلام في المكتب'], ['iy-film-shot2.jpg', 'العميل والفلوس على المكتب'], ['iy-film-shot3.jpg', 'العميل بيضحك'], ['iy-film-shot4.jpg', 'العميل وإسلام في المكتب']]
+  },
+  {
     slug: 'aliqaa',
     title: 'حملة اللقاء لاونج — قهوة ومشروبات',
     eyebrow: 'إعلانات براندات — براند قهوة سعودي',

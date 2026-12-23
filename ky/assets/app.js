@@ -296,7 +296,7 @@ function homePage() {
   /* كارت موقع SASCOFFE على الرئيسية كمان (نفس كارت صفحة الأعمال) */
   const homeSites = ((S.data && S.data.sites) || []).map(siteCase).join('');
 
-  const hero = works.find((w) => w.slug === 'sascoffe-ad') || works[0];
+  const hero = works.find((w) => w.slug === 'iy-film') || works[0];
 
   return `
     <div class="hero">
@@ -373,11 +373,13 @@ function workCard(w) {
     </article>`;
 }
 
-/* ترتيب الأعمال: إعلانات البراندات الأول وبعدها الأفلام القصيرة */
+/* ترتيب الأعمال: فيلم الشركة الأول، وبعده إعلانات البراندات، وبعدها الأفلام القصيرة */
 function orderedWorks() {
   const ads = S.data.works.filter((w) => kyGroupOf(w) === 'ads');
   const films = S.data.works.filter((w) => kyGroupOf(w) !== 'ads');
-  return ads.concat(films);
+  const rest = ads.concat(films).filter((w) => w.slug !== 'iy-film');
+  const pin = S.data.works.find((w) => w.slug === 'iy-film');
+  return pin ? [pin].concat(rest) : rest;
 }
 
 /* حالة موقع: موبايل بيفتح الموقع نفسه + زر طلب موقع جنبه */
