@@ -23,7 +23,7 @@ const WORKS = [
     group: 'ads',
     title: 'XOTIC XMAS — إعلان Exotic Events',
     eyebrow: 'إعلانات براندات — شريك جديد لعائلة IY',
-    blurb: 'إعلان حفلة XOTIC XMAS من Exotic Events: بابا نويل بنظارة سودا، DJ وسترات لايت ورقص، وكارت نهاية بتفاصيل الليلة — ٢٤ ديسمبر في Nile Point، كورنيش النيل المعادي.',
+    blurb: 'إعلان حفلة XOTIC XMAS من Exotic Events: بابا نويل بنظارة سودا، DJ وسترات لايت ورقص، وكارت نهاية بتفاصيل الليلة — Nile Point، كورنيش النيل المعادي.',
     facts: [['البراند', 'EXOTIC EVENTS'], ['الشغل', 'إعلان ٩:١٦'], ['المدة', '٢٨ ثانية'], ['الحالة', 'شريك جديد لعائلة IY']],
     cover: M('xotic-xmas-cover.jpg'),
     videos: [{ src: M('xotic-xmas.mp4'), poster: M('xotic-xmas-poster.jpg'), label: 'الإعلان — ٢٨ ثانية ٩:١٦' }],
