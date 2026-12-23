@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Islam Yasser Creative Films">
 <meta property="og:title" content="Islam Yasser Creative Films — استوديو إعلانات وأفلام قصيرة">
 <meta property="og:description" content="إعلانات وأفلام قصيرة بالذكاء الاصطناعي: بناخد البريف ونسلّم فيلم جاهز للنشر.">
-<meta property="og:image" content="https://islamyasser8798-cmyk.github.io/showreel-poster.jpg">
+<meta property="og:image" content="https://islamyasser8798-cmyk.github.io/iy-film-poster.jpg">
 <meta property="og:url" content="https://islamyasser8798-cmyk.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,14 +42,21 @@ header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(10,10,13,.
 @media(max-width:640px){.nav .links{display:none}}
 @media(max-width:420px){.nav .app-mini{padding:6px 10px;font-size:.78rem}}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,13,.97) 0%,rgba(10,10,13,.55) 45%,rgba(10,10,13,.35) 100%)}
-.hero .content{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:120px 20px 70px}
-.hero .kicker{color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:10px}
-.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;line-height:1.15;margin-bottom:14px}
-.hero p.sub{color:var(--muted);font-size:clamp(1rem,2.4vw,1.25rem);max-width:620px;margin-bottom:30px}
+/* hero — فيلم الشركة أول حاجة في الصفحة */
+.iy-hero{position:relative;padding:0;background:#000}
+.iy-stage{position:relative;overflow:hidden;background:#000}
+.iy-stage video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;filter:saturate(1.05);background:#000}
+.iy-stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(10,10,13,.6) 0%,rgba(10,10,13,.06) 18%,rgba(10,10,13,0) 62%,rgba(10,10,13,.9) 100%)}
+.iy-stage .sound-btn{bottom:16px;inset-inline-start:18px;inset-inline-end:auto}
+.iy-tag{position:absolute;top:78px;inset-inline-end:18px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(10,10,13,.74);border:1px solid rgba(216,180,90,.45);color:var(--text);font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.iy-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(216,180,90,.16)}
+.iy-copy{position:relative;z-index:2;padding:26px 0 4px}
+.iy-copy .kicker{color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:10px;font-size:.95rem}
+.iy-copy h1{font-size:clamp(1.9rem,5.2vw,3.3rem);font-weight:900;line-height:1.2;margin-bottom:12px}
+.iy-copy p.sub{color:var(--muted);font-size:clamp(.98rem,2.3vw,1.15rem);max-width:640px;margin-bottom:26px}
+@media(max-width:640px){.iy-tag{top:70px;font-size:.74rem;padding:6px 11px;gap:6px}.iy-copy{padding:20px 0 0}
+  .iy-stage .sound-btn{position:static;bottom:auto;inset-inline-start:auto;margin:10px 16px 10px;padding:8px 14px;font-size:.8rem}}
+@media(max-width:640px){.iy-stage{text-align:start}}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:14px 30px;font-size:1.05rem;transition:transform .15s,background .2s;cursor:pointer;border:none;font-family:inherit}
 .btn:active{transform:scale(.97)}
@@ -230,15 +237,23 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
   </nav>
 </header>
 
-<section class="hero" id="top">
-  <video autoplay muted loop playsinline preload="auto" poster="showreel-poster.jpg" id="heroVideo">
-    <source src="showreel.mp4" type="video/mp4">
-  </video>
-  <div class="shade"></div>
-  <div class="content">
-    <div class="kicker">استوديو إعلانات وأفلام قصيرة</div>
-    <h1>Islam Yasser Creative Films</h1>
-    <p class="sub">استوديو مصري بيعمل إعلانات وأفلام قصيرة بالذكاء الاصطناعي. بناخد البريف منك، ونرجّعلك فيلم جاهز للنشر: فكرة، سكربت، تنفيذ، مونتاج وصوت.</p>
+<section class="iy-hero" id="top">
+  <div class="iy-stage">
+    <video autoplay muted loop playsinline preload="auto" poster="iy-film-poster.jpg" id="heroVideo">
+      <source src="iy-film.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="iy-tag"><span class="dot"></span> فيلم الشركة — IY Creative Films · ٠:٣٨</div>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الفيلم">
+      <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.06A4.5 4.5 0 0016.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <span>شغّل الصوت</span>
+    </button>
+  </div>
+  <div class="iy-copy">
+    <div class="wrap">
+      <div class="kicker">Islam Yasser Creative Films — استوديو إعلانات وأفلام قصيرة</div>
+      <h1>فكرتك تستاهل فيلم.. مش مجرد إعلان</h1>
+      <p class="sub">الفيلم اللي فوق ده إنتاجنا إحنا، مش شغل عميل: ٣٨ ثانية من الفكرة للتنفيذ. وبنعمل نفس الشغل للبراندات — إعلانات وأفلام قصيرة بالذكاء الاصطناعي، من البريف لحد نسخة جاهزة للنشر.</p>
     <div class="cta-row">
       <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -246,12 +261,8 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
       </a>
       <a class="btn btn-ghost" href="#works">شاهد الأعمال</a>
     </div>
+    </div>
   </div>
-  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الشوريل">
-    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.06A4.5 4.5 0 0016.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-    <span>شغّل الصوت</span>
-  </button>
-  <div class="scroll-hint">لفّ لتحت</div>
 </section>
 
 <section id="works">
@@ -359,6 +370,14 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 <script>
 const WA = "https://wa.me/201002114412";
 const WORKS = [
+  {
+    group:"film", slug:"iy-film", title:"فكرتك تستاهل فيلم.. مش مجرد إعلان", eyebrow:"فيلم الشركة — إنتاج IY Creative Films",
+    blurb:"فيلم الشركة نفسها: مشهد سينمائي في مكتب، والحوار بيوصل للسؤال اللي كل عميل بيسأله — «عابر تعمل إعلانات؟» — والرد إن فكرته تستاهل فيلم مش مجرد إعلان. ده شغلنا إحنا، مش شغل عميل.",
+    facts:[["النوع", "فيلم الشركة"], ["الإنتاج", "IY Creative Films"], ["المدة", "٣٨ ثانية"]],
+    cover:"iy-film-poster.jpg",
+    videos:[{"src": "iy-film.mp4", "poster": "iy-film-poster.jpg", "label": "الفيلم — ٣٨ ثانية ١٦:٩"}],
+    images:[["iy-film-poster.jpg", "اللقطة الواسعة — المكتب"], ["iy-film-shot1.jpg", "إسلام في المكتب"], ["iy-film-shot2.jpg", "العميل والفلوس على المكتب"], ["iy-film-shot3.jpg", "العميل بيضحك"], ["iy-film-shot4.jpg", "العميل وإسلام في المكتب"]]
+  },
   {
     group:"brand", slug:"ramah", title:"أكاديمية رماح للفروسية", eyebrow:"فيلم براند — تعليق صوتي سوداني",
     blurb:"فيلم براند للأكاديمية: الحلبة، والمدرب مع المتدربين الصغار، وقيم التدريب — القيادة والصبر والالتزام — وسطر إن معانا مدربات للسيدات، بتعليق صوتي سوداني. بيقفل على لوجو الأكاديمية و«تواصل معنا» و«٨ حصص في الشهر — الخميس والجمعة».",
