@@ -1000,3 +1000,46 @@ a.cc-value:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .site-foot .foot-credit{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;margin:0 auto}
 .site-foot .credit-link{display:inline-flex;align-items:center;justify-content:center;gap:9px}
 @media(max-width:720px){.site-foot .foot-inner{gap:20px}.site-foot .foot-nav{gap:13px 20px}.site-foot .foot-contact{max-width:34rem}}
+
+
+/* RAMAH polish update · v14 */
+.section-head{
+  width:min(100%,820px);
+  margin-inline:auto;
+  text-align:center;
+}
+.section-head .section-sub{margin-inline:auto}
+.section-head .chapter{display:flex;justify-content:center;align-items:center;gap:10px}
+.hero-copy{align-items:center;text-align:center}
+.hero-actions{justify-content:center;flex-wrap:wrap}
+.hero-description{max-width:48ch}
+.hero-kicker{justify-content:center}
+.hero-footnote{text-align:center}
+.hero-btn,.hero-secondary,.btn,.btn-ghost{
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+}
+.hero-btn:focus-visible,.hero-secondary:focus-visible,.btn:focus-visible,
+.nav a:focus-visible,.store-card-actions a:focus-visible{
+  outline:2px solid var(--gold-hi);
+  outline-offset:4px;
+}
+.store-filter .sf-chip{
+  min-height:42px;
+  padding:9px 18px;
+  font-weight:700;
+  box-shadow:0 5px 16px rgba(0,0,0,.12);
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.store-filter .sf-chip:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.2)}
+.store-filter .sf-chip.is-active{box-shadow:0 8px 22px rgba(218,165,75,.22)}
+.store-card-actions a{
+  min-height:42px;
+  transition:transform .2s ease,filter .2s ease,background .2s ease;
+}
+.store-card-actions a:hover{transform:translateY(-2px);filter:brightness(1.07)}
+@media(max-width:700px){
+  .hero-copy{align-items:center;text-align:center}
+  .hero-actions{width:100%;align-items:center}
+  .hero-btn{justify-content:center}
+  .section-head{padding-inline:8px}
+}
