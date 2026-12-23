@@ -870,3 +870,121 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .hero-poster,.hero-video{object-fit:contain!important;object-position:center!important;background:#050b0d;}
 @media(max-width:1080px){.hero-media{aspect-ratio:16/9!important;height:auto!important;min-height:0!important;}}
 @media(max-width:720px){.hero-media{aspect-ratio:16/9!important;min-height:0!important;}}
+
+
+/* =========================================================
+   RAMAH CONTACT + BOOKING UI — premium mobile refresh
+   ========================================================= */
+.col-side{display:grid;gap:18px;align-content:start}
+.contact-card,
+.contact-card.solid{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  min-height:0;padding:clamp(22px,3.2vw,34px);
+  color:var(--ivory);
+  background:linear-gradient(145deg,rgba(15,48,54,.98),rgba(7,27,32,.98));
+  border:1px solid rgba(201,161,90,.32);
+  border-radius:20px;
+  box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.contact-card:before{
+  content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,#E8D2A3,#B88B43 70%,transparent);
+}
+.contact-card:after{
+  content:"";position:absolute;z-index:-1;width:170px;height:170px;
+  inset-inline-end:-75px;top:-90px;border-radius:50%;
+  border:1px solid rgba(201,161,90,.13);
+  box-shadow:0 0 0 18px rgba(201,161,90,.025),0 0 0 38px rgba(201,161,90,.018);
+}
+.contact-card:hover{
+  transform:translateY(-4px);border-color:rgba(232,210,163,.62);
+  box-shadow:0 24px 48px rgba(0,0,0,.3),0 0 26px rgba(201,161,90,.07);
+}
+.cc-label{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-hi);font-size:.86rem;font-weight:650;letter-spacing:.01em;
+}
+.cc-label:before{
+  content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 5px rgba(201,161,90,.12);
+}
+.cc-value{
+  display:block;width:100%;margin-top:5px;
+  color:#F7F2E7;font-size:clamp(1.12rem,2vw,1.55rem);
+  line-height:1.75;font-weight:650;overflow-wrap:anywhere;
+}
+a.cc-value{
+  direction:ltr;unicode-bidi:isolate;text-align:right;
+  color:var(--gold-hi);text-decoration:none;
+  font-variant-numeric:tabular-nums;letter-spacing:.025em;
+}
+a.cc-value:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.cc-note{color:#BFC8C1;font-size:.92rem}
+.cc-map{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;margin-top:12px;padding:10px 17px;
+  border:1px solid rgba(232,210,163,.42);border-radius:999px;
+  color:#F3DEB4!important;background:rgba(201,161,90,.09);
+  font-size:.82rem;font-weight:700;text-decoration:none;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+}
+.cc-map:before{content:"↗";font-size:1rem}
+.cc-map:hover{background:var(--gold);border-color:var(--gold);color:#071114!important;transform:translateY(-2px)}
+.contact-card.solid .cc-label,
+.contact-card.solid .cc-value,
+.contact-card.solid .cc-note{color:inherit}
+.contact-card.solid .cc-value{color:#F7F2E7}
+.contact-card.solid .cc-label{color:var(--gold-hi)}
+.contact-card.solid .cc-map{color:#F3DEB4!important}
+.contact-card .cc-chip{display:none}
+.side-note{
+  margin:2px 4px 0;padding:14px 17px;
+  border-inline-start:2px solid var(--gold);
+  border-radius:0 10px 10px 0;background:rgba(201,161,90,.055);
+  color:#B8C2BC;font-size:.84rem;line-height:1.9;
+}
+.book-form,.book-result{
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(10,37,43,.96),rgba(5,22,27,.98))!important;
+  border:1px solid rgba(201,161,90,.27)!important;
+  box-shadow:0 22px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.field input,.field select,.field textarea{
+  border-radius:12px!important;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--gold-hi)!important;box-shadow:0 0 0 4px rgba(201,161,90,.11);
+}
+.book-form button,.book-result .btn,.btn,.hero-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:12px 22px;border-radius:999px!important;
+  border:1px solid rgba(232,210,163,.65)!important;
+  background:linear-gradient(135deg,#E8D2A3 0%,#C9A15A 58%,#B88B43 100%)!important;
+  color:#10191A!important;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 8px 22px rgba(201,161,90,.16),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.book-form button:hover,.book-result .btn:hover,.btn:hover,.hero-btn:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 13px 28px rgba(201,161,90,.24),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.book-result .btn-ghost,.btn-ghost{
+  background:rgba(201,161,90,.07)!important;color:var(--gold-hi)!important;
+  border-color:rgba(201,161,90,.42)!important;box-shadow:none;
+}
+.book-result .btn-ghost:hover,.btn-ghost:hover{background:rgba(201,161,90,.16)!important}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:720px){
+  .col-side{gap:14px}
+  .contact-card,.contact-card.solid{padding:23px 21px;border-radius:17px;gap:8px}
+  .cc-label{font-size:.82rem}
+  .cc-value{font-size:1.18rem;line-height:1.75}
+  .cc-map{min-height:42px;padding:9px 15px}
+  .book-form,.book-result{border-radius:17px!important}
+  .book-form button,.book-result .btn,.btn{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-card,.cc-map,.book-form button,.book-result .btn,.btn{transition:none!important}
+}
