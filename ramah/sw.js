@@ -1,4 +1,4 @@
-const CACHE = 'ramah-v14';
+const CACHE = 'ramah-v15';
 const CORE = [
   './',
   './index.html',
@@ -13,6 +13,10 @@ const CORE = [
   './assets/icon-calendar.svg',
   './assets/icon-users.svg',
   './assets/ramah-film-poster.webp',
+  './assets/gallery/gallery-01.jpg',
+  './assets/gallery/gallery-02.jpg',
+  './assets/gallery/gallery-03.jpg',
+  './assets/gallery/gallery-04.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
