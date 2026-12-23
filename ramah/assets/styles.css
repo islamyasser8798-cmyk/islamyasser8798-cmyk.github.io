@@ -988,3 +988,15 @@ a.cc-value:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 @media(prefers-reduced-motion:reduce){
   .contact-card,.cc-map,.book-form button,.book-result .btn,.btn{transition:none!important}
 }
+
+
+/* Center the complete footer content on mobile and desktop. */
+.site-foot .foot-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.site-foot .foot-brand{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.site-foot .foot-brand>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.site-foot .foot-nav{width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px 24px;text-align:center}
+.site-foot .foot-contact{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;line-height:1.9;margin:0 auto}
+.site-foot .foot-contact .dot{display:none}
+.site-foot .foot-credit{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;margin:0 auto}
+.site-foot .credit-link{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+@media(max-width:720px){.site-foot .foot-inner{gap:20px}.site-foot .foot-nav{gap:13px 20px}.site-foot .foot-contact{max-width:34rem}}
