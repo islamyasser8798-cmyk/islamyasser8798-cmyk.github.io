@@ -202,6 +202,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 /* video sizing fixes */
 .pp .player video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:74vh;display:block;background:#000}
 .modal video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:70vh;background:#000}
+.modal video.vertical{width:auto;max-width:min(100%,420px);aspect-ratio:9/16;margin:0 auto}
 @media(max-width:560px){.nav .brand{font-size:.92rem;gap:8px}.nav .brand .cf{display:none}.nav .wa-mini{padding:7px 13px;font-size:.82rem}}
 
 /* مجموعات الأعمال: برندات / أفلام */
@@ -371,6 +372,15 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 const WA = "https://wa.me/201002114412";
 const WORKS = [
   {
+    group:"brand", slug:"xotic-xmas", title:"XOTIC XMAS — إعلان Exotic Events", eyebrow:"إعلانات براندات — شريك جديد لعائلة IY",
+    blurb:"إعلان حفلة XOTIC XMAS من Exotic Events: بابا نويل بنظارة سودا بينزل على الحفلة، DJ وسترات لايت ورقص، والكارت الأخير بيحمل تفاصيل الليلة — ٢٤ ديسمبر في Nile Point على كورنيش النيل بالمعادي، من ١٠ مساءً لآخر الليل، والدخول للأزواج والمجموعات المختلطة بس.",
+    facts:[["البراند", "EXOTIC EVENTS"], ["الشغل", "إعلان ٩:١٦"], ["المدة", "٢٨ ثانية"], ["الحالة", "شريك جديد لعائلة IY"]],
+    vertical:true,
+    cover:"xotic-xmas-cover.jpg",
+    videos:[{"src": "xotic-xmas.mp4", "poster": "xotic-xmas-poster.jpg", "label": "الإعلان — ٢٨ ثانية ٩:١٦"}],
+    images:[["xotic-xmas-poster.jpg", "بابا نويل بنظارة سودا — كادر الإعلان"], ["xotic-xmas-shot1.jpg", "بابا نويل بيمشي في الحفلة"], ["xotic-xmas-shot2.jpg", "الـDJ على المسرح"], ["xotic-xmas-shot3.jpg", "بابا نويل بيرقص وسط الناس"]]
+  },
+  {
     group:"film", slug:"iy-film", title:"فكرتك تستاهل فيلم.. مش مجرد إعلان", eyebrow:"فيلم الشركة — إنتاج IY Creative Films",
     blurb:"فيلم الشركة نفسها: مشهد سينمائي في مكتب، والحوار بيوصل للسؤال اللي كل عميل بيسأله — «عابر تعمل إعلانات؟» — والرد إن فكرته تستاهل فيلم مش مجرد إعلان. ده شغلنا إحنا، مش شغل عميل.",
     facts:[["النوع", "فيلم الشركة"], ["الإنتاج", "IY Creative Films"], ["المدة", "٣٨ ثانية"]],
@@ -533,6 +543,7 @@ function openModal(w){
   if(w.videos.length){
     const v=document.createElement('video');
     v.controls=true; v.playsInline=true; v.preload='metadata';
+    if(w.vertical) v.className='vertical';
     v.poster=w.videos[0].poster; v.src=w.videos[0].src;
     vw.appendChild(v);
     if(w.videos.length>1){
