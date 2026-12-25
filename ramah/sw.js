@@ -1,9 +1,11 @@
-const CACHE = 'ramah-v18';
+const CACHE = 'ramah-v19';
 const CORE = [
   './',
   './index.html',
   './assets/styles.css',
   './assets/main.js',
+  './assets/live.js',
+  './assets/store.js',
   './manifest.webmanifest',
   './assets/ramah-emblem.webp',
   './assets/hero-jump.webp',
