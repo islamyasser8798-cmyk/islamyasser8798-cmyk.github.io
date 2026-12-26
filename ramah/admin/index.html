@@ -148,6 +148,14 @@ input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
 
 .pthumb{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#0B3B46,#05272F);color:#DAA54B;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto;border:1px solid rgba(218,165,75,.35)}
 
+/* كارت الإحصائيات */
+.stats-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
+@media(min-width:720px){.stats-card{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.25}
+.stat b.sm{font-size:14px;padding-top:6px}
+.stat span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -193,6 +201,12 @@ input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
   </nav>
 
   <main class="wrap">
+    <section class="stats-card" id="statsCard" hidden>
+      <div class="stat"><b id="statInstalls">—</b><span>التثبيتات</span></div>
+      <div class="stat"><b id="statOpens">—</b><span>فتحات التطبيق</span></div>
+      <div class="stat"><b id="statVisitors">—</b><span>زوار مختلفين</span></div>
+      <div class="stat"><b id="statLastInstall" class="sm">—</b><span>آخر تثبيت</span></div>
+    </section>
     <!-- ===== النصوص ===== -->
     <section class="pane is-active" data-pane="texts">
       <div class="pane-head"><h2>نصوص الموقع</h2><p>أي تعديل هنا يظهر للزوار على طول بعد الحفظ.</p></div>
@@ -327,7 +341,7 @@ const [{ initializeApp }, authMod, fsMod] = await Promise.all([
   import(SDK + 'firebase-firestore.js')
 ]);
 const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, updatePassword } = authMod;
-const { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, writeBatch } = fsMod;
+const { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, writeBatch, getCountFromServer } = fsMod;
 
 const app = initializeApp(cfg);
 const auth = getAuth(app);
@@ -459,8 +473,31 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) { $('#loginView').hidden = false; $('#appView').hidden = true; return; }
   $('#loginView').hidden = true; $('#appView').hidden = false;
   $('#whoami').textContent = user.email || '';
-  await loadAll();
+  await Promise.all([loadAll(), loadStats()]);
 });
+
+/* ---------- إحصائيات التثبيت والاستخدام ---------- */
+function fmtDate(ms) {
+  if (!ms) return 'لسه مفيش';
+  try { return new Date(Number(ms)).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  catch (e) { return '—'; }
+}
+async function loadStats() {
+  try {
+    const [snap, visitors] = await Promise.all([
+      getDoc(doc(db, 'stats', 'totals')).catch(() => null),
+      getCountFromServer(collection(db, 'stats_visitors')).catch(() => null)
+    ]);
+    const d = snap && snap.exists() ? snap.data() : {};
+    $('#statInstalls').textContent = Number(d.installs || 0).toLocaleString('en-US');
+    $('#statOpens').textContent = Number(d.opens || 0).toLocaleString('en-US');
+    $('#statVisitors').textContent = visitors ? Number(visitors.data().count || 0).toLocaleString('en-US') : '0';
+    $('#statLastInstall').textContent = fmtDate(d.lastInstallAt);
+    $('#statsCard').hidden = false;
+  } catch (e) {
+    $('#statsCard').hidden = false;
+  }
+}
 
 /* ---------- قيم البداية من الموقع الحالي ---------- */
 function mergeDeep(base, over) {
