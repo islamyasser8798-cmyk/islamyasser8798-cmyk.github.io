@@ -62,9 +62,10 @@ header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(10,10,13,.
 @media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}}
 .works{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:760px){.works{grid-template-columns:repeat(3,1fr);gap:18px}}
-.work{position:relative;background:linear-gradient(180deg,var(--surface),#101015);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.work{position:relative;background:linear-gradient(180deg,var(--surface),#101015);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .work:hover{transform:translateY(-3px);border-color:rgba(216,180,90,.4)}
-.work-tag{align-self:flex-start;font-size:.7rem;font-weight:900;letter-spacing:1.2px;color:var(--gold);border:1px solid rgba(216,180,90,.45);background:rgba(216,180,90,.08);padding:4px 10px;border-radius:6px}
+.work-img{display:block;width:100%;height:auto;background:#08080a;border-bottom:1px solid var(--line)}
+.work-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .work h3{font-size:1.06rem;font-weight:900;line-height:1.35}
 .work-type{color:var(--muted);font-size:.88rem;margin-bottom:4px}
 .work .open{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(216,180,90,.55);color:var(--gold);font-weight:800;font-size:.92rem;padding:11px 16px;border-radius:12px;transition:background .2s,color .2s}
@@ -126,31 +127,37 @@ footer .iy img{width:34px;height:34px;border-radius:9px;object-fit:cover}
         <p class="sub">مواقع وتطبيقات شغالة فعلًا — افتح أي واحدة منهم في تاب جديد.</p>
         <div class="works">
         <article class="work">
-          <span class="work-tag">SASCOFFE</span>
-          <h3>موقع SASCOFFE</h3>
-          <p class="work-type">كافيه · منيو إلكتروني · متجر بن</p>
-          <a class="open" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer">
-            افتح الموقع
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-          </a>
+          <img class="work-img" src="mockups/sascoffe.webp" alt="موقع SASCOFFE — كافيه · منيو إلكتروني · متجر بن" width="1200" height="780" loading="lazy" decoding="async">
+          <div class="work-body">
+            <h3>موقع SASCOFFE</h3>
+            <p class="work-type">كافيه · منيو إلكتروني · متجر بن</p>
+            <a class="open" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer">
+              افتح الموقع
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+          </div>
         </article>
         <article class="work">
-          <span class="work-tag">RAMAH</span>
-          <h3>موقع أكاديمية رماح للفروسية</h3>
-          <p class="work-type">موقع + متجر مستلزمات</p>
-          <a class="open" href="https://islamyasser8798-cmyk.github.io/ramah/" target="_blank" rel="noreferrer">
-            افتح الموقع
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-          </a>
+          <img class="work-img" src="mockups/ramah.webp" alt="موقع أكاديمية رماح للفروسية — موقع + متجر مستلزمات" width="1200" height="780" loading="lazy" decoding="async">
+          <div class="work-body">
+            <h3>موقع أكاديمية رماح للفروسية</h3>
+            <p class="work-type">موقع + متجر مستلزمات</p>
+            <a class="open" href="https://islamyasser8798-cmyk.github.io/ramah/" target="_blank" rel="noreferrer">
+              افتح الموقع
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+          </div>
         </article>
         <article class="work">
-          <span class="work-tag">DORAK</span>
-          <h3>تطبيق «دورك» للجمعيات</h3>
-          <p class="work-type">ويب آب شغال على الموبايل</p>
-          <a class="open" href="https://islamyasser8798-cmyk.github.io/dorak/" target="_blank" rel="noreferrer">
-            افتح الموقع
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-          </a>
+          <img class="work-img" src="mockups/dorak.webp" alt="تطبيق «دورك» للجمعيات — ويب آب شغال على الموبايل" width="1200" height="780" loading="lazy" decoding="async">
+          <div class="work-body">
+            <h3>تطبيق «دورك» للجمعيات</h3>
+            <p class="work-type">ويب آب شغال على الموبايل</p>
+            <a class="open" href="https://islamyasser8798-cmyk.github.io/dorak/" target="_blank" rel="noreferrer">
+              افتح الموقع
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+          </div>
         </article>
         </div>
       </div>
