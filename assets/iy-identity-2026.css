@@ -78,3 +78,173 @@ footer .foot-links a{color:var(--gold)}
  .iy-copy p.sub{animation:iyRise .85s ease both}
  @keyframes iyRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 }
+
+
+/* =========================================================
+   IY CREATIVE FILMS — AGENCY EDITORIAL DIRECTION
+   Inspired by the confident, minimal presentation of leading
+   Egyptian advertising agencies. Original IY visual language.
+   ========================================================= */
+:root{
+ --bg:#f2f0e9;--surface:#fffefa;--surface2:#e8e5dc;--line:rgba(16,16,16,.15);
+ --gold:#ed4b24;--gold-soft:#ff7048;--text:#11110f;--muted:#68665f;
+ --wa:#ed4b24;--wa-dark:#cf3514;
+}
+html{scroll-padding-top:86px;background:#f2f0e9}
+body{
+ background:#f2f0e9;
+ background-image:radial-gradient(ellipse at 90% 0%,rgba(237,75,36,.055),transparent 28%);
+ color:#11110f;line-height:1.65;
+}
+::selection{background:#ed4b24;color:#fff}
+header{
+ background:rgba(242,240,233,.94);backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(16,16,16,.13);box-shadow:none;
+}
+.nav{max-width:1440px;padding:16px 34px;gap:28px}
+.nav .brand{color:#111;font-size:1.12rem;letter-spacing:-.3px}
+.nav .brand img{border:1px solid rgba(0,0,0,.12);box-shadow:none;border-radius:0;width:36px;height:36px}
+.nav .links{color:#35332e;gap:28px;font-size:.86rem;font-weight:800}
+.nav .links a:hover{color:#ed4b24}
+.nav .wa-mini,.nav .app-mini{
+ border-radius:2px;background:#111;color:#fff;border:1px solid #111;
+ box-shadow:none;padding:10px 18px;font-size:.82rem;letter-spacing:.2px;
+}
+.nav .wa-mini:hover,.nav .app-mini:hover{background:#ed4b24;border-color:#ed4b24;color:#fff}
+.nav .pk-nav{color:#ed4b24!important}
+.iy-hero{padding:0;background:#111}
+.iy-stage{
+ max-width:100%!important;width:100%;border:0!important;border-radius:0!important;
+ box-shadow:none!important;background:#080808;
+}
+.iy-stage video{width:100%;aspect-ratio:16/8.2;object-fit:cover;max-height:78vh}
+.iy-stage .shade{background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 42%)}
+.iy-stage:after{content:"INDEPENDENT CREATIVE STUDIO  /  CAIRO";right:34px;bottom:28px;color:rgba(255,255,255,.82);font:800 10px/1.2 Arial,sans-serif;letter-spacing:2.8px}
+.iy-tag{top:auto;bottom:25px;right:auto;left:34px;border:0;border-radius:0;background:#ed4b24;color:#fff;padding:9px 15px;font-size:.72rem;letter-spacing:1px}
+.iy-tag .dot{background:#fff;box-shadow:none}
+.iy-copy{
+ background:#f2f0e9;color:#111;padding:72px max(28px,calc((100vw - 1280px)/2)) 74px;
+}
+.iy-copy .kicker,.sec-label{color:#ed4b24;font-size:.78rem;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+.iy-copy h1{
+ max-width:1100px;font-size:clamp(3rem,8vw,7.5rem);line-height:.98;
+ letter-spacing:-4px;font-weight:900;text-transform:uppercase;
+}
+.iy-copy h1:after{width:112px;height:8px;border-radius:0;margin-top:30px;background:#ed4b24}
+.iy-copy p.sub{color:#5e5b54;max-width:670px;font-size:clamp(1rem,1.6vw,1.25rem);margin-top:20px}
+.cta-row{gap:10px}
+.btn,.sec-link,.site-card .btn-site{
+ border-radius:2px;padding:15px 24px;font-size:.84rem;font-weight:900;
+ text-transform:uppercase;letter-spacing:.45px;box-shadow:none;
+}
+.btn-gold,.sec-link{background:#ed4b24;border:1px solid #ed4b24;color:white}
+.btn-gold:hover,.sec-link:hover{background:#111;border-color:#111;color:#fff}
+.btn-wa{background:#111;color:#fff}
+.btn-wa:hover{background:#ed4b24;color:#fff}
+.btn-ghost{background:transparent;color:#111;border:1px solid rgba(0,0,0,.35)}
+.btn-ghost:hover{background:#111;color:#fff}
+section{padding:112px 0}
+section:nth-of-type(even){background:#e9e6dd}
+.sec-title{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.04;letter-spacing:-2px;font-weight:900;text-transform:uppercase}
+.sec-sub{color:#6a675f;font-size:1rem;max-width:620px}
+.group-head{
+ color:#111;border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:16px;
+ margin:52px 0 24px;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.8px;
+}
+.group-head span,.group-head .count{color:#ed4b24}
+.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card,.svc,.pp .fact{
+ background:#fffefa;border:1px solid rgba(0,0,0,.12);border-radius:0;
+ box-shadow:none;
+}
+.card{transition:transform .25s,border-color .25s}
+.card:hover,.svc:hover{transform:translateY(-4px);border-color:#ed4b24;box-shadow:0 15px 35px rgba(0,0,0,.08)}
+.card .cover{aspect-ratio:16/10;background:#111}
+.card .cover img{transition:transform .55s;filter:saturate(.9)}
+.card:hover .cover img{transform:scale(1.035)}
+.card .cover:after{display:none}
+.card .num{top:14px;right:14px;width:auto;height:auto;padding:5px 9px;border-radius:0;background:#ed4b24;color:#fff;border:0;font-size:.78rem}
+.card .playbadge{border-radius:0;background:#111;border:0;font-size:.7rem}
+.card .body{padding:22px 22px 24px}
+.card .eyebrow,.svc .tag,.modal .eyebrow{color:#ed4b24;font-size:.72rem;font-weight:900;letter-spacing:1px}
+.card h3,.svc h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.5px;color:#111}
+.card .blurb,.svc p{color:#6b685f}
+.chip{border-radius:0;background:#f0eee8;border:1px solid #e0ddd4;color:#69665f}
+.chip b{color:#111}
+.card .project-link,.modal .page-link{color:#ed4b24;font-weight:900}
+.site-card .site-cover{background:#dedbd2}
+.site-card .phone{border-radius:0;border:5px solid #111;box-shadow:12px 12px 0 rgba(237,75,36,.18)}
+.site-card .phone img{border-radius:0}
+.site-card .btn-site{background:#111;color:#fff}
+.site-card .btn-site:hover{background:#ed4b24}
+.about{gap:70px}
+.about p{color:#5f5c55}
+.about .logo-box{background:#111;border:0;border-radius:0}
+.about .logo-box figcaption{color:#c8c3b9}
+.svc-grid{gap:16px}
+.svc{padding:30px 26px}
+.svc li{color:#34322d}
+.svc li::before{filter:none}
+.svc .when{border-color:#dedbd2}
+.svc .when b{color:#111}
+.svc .btn{border-radius:2px;background:#111;color:#fff}
+.svc .btn:hover{background:#ed4b24}
+.contact{
+ background:#111;border:0;border-radius:0;padding:76px 30px;color:#fff;
+}
+.contact h2{font-size:clamp(2rem,4.5vw,4rem);line-height:1.05;letter-spacing:-1.2px}
+.contact p{color:#c5c1b8}
+.contact .num{color:#ff7048}
+footer{background:#111;color:#aaa69e;border-top:0;padding:48px 0}
+footer .foot-links a{color:#ff7048}
+.install-btn{border-radius:2px;background:#ed4b24;color:#fff;box-shadow:none}
+.modal{background:rgba(0,0,0,.94)}
+.modal .box{background:#f2f0e9;color:#111;border:0;border-radius:0}
+.modal .close{background:#111;color:#fff;border:0;border-radius:0}
+.modal h3{color:#111}
+.modal .vlist button{border-radius:0;background:#e8e5dc;color:#111;border-color:#d2cec4}
+.modal .vlist button.active,.modal .vlist button:hover{background:#ed4b24;color:#fff;border-color:#ed4b24}
+.modal .gallery img{border-radius:0}
+.pp{color:#111}
+.pp .back{color:#69665f}
+.pp h1{font-size:clamp(2.5rem,6vw,5.4rem);letter-spacing:-2px;line-height:1.02}
+.pp .idea{color:#69665f}
+.pp .player{border:0;border-radius:0;box-shadow:none}
+.pp .fact{border-radius:0}
+.pp .fact span{color:#ed4b24}
+.pp .fact b{color:#111}
+.pp h2.sub{font-size:1.8rem;color:#111}
+.pp .cta-box{background:#111;border:0;border-radius:0;color:#fff}
+.pp .cta-box p{color:#c5c1b8}
+.pp .more a{border-radius:0;background:#242424;color:#eee;border:1px solid #444}
+.pp .more a:hover{background:#ed4b24;color:#fff}
+@media(min-width:900px){
+ .iy-copy{padding-top:92px;padding-bottom:96px}
+ .iy-copy .wrap{max-width:1280px}
+ .iy-stage video{min-height:440px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .card:nth-child(5n+1){grid-column:span 2}
+ .card:nth-child(5n+1) .cover{aspect-ratio:16/8}
+}
+@media(max-width:760px){
+ section{padding:76px 0}
+ .nav{padding:10px 14px;gap:8px}
+ .nav .links{display:none}
+ .nav .brand{font-size:.86rem}
+ .nav .brand img{width:29px;height:29px}
+ .iy-stage video{aspect-ratio:16/10;object-fit:cover;min-height:0}
+ .iy-stage:after{right:14px;bottom:14px;font-size:8px;letter-spacing:1.5px}
+ .iy-tag{left:14px;bottom:12px;top:auto;font-size:.62rem;padding:6px 9px}
+ .iy-copy{padding:48px 22px 54px}
+ .iy-copy h1{font-size:clamp(2.5rem,12vw,4.3rem);letter-spacing:-1.8px;line-height:1}
+ .iy-copy h1:after{width:70px;height:6px;margin-top:20px}
+ .sec-title{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-1px}
+ .grid{grid-template-columns:1fr}
+ .card:nth-child(5n+1){grid-column:auto}
+ .card:nth-child(5n+1) .cover{aspect-ratio:16/10}
+ .contact{padding:52px 20px}
+ .site-card .site-cover{background:#dedbd2}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.svc,.card .cover img{transition:none}
+}
