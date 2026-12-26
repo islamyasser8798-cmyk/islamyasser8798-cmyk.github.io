@@ -299,7 +299,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(237,75,36,.55)!impor
 /* ART-ZONE-INSPIRED CORPORATE EXPERIENCE — original IY direction */
 :root{--bg:#f5f3ed;--surface:#fff;--surface2:#eeece5;--line:rgba(22,22,20,.12);--gold:#ed4b24;--gold-soft:#ff7048;--text:#171714;--muted:#69675f}
 body{background:#f5f3ed;background-image:radial-gradient(ellipse at 8% 18%,rgba(237,75,36,.07),transparent 30%),radial-gradient(ellipse at 92% 62%,rgba(20,40,50,.035),transparent 28%);color:#171714}
-.iy-topline{position:relative;z-index:60;background:#171714;color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.15px}
+.iy-topline{position:fixed;top:0;left:0;right:0;z-index:60;background:#171714;color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.15px}
 .iy-topline-inner{max-width:1440px;margin:auto;padding:8px 34px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .iy-topline-inner span{display:flex;align-items:center;gap:9px;color:#e9e5dc}
 .iy-topline-inner i{width:7px;height:7px;border-radius:50%;background:#ed4b24;box-shadow:0 0 0 4px rgba(237,75,36,.18)}
