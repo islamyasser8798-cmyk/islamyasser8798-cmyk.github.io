@@ -19,6 +19,13 @@
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<style>
+  .pk-pill{display:inline-flex;align-items:center;color:#d8b45a;border:1px solid rgba(216,180,90,.5);
+    padding:7px 13px;border-radius:999px;font-weight:800;font-size:.8rem;white-space:nowrap;text-decoration:none}
+  .pk-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;color:#d8b45a;
+    font-weight:800;font-size:.9rem;text-decoration:none;border:1px solid rgba(216,180,90,.45);
+    padding:11px 18px;border-radius:999px}
+</style>
 </head>
 <body>
 <div id="app">
@@ -47,6 +54,7 @@
           تسجيل الدخول
         </button>
         <button class="btn-skip" data-auth="guest">تخطي الآن</button>
+        <a class="pk-link" href="/packages/">شوف الباقات والأسعار ←</a>
       </div>
 
       <form class="auth-form" id="authForm" novalidate>
@@ -78,6 +86,7 @@
         <span class="dot"></span>
       </button>
       <a href="#/home" aria-label="الرئيسية"><img class="brand-logo" src="assets/logo-gold.png" alt="Islam Yasser Creative Films"></a>
+      <a class="pk-pill" href="/packages/">الباقات</a>
       <button class="icon-btn" id="menuBtn" aria-label="القائمة">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
