@@ -187,7 +187,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .svc p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
 .svc ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
 .svc li{color:var(--text);font-size:.9rem;display:flex;gap:8px;align-items:flex-start}
-.svc li::before{content:"✓";color:var(--gold);font-weight:900;line-height:1.5}
+.svc li::before{content:"";flex:0 0 auto;width:15px;height:15px;margin-top:5px;background:no-repeat center/15px url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8b45a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.6l4.4 4.4L19 7.4'/></svg>")}
 .svc .when{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
 .svc .when b{color:var(--text);font-weight:700}
 .svc .btn{margin-top:16px;justify-content:center;background:var(--wa);color:#06280f}
@@ -226,6 +226,36 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 .group-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:clamp(1.3rem,3.4vw,1.7rem);font-weight:900;margin:40px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .group-head span{color:var(--muted);font-weight:600;font-size:.85rem}
 .group-head .count{color:var(--gold-soft);font-weight:700;font-size:.85rem}
+/* — فيلم الهيرو: يبان كامل ١٦:٩ ومش بيتقص — */
+.iy-stage video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;filter:saturate(1.05)}
+.iy-stage{position:relative;overflow:hidden;background:#000;border-bottom:1px solid rgba(216,180,90,.22)}
+@media(min-width:641px){
+  .iy-hero{padding:20px 0 0}
+  .iy-stage{max-width:1080px;margin:0 auto;border-radius:18px;border:1px solid rgba(216,180,90,.22);box-shadow:0 34px 90px -46px rgba(216,180,90,.45)}
+}
+@media(min-width:641px){.nav .links{margin-inline-start:0}.nav .app-mini{margin-inline-start:auto}}
+.nav .links .pk-nav{color:var(--gold);font-weight:800}
+.nav .links .pk-nav:hover{color:var(--gold-soft)}
+/* — أيقونات SVG موحّدة (سُمك ١.٨، ٢٤×٢٤) — */
+.ic{width:18px;height:18px;flex:0 0 auto;fill:none!important;stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.ic-wa{fill:currentColor!important;stroke:none!important}
+.nav .ic{width:15px;height:15px;stroke-width:2}
+.nav .brand img{width:36px;height:36px}
+.btn .ic{width:19px;height:19px}
+.btn .ic-wa{fill:currentColor!important;stroke:none!important}
+.sec-label{display:flex;align-items:center;gap:8px}
+.sec-label .ic{width:18px;height:18px;color:var(--gold)}
+.sec-link .ic,.page-link .ic{width:17px;height:17px;vertical-align:-3px}
+.playbadge{display:inline-flex;align-items:center;gap:5px}
+.playbadge .ic{width:12px;height:12px;color:currentColor;fill:currentColor!important;stroke:none!important}
+.modal .close .ic{width:18px;height:18px}
+.install-btn .ic{width:17px;height:17px}
+.sound-btn{display:inline-flex;align-items:center;gap:8px}
+.sound-btn .ic{width:17px;height:17px;fill:none;stroke:currentColor}
+.sound-btn .use-on{display:none}
+.sound-btn[aria-pressed="true"] .use-on{display:inline-block}
+.sound-btn[aria-pressed="true"] .use-off{display:none}
+@media(max-width:430px){.nav .brand img{width:30px;height:30px}.nav .ic{width:14px;height:14px}.nav .app-mini .lbl,.nav .wa-mini .lbl{display:none}.nav .app-mini{padding:7px 9px}.nav .wa-mini{padding:7px 9px;gap:0}.nav .pk-mini{padding:7px 11px;font-size:.76rem}}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -237,37 +267,49 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="ic-ticket" viewBox="0 0 24 24"><path d="M3 8.2V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v1.7a2.8 2.8 0 0 0 0 7.6v1.7a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-1.7a2.8 2.8 0 0 0 0-7.6Z"/><path d="M14.4 6.4v2.1M14.4 11v2.1M14.4 15.6v2.1"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.6"/><path d="M10.9 5.7h2.2"/><path d="M11.2 18.5h1.6"/></symbol>
+<symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.7v12.6L7.1 14.4H4a1 1 0 0 1-1-1v-2.8a1 1 0 0 1 1-1Z"/><path d="M15.5 9.3a4 4 0 0 1 0 5.4"/><path d="M18.2 6.7a7.6 7.6 0 0 1 0 10.6"/></symbol>
+<symbol id="ic-mute" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.7v12.6L7.1 14.4H4a1 1 0 0 1-1-1v-2.8a1 1 0 0 1 1-1Z"/><path d="m15.9 9.6 4.4 4.4M20.3 9.6l-4.4 4.4"/></symbol>
+<symbol id="ic-film" viewBox="0 0 24 24"><rect x="2.9" y="4.3" width="18.2" height="15.4" rx="2.2"/><path d="M8.1 4.3v15.4M15.9 4.3v15.4M2.9 9.2h5.2M2.9 14.8h5.2M15.9 9.2h5.2M15.9 14.8h5.2"/></symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 3.4 20.4 8 12 12.6 3.6 8Z"/><path d="m3.6 12.6 8.4 4.6 8.4-4.6"/><path d="m3.6 16.8 8.4 4.6 8.4-4.6"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.9"/><path d="M12 11.1v5.1"/><path d="M12 8h.01"/></symbol>
+<symbol id="ic-chat" viewBox="0 0 24 24"><path d="M20.6 12.1c0 4.1-3.9 7.5-8.6 7.5-1 0-2-.1-2.9-.4l-4.6 1.5 1.4-3.7a7 7 0 0 1-2.5-4.9c0-4.1 3.9-7.5 8.6-7.5s8.6 3.4 8.6 7.5Z"/></symbol>
+<symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M19.2 12H5.2"/><path d="m11 5.8-6.2 6.2 6.2 6.2"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8.2 5.3 18.6 12 8.2 18.7Z"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6.6 6.6 17.4 17.4M17.4 6.6 6.6 17.4"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3.9v10.3"/><path d="m7.9 10.3 4.1 4.2 4.1-4.2"/><path d="M4.7 17.3v1.4a1.9 1.9 0 0 0 1.9 1.9h10.8a1.9 1.9 0 0 0 1.9-1.9v-1.4"/></symbol>
+</svg>
 
 <header>
   <nav class="nav">
-    <a class="brand" href="#top"><img src="logo.jpg" alt="لوجو Islam Yasser Creative Films"> Islam Yasser <span class="cf">Creative Films</span></a>
+    <a class="brand" href="#top" aria-label="Islam Yasser Creative Films — الرئيسية"><img src="logo.jpg" alt="لوجو Islam Yasser Creative Films"></a>
     <div class="links">
       <a href="#works">الأعمال</a>
       <a href="#services">الخدمات</a>
-      <a href="/packages/">الباقات</a>
       <a href="#about">عن الشركة</a>
       <a href="#contact">تواصل</a>
+      <a class="pk-nav" href="/packages/">الباقات</a>
     </div>
-    <a class="app-mini" href="/ky/">التطبيق</a>
-    <a class="pk-mini" href="/packages/">الباقات</a>
+    <a class="app-mini" href="/ky/"><svg class="ic"><use href="#ic-phone"/></svg> <span class="lbl">التطبيق</span></a>
     <a class="wa-mini" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      واتساب
+      <svg class="ic ic-wa"><use href="#ic-wa"/></svg>
+      <span class="lbl">واتساب</span>
     </a>
+    <a class="pk-mini" href="/packages/"><svg class="ic"><use href="#ic-ticket"/></svg> <span class="lbl">الباقات</span></a>
   </nav>
 </header>
 
 <section class="iy-hero" id="top">
   <div class="iy-stage">
-    <video autoplay muted loop playsinline preload="auto" poster="iy-film-poster.jpg" id="heroVideo">
+    <video autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="iy-film-poster.jpg" id="heroVideo">
       <source src="iy-film.mp4" type="video/mp4">
     </video>
     <div class="shade"></div>
     <div class="iy-tag"><span class="dot"></span> فيلم الشركة — IY Creative Films · ٠:٣٨</div>
-    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الفيلم">
-      <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.06A4.5 4.5 0 0016.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-      <span>شغّل الصوت</span>
-    </button>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الفيلم"><svg class="ic use-off"><use href="#ic-mute"/></svg><svg class="ic use-on"><use href="#ic-sound"/></svg><span>شغّل الصوت</span></button>
   </div>
   <div class="iy-copy">
     <div class="wrap">
@@ -275,12 +317,12 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
       <h1>فكرتك تستاهل فيلم.. مش مجرد إعلان</h1>
       <p class="sub">الفيلم اللي فوق ده إنتاجنا إحنا، مش شغل عميل: ٣٨ ثانية من الفكرة للتنفيذ. وبنعمل نفس الشغل للبراندات — إعلانات وأفلام قصيرة بالذكاء الاصطناعي، من البريف لحد نسخة جاهزة للنشر.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="/packages/">الباقات والأسعار</a>
+      <a class="btn btn-gold" href="/packages/"><svg class="ic"><use href="#ic-ticket"/></svg> الباقات والأسعار</a>
       <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg class="ic ic-wa"><use href="#ic-wa"/></svg>
         اطلب عرض سعر
       </a>
-      <a class="btn btn-ghost" href="#works">شاهد الأعمال</a>
+      <a class="btn btn-ghost" href="#works"><svg class="ic"><use href="#ic-film"/></svg> شاهد الأعمال</a>
     </div>
     </div>
   </div>
@@ -288,20 +330,20 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 <section id="works">
   <div class="wrap">
-    <div class="sec-label">مختارات</div>
+    <div class="sec-label"><svg class="ic"><use href="#ic-film"/></svg> مختارات</div>
     <h2 class="sec-title">الأعمال</h2>
     <p class="sec-sub">أفلام قصيرة، سلاسل كوميدية، وحملات إعلانية كاملة. دوس على أي عمل تشوف الفيديو، أو افتح صفحته لوحده وابعتها لعميل.</p>
     <h3 class="group-head">برندات <span>شغل عملاء وبراندات</span></h3>
     <div class="grid" id="brandsGrid"></div>
     <h3 class="group-head">أفلام <span>شغلي الخاص</span></h3>
     <div class="grid" id="filmsGrid"></div>
-    <div style="text-align:center"><a class="sec-link" href="/packages/">شوف المواقع اللي عملناها والباقات والأسعار ←</a></div>
+    <div style="text-align:center"><a class="sec-link" href="/packages/">شوف المواقع اللي عملناها والباقات والأسعار <svg class="ic"><use href="#ic-arrow"/></svg></a></div>
   </div>
 </section>
 
 <section id="services">
   <div class="wrap">
-    <div class="sec-label">للشركات والبراندات</div>
+    <div class="sec-label"><svg class="ic"><use href="#ic-layers"/></svg> للشركات والبراندات</div>
     <h2 class="sec-title">الخدمات</h2>
     <p class="sec-sub">تلات طرق تشتغل بيها معانا، من إعلان واحد لحملة كاملة. اختار اللي يناسبك وابعتلنا، وهنبعتلك عرض سعر ومدة تسليم مفصلة.</p>
     <div class="svc-grid">
@@ -311,7 +353,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
         <p>إعلان كامل لمنتج أو خدمة واحدة: فكرة وسكربت، تصميم الستايل، تنفيذ، مونتاج وصوت، وتسليم بصيغة جاهزة للنشر على السوشيال والواتساب.</p>
         <ul><li>فكرة وسكربت للموافقة قبل التنفيذ</li><li>مدة الفيديو ١٥–٣٠ ثانية</li><li>نسخة أفقية (١٦:٩) ونسخة رأسية (٩:١٦) للريلز</li><li>مراجعتين على المونتاج</li></ul>
         <div class="when">التسليم: <b>٣–٥ أيام عمل من الموافقة على الفكرة</b></div>
-        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%88%D8%A7%D8%AD%D8%AF%20%D9%A1%D9%A5%E2%80%93%D9%A3%D9%A0%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%88%D8%A7%D8%AD%D8%AF%20%D9%A1%D9%A5%E2%80%93%D9%A3%D9%A0%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg class="ic ic-wa"><use href="#ic-wa"/></svg> اطلب عرض سعر</a>
       </article>
       <article class="svc">
         <div class="tag">الباقة التانية</div>
@@ -319,7 +361,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
         <p>تلات إعلانات لنفس المنتج بزوايا وأساليب مختلفة، عشان تجرب أكتر من فكرة على نفس الجمهور وتشوف أنهي واحدة شغالة.</p>
         <ul><li>٣ إعلانات منفصلة بنفس الهوية</li><li>أساليب مختلفة (كوميدي، سينمائي، أسلوب لعبة...)</li><li>نسخ أفقية ورأسية لكل إعلان</li><li>ترتيب مقترح للنشر</li></ul>
         <div class="when">التسليم: <b>٧–١٠ أيام عمل من الموافقة على الأفكار</b></div>
-        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A3%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A3%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg class="ic ic-wa"><use href="#ic-wa"/></svg> اطلب عرض سعر</a>
       </article>
       <article class="svc">
         <div class="tag">الباقة التالتة</div>
@@ -327,7 +369,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
         <p>شراكة شهرية: محتوى فيديو مستمر لصفحاتك، من ٤ لـ ٨ فيديوهات في الشهر، مع خطة نشر وتنظيم للمحتوى.</p>
         <ul><li>٤–٨ فيديوهات شهريًا حسب الخطة</li><li>أفكار شهرية وتقويم نشر</li><li>نسخ بمقاسات السوشيال المختلفة</li><li>تعديلات شهرية على الأسلوب حسب النتائج</li></ul>
         <div class="when">التسليم: <b>على مدار الشهر، بدفعات أسبوعية</b></div>
-        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> اطلب عرض سعر</a>
+        <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%C2%AB%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%C2%BB%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85." target="_blank" rel="noreferrer"><svg class="ic ic-wa"><use href="#ic-wa"/></svg> اطلب عرض سعر</a>
       </article>
     </div>
     <p class="note-line">مفيش أسعار على الموقع: كل باقة بنبعتلها عرض سعر مكتوب بعد ما نعرف تفاصيل المشروع، والمواعيد النهائية بتتأكد في العرض.</p>
@@ -336,7 +378,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-label">الشركة</div>
+    <div class="sec-label"><svg class="ic"><use href="#ic-info"/></svg> الشركة</div>
     <h2 class="sec-title">عن الشركة</h2>
     <div class="about">
       <div>
@@ -344,7 +386,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
         <p>بنسلّم إعلانات قصيرة (١٥–٣٠ ثانية)، باكات إعلانية، محتوى شهري للصفحات، وأفلام قصيرة وسلاسل كوميدية. وبنشتغل كمان على الحملة كاملة: فيديوهات + بوسترات بنفس الهوية.</p>
         <p><b>بنشتغل إزاي؟</b> بنستلم البريف ونحدد الهدف والجمهور، بنكتب الفكرة والسكربت ونستنى موافقتك، بعدها بننفّذ على مراحل بمراجعات، ونسلّم في الميعاد المتفق عليه في عرض السعر. كل حاجة بتتعمل جوه الاستوديو، فالتعديل سريع والتنفيذ مش مربوط بموقع تصوير.</p>
         <div class="cta-row" style="margin-top:22px">
-          <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> كلّمنا على واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer"><svg class="ic ic-wa"><use href="#ic-wa"/></svg> كلّمنا على واتساب</a>
         </div>
       </div>
       <figure class="logo-box">
@@ -358,11 +400,11 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 <section id="contact">
   <div class="wrap">
     <div class="contact">
-      <div class="sec-label">للشغل والتعاون</div>
+      <div class="sec-label"><svg class="ic"><use href="#ic-chat"/></svg> للشغل والتعاون</div>
       <h2>عندك بريف أو حملة جاية؟</h2>
       <p>ابعتلنا تفاصيل المشروع على واتساب <span class="num">+20 100 211 4412</span> وهنرد بعرض سعر ومدة تسليم.</p>
       <a class="btn btn-wa" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84+%D9%85%D8%B9%D8%A7%D9%83+%D8%A8%D8%AE%D8%B5%D9%88%D8%B5+%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg class="ic ic-wa"><use href="#ic-wa"/></svg>
         كلّم إسلام على واتساب
       </a>
     </div>
@@ -379,10 +421,10 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 <div class="modal" id="modal">
   <div class="box">
-    <button class="close" id="modalClose" aria-label="اقفل">✕</button>
+    <button class="close" id="modalClose" aria-label="اقفل"><svg class="ic"><use href="#ic-x"/></svg></button>
     <div class="eyebrow" id="mEyebrow"></div>
     <h3 id="mTitle"></h3>
-    <a class="page-link" id="mPageLink" href="#">افتح صفحة المشروع ←</a>
+    <a class="page-link" id="mPageLink" href="#">افتح صفحة المشروع <svg class="ic"><use href="#ic-arrow"/></svg></a>
     <div id="mVideoWrap"></div>
     <div class="vlist" id="mVlist"></div>
     <div class="gallery" id="mGallery"></div>
@@ -419,9 +461,9 @@ const WORKS = [
     images:[["ramah-logo.jpg", "لوجو أكاديمية رماح للفروسية"], ["ramah-film-shot1.jpg", "المدرب والمتدربين في الحلبة"], ["ramah-film-shot2.jpg", "المدرب في الحلبة وقت الغروب"], ["ramah-film-shot3.jpg", "كارت النهاية — اللوجو والتواصل"], ["ramah-shot1.jpg", "المونتاج التدريبي — قفز الحواجز"], ["ramah-shot2.jpg", "الحصان والفارس في القفزة"], ["ramah-shot3.jpg", "لوجو الأكاديمية في آخر المونتاج"]]
   },
   {
-    n:1, group:"brand", slug:"aliqaa-garden", title:"قهوة تريح الراس، ومكان ينسّيك الدنيا | اللقاء جاردن 🇸🇦", eyebrow:"إعلانات براندات — براند قهوة سعودي",
+    n:1, group:"brand", slug:"aliqaa-garden", title:"قهوة تريح الراس، ومكان ينسّيك الدنيا | اللقاء جاردن", eyebrow:"إعلانات براندات — براند قهوة سعودي",
     blurb:"مش مجرد إعلان… دي هوية بتتحول لتجربة بصرية. قهوة ومشروبات، وكل كادر بيخدم البراند.",
-    facts:[["البراند", "اللقاء جاردن | AL-LIQAA LOUNGE 🇸🇦"], ["النوع", "إعلان فيديو"], ["المدة", "٣٦ ثانية"]],
+    facts:[["البراند", "اللقاء جاردن | AL-LIQAA LOUNGE"], ["النوع", "إعلان فيديو"], ["المدة", "٣٦ ثانية"]],
     cover:"aliqaa-garden-poster.jpg",
     videos:[{"src": "aliqaa-garden.mp4", "poster": "aliqaa-garden-poster.jpg", "label": "الإعلان — ٣٦ ثانية ١٦:٩"}],
     images:[["aliqaa-garden-shot1.jpg", "الجاردن والترابيزات وسط الشجر"],["aliqaa-garden-shot2.jpg", "كوباية ليمون بالنعناع بلوجو اللقاء جاردن"],["aliqaa-garden-poster.jpg", "قهوة ومشروبات على ترابيزة الجاردن"],["aliqaa-garden-shot3.jpg", "كارت النهاية — لوجو اللقاء جاردن"]]
@@ -517,14 +559,14 @@ function makeCard(w){
     <div class="cover">
       <img src="${w.cover}" alt="${w.title}"${w.coverFit?` style="object-fit:${w.coverFit};padding:16px"`:""}>
       <span class="num">${w.n}</span>
-      ${w.videos.length?`<span class="playbadge">▶ ${w.videos.length>1? w.videos.length+" فيديوهات" : "فيديو"}</span>`:""}
+      ${w.videos.length?`<span class="playbadge"><svg class="ic"><use href="#ic-play"/></svg> ${w.videos.length>1? w.videos.length+" فيديوهات" : "فيديو"}</span>`:""}
     </div>
     <div class="body">
       <div class="eyebrow">${w.eyebrow}</div>
       <h3>${w.title}</h3>
       <p class="blurb">${w.blurb}</p>
       <div class="chips">${w.facts.map(f=>`<span class="chip">${f[0]}: <b>${f[1]}</b></span>`).join('')}</div>
-      <a class="project-link" href="projects/${w.slug}/">صفحة المشروع ←</a>
+      <a class="project-link" href="projects/${w.slug}/">صفحة المشروع <svg class="ic"><use href="#ic-arrow"/></svg></a>
     </div>`;
   el.querySelector('.project-link').addEventListener('click',e=>e.stopPropagation());
   el.addEventListener('click',()=>openModal(w));
@@ -548,7 +590,7 @@ siteCard.innerHTML = `
     <p class="blurb">موقع طلب أونلاين كامل لمقهى sascoffe: منيو بصور، سلة وطلب على واتساب، متجر بن بالكيلو، حجز مباريات وراديو — شغال لايف وبيستخدمه العملاء كل يوم.</p>
     <div class="chips"><span class="chip">النوع: <b>موقع طلب أونلاين</b></span><span class="chip">الحالة: <b>شغال لايف</b></span></div>
     <div class="site-actions">
-      <a class="project-link" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer">شوف الموقع ←</a>
+      <a class="project-link" href="https://islamyasser8798-cmyk.github.io/sascoffe/" target="_blank" rel="noreferrer">شوف الموقع <svg class="ic"><use href="#ic-arrow"/></svg></a>
       <a class="btn btn-site" href="https://wa.me/201002114412?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20SASCOFFE%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D9%83%D8%AF%D9%87%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A." target="_blank" rel="noreferrer">اطلب موقعك الآن</a>
     </div>
   </div>`;
@@ -607,7 +649,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getE
   });
 })();
 </script>
-<button id="installBtn" class="install-btn" type="button" aria-label="ثبّت الموقع كتطبيق على موبايلك">&#128242; ثبّت التطبيق</button>
+<button id="installBtn" class="install-btn" type="button" aria-label="ثبّت الموقع كتطبيق على موبايلك"><svg class="ic"><use href="#ic-download"/></svg> ثبّت التطبيق</button>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 (function(){
