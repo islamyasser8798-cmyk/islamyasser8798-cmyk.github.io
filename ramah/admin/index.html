@@ -675,7 +675,7 @@ function renderProducts() {
     get('group').value = GROUPS.includes(p.group) ? p.group : GROUPS[0];
     get('price').value = p.price == null ? '' : p.price;
     get('desc').value = p.desc || '';
-    get('url').value = p.url || '';
+    get('url').value = p.url ? decodeURIComponent(p.url) : '';
     get('available').checked = p.available !== false;
     el.querySelector('.phead').addEventListener('click', () => {
       p._open = !p._open; el.classList.toggle('open', !!p._open);
