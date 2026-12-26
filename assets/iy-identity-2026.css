@@ -1,0 +1,80 @@
+/* IY CREATIVE FILMS — VISUAL IDENTITY 2026 */
+:root{
+ --bg:#080a0e;--surface:#11151c;--surface2:#191f29;--line:rgba(255,255,255,.105);
+ --gold:#ff7138;--gold-soft:#ff9a68;--text:#f7f4ef;--muted:#a7adb8;
+ --wa:#ff7138;--wa-dark:#e85a25;
+}
+html{scroll-padding-top:92px}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 12% 8%,rgba(255,113,56,.12),transparent 33%),radial-gradient(ellipse at 88% 42%,rgba(54,94,135,.10),transparent 38%);color:var(--text)}
+::selection{background:var(--gold);color:#101014}
+header{background:rgba(8,10,14,.82);border-bottom:1px solid rgba(255,113,56,.22);box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.nav{max-width:1240px;padding-top:15px;padding-bottom:15px}
+.nav .brand{font-size:1.12rem;letter-spacing:.2px}
+.nav .brand img{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,113,56,.45);box-shadow:0 0 24px rgba(255,113,56,.12)}
+.nav .links{gap:25px;font-size:.9rem;font-weight:700;color:#b9bec7}
+.nav .links a{transition:color .2s}
+.nav .links a:hover{color:var(--gold)}
+.nav .wa-mini,.btn-wa,.svc .btn{background:var(--gold);color:#1a0c07;box-shadow:0 8px 26px rgba(255,113,56,.2)}
+.nav .wa-mini:hover,.btn-wa:hover,.svc .btn:hover{background:var(--gold-soft)}
+.nav .app-mini{border-color:rgba(255,113,56,.55);color:var(--gold)}
+.iy-hero{padding:26px 0 0;position:relative}
+.iy-stage{max-width:1240px!important;border:1px solid rgba(255,113,56,.28)!important;border-radius:24px!important;overflow:hidden;box-shadow:0 35px 100px rgba(0,0,0,.48),0 0 70px rgba(255,113,56,.07)!important}
+.iy-stage:after{content:"IY / CREATIVE FILMS";position:absolute;bottom:18px;right:22px;z-index:2;color:rgba(255,255,255,.62);font:700 10px/1.2 Arial,sans-serif;letter-spacing:3px;pointer-events:none}
+.iy-tag{border-color:rgba(255,113,56,.5);color:#fff}
+.iy-tag .dot{background:var(--gold);box-shadow:0 0 0 5px rgba(255,113,56,.14)}
+.iy-copy{padding:42px 0 14px}
+.iy-copy .kicker,.sec-label{color:var(--gold);font-weight:900;letter-spacing:1.4px}
+.iy-copy h1{max-width:850px;font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-1.5px;line-height:1.12}
+.iy-copy h1:after{content:"";display:block;width:74px;height:5px;background:var(--gold);border-radius:9px;margin-top:20px}
+.iy-copy p.sub{max-width:700px;color:#b8bec8;font-size:1.08rem}
+.btn{border-radius:12px;padding:13px 24px;font-size:.98rem}
+.btn-gold,.sec-link{background:var(--gold);border-color:var(--gold);color:#1b0d08;box-shadow:0 12px 30px rgba(255,113,56,.18)}
+.btn-gold:hover,.sec-link:hover{background:var(--gold-soft);color:#1b0d08}
+.btn-ghost{border-radius:12px;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.18)}
+section{padding:100px 0}
+.sec-title{font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.7px}
+.sec-sub{color:#aeb4bf}
+.group-head{border-color:rgba(255,113,56,.28)}
+.grid{gap:24px}
+.card,.svc,.pp .fact{background:linear-gradient(145deg,rgba(21,27,36,.98),rgba(13,17,24,.98));border:1px solid rgba(255,255,255,.095);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.14)}
+.card{transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover,.svc:hover{transform:translateY(-6px);border-color:rgba(255,113,56,.6);box-shadow:0 22px 55px rgba(0,0,0,.28),0 0 34px rgba(255,113,56,.07)}
+.card .cover{background:#090b10}
+.card .cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,7,10,.25));pointer-events:none}
+.card .num{background:rgba(8,10,14,.88);color:var(--gold);border-color:rgba(255,113,56,.48)}
+.card .playbadge{border-color:rgba(255,113,56,.4)}
+.card .eyebrow,.svc .tag,.modal .eyebrow{color:var(--gold)}
+.card h3,.svc h3{letter-spacing:-.3px}
+.chip{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.09)}
+.card .project-link,.modal .page-link{color:var(--gold)}
+.site-card .site-cover{background:radial-gradient(70% 90% at 50% 0%,rgba(255,113,56,.2),transparent 70%),#090b10}
+.site-card .phone{border-color:rgba(255,113,56,.55)}
+.site-card .btn-site{background:var(--gold);color:#1b0d08;border-radius:12px}
+.about{gap:56px}
+.about .logo-box{background:linear-gradient(145deg,#151a22,#080a0e);border-color:rgba(255,113,56,.25);box-shadow:0 20px 55px rgba(0,0,0,.22)}
+.contact{background:radial-gradient(90% 130% at 50% 0%,rgba(255,113,56,.12),transparent 65%),linear-gradient(145deg,#151a22,#0b0e14);border-color:rgba(255,113,56,.32);box-shadow:0 25px 70px rgba(0,0,0,.22)}
+.contact .num{color:var(--gold)}
+footer{border-color:rgba(255,113,56,.2)}
+footer .foot-links a{color:var(--gold)}
+.install-btn{background:var(--gold);color:#1b0d08;border-radius:12px;box-shadow:0 10px 30px rgba(255,113,56,.24)}
+.modal .box{background:#11151c;border-color:rgba(255,113,56,.28)}
+.modal .close{border-radius:10px}
+.vlist button.active,.vlist button:hover{border-color:var(--gold);color:var(--gold)}
+.pp .back:hover,.pp .more a:hover{color:var(--gold);border-color:var(--gold)}
+.pp .player{border-color:rgba(255,113,56,.25);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.pp .cta-box{background:linear-gradient(145deg,#171d26,#0b0e14);border-color:rgba(255,113,56,.28)}
+@media(max-width:640px){
+ .iy-hero{padding-top:8px}
+ .iy-stage{border-radius:0!important;border-inline:0!important}
+ .iy-copy{padding:27px 0 8px}
+ .iy-copy h1{font-size:2.15rem;letter-spacing:-.7px}
+ section{padding:72px 0}
+ .nav{padding:10px 12px}
+ .nav .brand img{width:30px;height:30px}
+ .card,.svc{border-radius:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .iy-copy h1{animation:iyRise .7s ease both}
+ .iy-copy p.sub{animation:iyRise .85s ease both}
+ @keyframes iyRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+}
