@@ -147,6 +147,8 @@ input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
 .help{margin:0;padding-inline-start:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.75;font-weight:600;color:#374151}
 .help li::marker{color:var(--gold);font-weight:800}
 
+.pthumb{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#0B3B46,#05272F);color:#DAA54B;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto;border:1px solid rgba(218,165,75,.35)}
+
 </style>
 </head>
 <body>
@@ -645,7 +647,7 @@ function renderProducts() {
     el.className = 'pitem' + (p._open ? ' open' : '');
     el.innerHTML = `
       <div class="phead">
-        <img src="${imgSrc(p.image)}" alt="">
+        ${p.image ? `<img src="${imgSrc(p.image)}" alt="">` : `<div class="pthumb">${(p.name || '؟').trim().charAt(0)}</div>`}
         <div class="ptxt"><b></b><span></span></div>
         <span class="pill ${p.available === false ? 'off' : ''}">${p.available === false ? 'موقوف' : 'متاح'}</span>
       </div>
@@ -695,7 +697,11 @@ function renderProducts() {
       if (!f) return;
       try {
         p.image = await compressImage(f, 1000, 0.8);
-        el.querySelector('.phead img').src = imgSrc(p.image);
+        const oldThumb = el.querySelector('.phead img, .phead .pthumb');
+        const imgEl = document.createElement('img');
+        imgEl.src = imgSrc(p.image);
+        imgEl.alt = '';
+        if (oldThumb) oldThumb.replaceWith(imgEl); else el.querySelector('.phead').prepend(imgEl);
         markDirty('store');
         toast('الصورة جاهزة — اضغط حفظ');
       } catch (e) { toast('مش قادر أقرا الصورة', 'err'); }
