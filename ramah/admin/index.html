@@ -46,10 +46,9 @@ img{max-width:100%}
 .icon-btn:active{transform:scale(.97)}
 
 /* ---------- التبويبات ---------- */
-.tabs{position:sticky;top:70px;z-index:25;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 15px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
-.tab .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:none}
+.tabs{position:sticky;top:70px;z-index:25;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:9px 8px;background:rgba(247,243,234,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tab{position:relative;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 2px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:.15s;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tab .dot{position:absolute;top:5px;inset-inline-start:5px;width:7px;height:7px;border-radius:50%;background:var(--gold);display:none}
 .tab.has-changes .dot{display:block}
 .tab.is-active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px rgba(5,39,47,.22)}
 
@@ -185,11 +184,11 @@ input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab is-active" data-tab="texts">النصوص<span class="dot"></span></button>
-    <button class="tab" data-tab="banner">العرض<span class="dot"></span></button>
-    <button class="tab" data-tab="video">الفيديو<span class="dot"></span></button>
-    <button class="tab" data-tab="gallery">المعرض<span class="dot"></span></button>
-    <button class="tab" data-tab="store">المتجر<span class="dot"></span></button>
+    <button class="tab is-active" data-tab="texts">نصوص<span class="dot"></span></button>
+    <button class="tab" data-tab="banner">عرض<span class="dot"></span></button>
+    <button class="tab" data-tab="video">فيديو<span class="dot"></span></button>
+    <button class="tab" data-tab="gallery">معرض<span class="dot"></span></button>
+    <button class="tab" data-tab="store">متجر<span class="dot"></span></button>
     <button class="tab" data-tab="help">مساعدة</button>
   </nav>
 
@@ -201,9 +200,8 @@ input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
       <div class="card">
         <h3><span class="num">١</span> الواجهة الرئيسية</h3>
         <p class="card-sub">أول حاجة الزائر بيشوفها.</p>
-        <label>العنوان <span class="hint">يقبل &lt;br&gt; لسطر جديد و &lt;em&gt; للكلمة الذهبية</span>
-          <textarea id="heroTitle" rows="2"></textarea>
-        </label>
+        <label>السطر الأول من العنوان<input id="heroTitle1" type="text"></label>
+        <label>السطر التاني من العنوان <span class="hint">بيظهر بالذهبي</span><input id="heroTitle2" type="text"></label>
         <label>السطر تحت العنوان<input id="heroLine" type="text"></label>
         <label>الوصف<textarea id="heroDesc" rows="3"></textarea></label>
         <label>السطر الصغير تحت الأزرار<input id="heroFootnote" type="text"></label>
@@ -532,10 +530,22 @@ async function loadAll() {
   }
 }
 
+function splitTitle(html) {
+  const clean = String(html || '').replace(/<\s*\/?\s*(em|strong|b|i)\s*>/gi, '').trim();
+  const parts = clean.split(/<br\s*\/?\s*>/i).map((s) => s.trim());
+  return [parts[0] || '', parts.slice(1).join(' ').trim()];
+}
+function joinTitle(l1, l2) {
+  const a = (l1 || '').trim(), b = (l2 || '').trim();
+  if (!b) return a;
+  return a + '<br><em>' + b + '</em>';
+}
 function renderAll() {
   const s = state.site || {};
   const hero = s.hero || {}, about = s.about || {}, programs = s.programs || {}, film = s.film || {}, booking = s.booking || {}, banner = s.banner || {}, video = s.video || {};
-  setVal('heroTitle', hero.title); setVal('heroLine', hero.line); setVal('heroDesc', hero.desc); setVal('heroFootnote', hero.footnote);
+  const ht = splitTitle(hero.title);
+  setVal('heroTitle1', ht[0]); setVal('heroTitle2', ht[1]);
+  setVal('heroLine', hero.line); setVal('heroDesc', hero.desc); setVal('heroFootnote', hero.footnote);
   setVal('aboutTitle', about.title); setVal('aboutLead', about.lead); setVal('aboutText', about.text); setVal('aboutCaption', about.caption);
   setVal('programsSub', programs.sub);
   renderPrograms(programs.cards || []);
@@ -735,7 +745,7 @@ async function saveTexts() {
     points: box.querySelector('[data-p="points"]').value.split('\n').map((x) => x.trim()).filter(Boolean)
   }));
   await saveSite({
-    hero: { title: val('heroTitle'), line: val('heroLine'), desc: val('heroDesc'), footnote: val('heroFootnote') },
+    hero: { title: joinTitle(val('heroTitle1'), val('heroTitle2')), line: val('heroLine'), desc: val('heroDesc'), footnote: val('heroFootnote') },
     about: { title: val('aboutTitle'), lead: val('aboutLead'), text: val('aboutText'), caption: val('aboutCaption') },
     programs: { sub: val('programsSub'), cards },
     film: { title: val('filmTitle'), sub: val('filmSub') },
