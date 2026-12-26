@@ -234,15 +234,86 @@
   if (cached) apply(cached);
 
   if (!cfg || !cfg.apiKey || cfg.apiKey === 'PENDING') return;
-  if (!navigator.onLine) return;
 
+  let dbPromise = null;
+  function getDb() {
+    if (!dbPromise) {
+      dbPromise = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')])
+        .then(([appMod, fs]) => {
+          const app = window.__ramahApp || (window.__ramahApp = appMod.initializeApp(cfg));
+          return { fs, db: fs.getFirestore(app) };
+        });
+    }
+    return dbPromise;
+  }
+
+  /* ---------- عدّاد التثبيت والاستخدام (من غير أي بيانات شخصية) ---------- */
+  const QKEY = 'ramah-stats-q1', VKEY = 'ramah-vid', VFLAG = 'ramah-vid-sent';
+  const readQ = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
+  const writeQ = (q) => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-80))); } catch (e) {} };
+  let flushing = false;
+
+  async function flushStats() {
+    if (flushing || !navigator.onLine) return;
+    const q = readQ();
+    let vid = null, vidPending = false;
+    try { vid = localStorage.getItem(VKEY); vidPending = !!vid && localStorage.getItem(VFLAG) !== '1'; } catch (e) {}
+    if (!q.length && !vidPending) return;
+    flushing = true;
+    try {
+      const { fs, db } = await getDb();
+      if (q.length) {
+        const sums = { installs: 0, opens: 0, visits: 0 };
+        let lastInstall = 0, lastOpen = 0;
+        q.forEach((e) => {
+          if (e.k === 'install') { sums.installs++; lastInstall = Math.max(lastInstall, e.t); }
+          else if (e.k === 'open') { sums.opens++; lastOpen = Math.max(lastOpen, e.t); }
+          else sums.visits++;
+        });
+        const payload = { updatedAt: Date.now() };
+        if (sums.installs) payload.installs = fs.increment(sums.installs);
+        if (sums.opens) payload.opens = fs.increment(sums.opens);
+        if (sums.visits) payload.visits = fs.increment(sums.visits);
+        if (lastInstall) payload.lastInstallAt = lastInstall;
+        if (lastOpen) payload.lastOpenAt = lastOpen;
+        await fs.setDoc(fs.doc(db, 'stats', 'totals'), payload, { merge: true });
+        writeQ([]);
+      }
+      if (vidPending) {
+        await fs.setDoc(fs.doc(db, 'stats_visitors', vid), { first: Date.now() }, { merge: true });
+        try { localStorage.setItem(VFLAG, '1'); } catch (e) {}
+      }
+    } catch (e) {}
+    flushing = false;
+  }
+
+  function enqueue(kind) {
+    const q = readQ();
+    q.push({ k: kind, t: Date.now() });
+    writeQ(q);
+    flushStats();
+  }
+
+  try {
+    if (!localStorage.getItem(VKEY)) {
+      localStorage.setItem(VKEY, 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+    }
+  } catch (e) {}
+
+  const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  let sessionSeen = false;
+  try { sessionSeen = sessionStorage.getItem('ramah-s') === '1'; } catch (e) {}
+  if (!sessionSeen) { try { sessionStorage.setItem('ramah-s', '1'); } catch (e) {} enqueue('visit'); }
+  if (isStandalone) enqueue('open');
+  window.addEventListener('appinstalled', () => enqueue('install'));
+  window.addEventListener('online', flushStats);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flushStats(); });
+  setTimeout(flushStats, 1500);
+
+  /* ---------- تحميل المحتوى ---------- */
   (async () => {
-    const [{ initializeApp }, fs] = await Promise.all([
-      import(SDK + 'firebase-app.js'),
-      import(SDK + 'firebase-firestore.js')
-    ]);
-    const app = initializeApp(cfg);
-    const db = fs.getFirestore(app);
+    if (!navigator.onLine) return;
+    const { fs, db } = await getDb();
     const tasks = [
       fs.getDoc(fs.doc(db, 'site', 'main')).then((snap) => (snap.exists() ? snap.data() : null)).catch(() => null),
       fs.getDocs(fs.query(fs.collection(db, 'products'), fs.orderBy('order'))).then((snap) => snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))).catch(() => []),
