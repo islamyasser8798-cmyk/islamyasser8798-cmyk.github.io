@@ -248,3 +248,49 @@ footer .foot-links a{color:#ff7048}
 @media(prefers-reduced-motion:reduce){
  .card,.svc,.card .cover img{transition:none}
 }
+
+
+/* FINAL POLISH: unobstructed company showreel + unified modern icon language */
+.iy-hero{padding:86px 0 0!important;background:#f2f0e9!important}
+.iy-stage{width:min(100%,1440px)!important;max-width:1440px!important;margin:0 auto!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#050505!important;box-shadow:none!important}
+.iy-stage video{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;filter:none!important;background:#050505!important}
+.iy-stage .shade,.iy-stage .iy-tag,.iy-stage:after{display:none!important;content:none!important}
+.iy-film-meta{max-width:1440px!important;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:13px;padding-bottom:13px}
+.iy-film-caption{display:flex;align-items:center;gap:10px;min-width:0;color:#111}
+.iy-film-indicator{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#ed4b24;box-shadow:0 0 0 4px rgba(237,75,36,.12)}
+.iy-film-name{font-size:.9rem;font-weight:900}
+.iy-film-divider{color:#aaa}
+.iy-film-brand{font-size:.8rem;color:#77736b;font-weight:700}
+.iy-film-meta .sound-btn{position:static!important;inset:auto!important;z-index:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:0 0 auto;background:#111;color:#fff;border:1px solid #111;border-radius:3px;padding:10px 16px;font:800 .8rem 'Cairo',sans-serif;box-shadow:none;backdrop-filter:none;cursor:pointer;transition:background .2s,border-color .2s}
+.iy-film-meta .sound-btn:hover{background:#ed4b24;border-color:#ed4b24}
+.iy-film-meta .sound-btn .ic{width:17px;height:17px}
+.iy-copy{padding-top:50px!important}
+
+/* One consistent, crisp outline icon system throughout the site */
+svg.ic{width:19px;height:19px;flex:0 0 auto;display:inline-block;fill:none!important;stroke:currentColor!important;stroke-width:1.85!important;stroke-linecap:round!important;stroke-linejoin:round!important;vertical-align:-4px;overflow:visible}
+svg.ic-wa{fill:currentColor!important;stroke:none!important}
+.playbadge svg.ic{width:15px;height:15px;fill:currentColor!important;stroke:none!important}
+.nav svg.ic{width:18px;height:18px;stroke-width:1.8!important}
+.btn svg.ic,.sec-link svg.ic,.card .project-link svg.ic{width:19px;height:19px}
+.sound-btn svg.ic{width:18px;height:18px}
+.install-btn svg.ic{width:19px;height:19px}
+.modal .close{display:grid;place-items:center;font-size:0}
+.modal .close::before{content:"";width:17px;height:17px;display:block;background:currentColor;clip-path:polygon(12% 0,50% 38%,88% 0,100% 12%,62% 50%,100% 88%,88% 100%,50% 62%,12% 100%,0 88%,38% 50%,0 12%)}
+button,.btn,.sec-link,.nav a,.card .project-link,.pp .back,.pp .more a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(237,75,36,.55)!important;outline-offset:3px!important}
+@media(max-width:760px){
+ .iy-hero{padding-top:64px!important}
+ .iy-stage{width:100%!important}
+ .iy-stage video{aspect-ratio:16/9!important;object-fit:contain!important}
+ .iy-film-meta{padding:11px 16px;gap:10px}
+ .iy-film-name{font-size:.82rem}
+ .iy-film-brand{font-size:.72rem}
+ .iy-film-meta .sound-btn{padding:9px 12px;font-size:.74rem}
+ .iy-film-meta .sound-btn .ic{width:16px;height:16px}
+ .iy-copy{padding:34px 20px 50px!important}
+}
+@media(max-width:390px){
+ .iy-film-meta{align-items:flex-start}
+ .iy-film-caption{flex-wrap:wrap;gap:6px}
+ .iy-film-meta .sound-btn{padding:8px 9px}
+}
