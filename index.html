@@ -309,7 +309,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
 
 <section class="iy-hero" id="top">
   <div class="iy-stage">
-    <video autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="iy-film-poster.jpg" id="heroVideo">
+    <video autoplay loop playsinline preload="auto" width="1280" height="720" poster="iy-film-poster.jpg" id="heroVideo">
       <source src="iy-film.mp4" type="video/mp4">
     </video>
   </div>
@@ -320,7 +320,7 @@ footer{padding:36px 0 46px;text-align:center;color:var(--muted);font-size:.85rem
       <span class="iy-film-divider">/</span>
       <span class="iy-film-brand">IY Creative Films · ٠:٣٨</span>
     </div>
-    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="تشغيل صوت الفيلم"><svg class="ic use-off"><use href="#ic-mute"/></svg><svg class="ic use-on"><use href="#ic-sound"/></svg><span>شغّل الصوت</span></button>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="كتم الصوت"><svg class="ic use-off"><use href="#ic-mute"/></svg><svg class="ic use-on"><use href="#ic-sound"/></svg><span>كتم الصوت</span></button>
   </div>
   <div class="iy-copy">
     <div class="wrap">
@@ -680,11 +680,17 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){const h=document.getE
 (function(){
   var v=document.getElementById('heroVideo'), b=document.getElementById('soundBtn');
   if(!v||!b)return;
+  function sync(){
+    b.setAttribute('aria-pressed', v.muted?'false':'true');
+    b.setAttribute('aria-label', v.muted?'تشغيل الصوت':'كتم الصوت');
+    b.querySelector('span').textContent = v.muted?'تشغيل الصوت':'كتم الصوت';
+  }
+  var start=v.play();
+  if(start&&start.catch)start.catch(function(){v.muted=true;sync();v.play().catch(function(){});});
   b.addEventListener('click',function(){
     v.muted=!v.muted;
-    if(!v.muted){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
-    b.setAttribute('aria-pressed', v.muted?'false':'true');
-    b.querySelector('span').textContent = v.muted? 'شغّل الصوت' : 'اكتم الصوت';
+    sync();
+    if(!v.muted){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;sync();});}
   });
 })();
 </script>
