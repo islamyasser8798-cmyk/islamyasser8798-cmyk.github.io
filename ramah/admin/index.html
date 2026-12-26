@@ -2,306 +2,310 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05272F">
 <title>لوحة تحكم أكاديمية رماح</title>
 <link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
 <style>
+/* ===== لوحة تحكم أكاديمية رماح — نسخة محسّنة ===== */
+@font-face{font-family:"Cairo";src:url("../assets/fonts/cairo-arabic.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("../assets/fonts/cairo-latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
 :root{
-  --navy:#05272F; --navy-2:#0A3A45; --gold:#DAA54B; --ivory:#F6F1E7; --ink:#0A0A0B;
-  --line:rgba(5,39,47,.14); --ok:#1E7B4F; --err:#B3261E;
-  --font:"Tajawal","Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
+  --navy:#05272F;--navy-2:#0B3B46;--gold:#DAA54B;--gold-2:#F0C877;--ivory:#F7F3EA;
+  --ink:#0A0A0B;--muted:#6B7280;--line:#E5E0D5;--bg:#F2EEE4;--card:#FFFFFF;
+  --ok:#137A4B;--ok-bg:#E7F6EE;--err:#B3261E;--err-bg:#FDECEA;--radius:16px;
+  --shadow:0 1px 2px rgba(5,39,47,.05),0 8px 24px rgba(5,39,47,.07);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#F3EFE6;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
-[hidden]{display:none !important}
-.boot{padding:40px;text-align:center;color:#6b6b6b}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.65;padding-bottom:92px}
+[hidden]{display:none!important}
+img{max-width:100%}
+.boot{min-height:60vh;display:grid;place-items:center;gap:14px;color:var(--muted);font-weight:600}
+.spinner{width:26px;height:26px;border:3px solid rgba(5,39,47,.15);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* login */
-.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0%,#0A3A45,#05272F 60%)}
-.login-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:14px}
-.login-logo{width:180px;margin:0 auto 4px}
-.login-card h1{font-size:20px;margin:0;text-align:center;color:var(--navy)}
-.login-sub{margin:0 0 6px;text-align:center;color:#6b6b6b;font-size:14px}
-.login-err{margin:0;color:var(--err);font-size:14px;text-align:center}
+/* ---------- شاشة الدخول ---------- */
+.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(120% 90% at 50% 0%,#0B3B46 0%,#05272F 55%,#031B21 100%)}
+.login-card{width:100%;max-width:430px;background:#fff;border-radius:22px;padding:26px 22px 22px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px}
+.login-logo{width:150px;margin:2px auto 6px;display:block}
+.login-card h1{font-size:19px;margin:0;text-align:center;color:var(--navy);font-weight:800}
+.login-sub{margin:0 0 8px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600}
+.login-err{margin:0;color:var(--err);background:var(--err-bg);border:1px solid rgba(179,38,30,.18);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
 
-/* top bar */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:var(--navy);color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:64px;background:#fff;border-radius:8px;padding:3px}
-.brand b{display:block;font-size:16px}
-.brand span{font-size:12.5px;opacity:.75}
-.top-actions{display:flex;gap:8px}
+/* ---------- الهيدر ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#05272F,#083039);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:0 0 auto}
+.brand b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
+.brand span{display:block;font-size:11.5px;opacity:.7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.top-actions{display:flex;gap:6px;flex:0 0 auto}
+.icon-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;min-width:42px;height:42px;padding:0 12px;font-family:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.icon-btn:active{transform:scale(.97)}
 
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15}
-.tab{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;font-family:inherit;font-size:14.5px;cursor:pointer;white-space:nowrap}
-.tab.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* ---------- التبويبات ---------- */
+.tabs{position:sticky;top:70px;z-index:25;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 15px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:none}
+.tab.has-changes .dot{display:block}
+.tab.is-active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px rgba(5,39,47,.22)}
 
-.wrap{max-width:960px;margin:0 auto;padding:18px 14px 90px}
-.pane{display:none}
+/* ---------- المحتوى ---------- */
+.wrap{max-width:980px;margin:0 auto;padding:16px 13px 30px}
+.pane{display:none;animation:fade .18s ease}
 .pane.is-active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pane-head{margin:2px 2px 14px}
+.pane-head h2{font-size:19px;margin:0 0 4px;color:var(--navy);font-weight:800}
+.pane-head p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
 
-.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 14px rgba(5,39,47,.06)}
-.card h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
-.hint{font-size:13.5px;color:#6b6b6b;margin:-4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card>h3{margin:0 0 4px;font-size:15.5px;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:8px}
+.card>h3 .num{width:24px;height:24px;border-radius:8px;background:var(--ivory);color:var(--navy);font-size:12.5px;display:grid;place-items:center;font-weight:800;border:1px solid var(--line)}
+.card-sub{margin:0 0 14px;color:var(--muted);font-size:13px;font-weight:600}
+.divider{height:1px;background:var(--line);margin:14px 0}
 
-label{display:block;font-size:14px;color:#3a3a3a;margin-bottom:12px;font-weight:600}
+label{display:block;font-size:13.5px;color:#374151;font-weight:700;margin-bottom:12px}
+label .hint{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],textarea,select{
-  width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#FCFAF6;color:var(--ink)
+  width:100%;margin-top:6px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:15px;background:#FCFBF7;color:var(--ink);transition:.15s;min-height:46px
 }
-textarea{resize:vertical}
-input:focus,textarea:focus,select:focus{outline:2px solid rgba(218,165,75,.6);border-color:var(--gold)}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:720px){.row3{grid-template-columns:1fr}}
-.check{display:flex;align-items:center;gap:8px;font-weight:700}
-.check input{width:18px;height:18px;margin:0}
+textarea{min-height:auto;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(218,165,75,.18)}
+input::placeholder,textarea::placeholder{color:#A8A29E;font-weight:500}
+.row3{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:720px){.row3{grid-template-columns:repeat(3,1fr);gap:12px}}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--navy)}
 
-.subgrid{display:grid;gap:12px}
-.subcard{border:1px dashed var(--line);border-radius:12px;padding:12px}
-.subcard h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+/* أزرار */
+.btn{font-family:inherit;font-size:14.5px;font-weight:800;border-radius:12px;padding:12px 18px;border:1.5px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;transition:.15s}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#231a06;box-shadow:0 6px 16px rgba(218,165,75,.35)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.small{padding:8px 12px;min-height:38px;font-size:13px;border-radius:10px}
+.btn.danger{background:#fff;color:var(--err);border-color:rgba(179,38,30,.28)}
+.btn.block{width:100%}
+.btn .spinner{width:16px;height:16px;border-width:2px;margin:0;border-top-color:currentColor}
 
-.btn{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:10px;padding:10px 16px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.gold{background:var(--gold);color:var(--ink)}
-.btn.gold:hover{filter:brightness(1.05)}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.btn.small{padding:6px 10px;font-size:13px}
-.btn.danger{background:#fff;color:var(--err);border-color:rgba(179,38,30,.35)}
+/* شريط الحفظ الثابت */
+.savebar{position:fixed;inset-inline:0;bottom:0;z-index:28;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 13px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;box-shadow:0 -6px 24px rgba(5,39,47,.08)}
+.savebar .state{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px}
+.savebar .state.ok{color:var(--ok)}
+.savebar .state.err{color:var(--err)}
+.savebar .state .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.savebar .btn{flex:0 0 auto;min-width:132px}
 
-.savebar{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;background:linear-gradient(to top,#F3EFE6 60%,rgba(243,239,230,0));padding:12px 0}
-.save-state{font-size:13.5px;color:var(--ok)}
+/* المعرض */
+.gallery-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:640px){.gallery-list{grid-template-columns:repeat(3,1fr)}}
+.gitem{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.gitem img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#EEE9DE}
+.gbody{padding:8px;display:flex;flex-direction:column;gap:7px}
+.gbody input{padding:8px 10px;font-size:13px;min-height:38px;margin:0}
+.grow{display:flex;gap:6px}
+.grow .btn{flex:1;min-height:36px;padding:6px 4px;font-size:12.5px}
+.upload-box{border:1.5px dashed var(--gold);background:#FFFBF0;border-radius:14px;padding:14px;display:grid;gap:10px}
+.upload-box .file{font-size:13px;font-weight:600;color:var(--muted)}
 
-.preview{margin-top:6px;border-radius:10px;overflow:hidden}
-.preview .bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#DAA54B,#f0c877);color:#0A0A0B;font-weight:700;font-size:14.5px}
-
-.gallery-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
-.gitem{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.gitem img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
-.gitem .gbody{padding:8px;display:flex;flex-direction:column;gap:6px}
-.gitem input{margin:0;padding:6px 8px;font-size:13px}
-.gitem .grow{display:flex;gap:6px;justify-content:space-between}
-
-.upload-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:720px){.upload-row{grid-template-columns:1fr}}
-.upload-row input[type=file]{padding:8px;background:#FCFAF6;border:1px solid var(--line);border-radius:10px;font-family:inherit}
-
+/* المنتجات */
 .products-list{display:grid;gap:12px}
-.pitem{border:1px solid var(--line);border-radius:12px;padding:12px;background:#FCFAF6}
-.pitem .prow{display:grid;grid-template-columns:1fr 1fr 120px;gap:10px}
-@media(max-width:720px){.pitem .prow{grid-template-columns:1fr}}
-.pitem .pfoot{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
-.pitem img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#eee}
-.pitem .pimg{display:flex;align-items:center;gap:8px;font-size:13px;color:#6b6b6b}
+.pitem{border:1px solid var(--line);border-radius:14px;background:#FCFBF7;overflow:hidden;box-shadow:var(--shadow)}
+.phead{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;background:#fff}
+.phead img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#EEE9DE;flex:0 0 auto}
+.phead .ptxt{flex:1;min-width:0}
+.phead .ptxt b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phead .ptxt span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.pill{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);flex:0 0 auto}
+.pill.off{background:#F1EFE9;color:var(--muted)}
+.pbody{display:none;padding:12px;border-top:1px solid var(--line)}
+.pitem.open .pbody{display:block}
+.pitem.open .phead{border-bottom:1px solid var(--line)}
+.pfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 
-.toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50}
+/* مودال التأكيد */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,39,47,.55);display:grid;place-items:center;padding:20px;animation:fade .15s ease}
+.modal-box{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-box h3{margin:0 0 6px;font-size:17px;color:var(--navy);font-weight:800}
+.modal-box p{margin:0 0 18px;color:#4B5563;font-size:14px;font-weight:600}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1}
+
+/* توست */
+.toast{position:fixed;inset-inline:0;bottom:104px;margin:auto;width:max-content;max-width:calc(100% - 26px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);z-index:70;display:flex;align-items:center;gap:9px;animation:pop .18s ease}
+.toast.ok{background:var(--ok)}
 .toast.err{background:var(--err)}
-.help{margin:0;padding-inline-start:20px;display:grid;gap:10px;font-size:15px;line-height:1.7}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.empty{text-align:center;color:var(--muted);font-weight:600;font-size:13.5px;padding:18px;border:1.5px dashed var(--line);border-radius:14px}
+.help{margin:0;padding-inline-start:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.75;font-weight:600;color:#374151}
 .help li::marker{color:var(--gold);font-weight:800}
 
 </style>
 </head>
 <body>
-<div id="boot" class="boot">جاري التحميل…</div>
+<div id="boot" class="boot"><div><div class="spinner"></div><p>جاري التحميل…</p></div></div>
 
-<!-- تسجيل الدخول -->
+<!-- ===== تسجيل الدخول ===== -->
 <section id="loginView" class="login" hidden>
   <form id="loginForm" class="login-card" autocomplete="on">
     <img src="../assets/ramah-emblem.webp" alt="أكاديمية رماح" class="login-logo">
     <h1>لوحة تحكم أكاديمية رماح</h1>
     <p class="login-sub">تسجيل دخول إدارة الموقع</p>
     <label>الإيميل
-      <input id="loginEmail" type="email" required autocomplete="username" placeholder="name@example.com">
+      <input id="loginEmail" type="email" required autocomplete="username" placeholder="name@example.com" inputmode="email">
     </label>
     <label>الباسورد
       <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••">
     </label>
-    <button type="submit" class="btn gold" id="loginBtn">دخول</button>
+    <button type="submit" class="btn gold block" id="loginBtn">دخول</button>
     <p class="login-err" id="loginErr" hidden></p>
   </form>
 </section>
 
-<!-- اللوحة -->
+<!-- ===== اللوحة ===== -->
 <div id="appView" hidden>
   <header class="topbar">
     <div class="brand">
       <img src="../assets/ramah-emblem.webp" alt="">
-      <div><b>لوحة تحكم أكاديمية رماح</b><span id="whoami"></span></div>
+      <div><b>لوحة تحكم رماح</b><span id="whoami"></span></div>
     </div>
     <div class="top-actions">
-      <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">فتح الموقع ↗</a>
-      <button class="btn ghost" id="passBtn" type="button">تغيير الباسورد</button>
-      <button class="btn ghost" id="logoutBtn" type="button">خروج</button>
+      <a class="icon-btn" href="../index.html" target="_blank" rel="noopener" title="فتح الموقع">↗</a>
+      <button class="icon-btn" id="logoutBtn" type="button" title="خروج">خروج</button>
     </div>
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab is-active" data-tab="texts">نصوص الموقع</button>
-    <button class="tab" data-tab="banner">العرض / البانر</button>
-    <button class="tab" data-tab="video">الفيديو</button>
-    <button class="tab" data-tab="gallery">المعرض</button>
-    <button class="tab" data-tab="store">المتجر</button>
+    <button class="tab is-active" data-tab="texts">النصوص<span class="dot"></span></button>
+    <button class="tab" data-tab="banner">العرض<span class="dot"></span></button>
+    <button class="tab" data-tab="video">الفيديو<span class="dot"></span></button>
+    <button class="tab" data-tab="gallery">المعرض<span class="dot"></span></button>
+    <button class="tab" data-tab="store">المتجر<span class="dot"></span></button>
     <button class="tab" data-tab="help">مساعدة</button>
   </nav>
 
   <main class="wrap">
-    <!-- نصوص -->
+    <!-- ===== النصوص ===== -->
     <section class="pane is-active" data-pane="texts">
+      <div class="pane-head"><h2>نصوص الموقع</h2><p>أي تعديل هنا يظهر للزوار على طول بعد الحفظ.</p></div>
+
       <div class="card">
-        <h2>الواجهة الرئيسية</h2>
-        <label>العنوان (يقبل &lt;br&gt; و &lt;em&gt;)
+        <h3><span class="num">١</span> الواجهة الرئيسية</h3>
+        <p class="card-sub">أول حاجة الزائر بيشوفها.</p>
+        <label>العنوان <span class="hint">يقبل &lt;br&gt; لسطر جديد و &lt;em&gt; للكلمة الذهبية</span>
           <textarea id="heroTitle" rows="2"></textarea>
         </label>
-        <label>السطر تحت العنوان
-          <input id="heroLine" type="text">
-        </label>
-        <label>الوصف
-          <textarea id="heroDesc" rows="3"></textarea>
-        </label>
-        <label>السطر الصغير تحت الأزرار
-          <input id="heroFootnote" type="text">
-        </label>
+        <label>السطر تحت العنوان<input id="heroLine" type="text"></label>
+        <label>الوصف<textarea id="heroDesc" rows="3"></textarea></label>
+        <label>السطر الصغير تحت الأزرار<input id="heroFootnote" type="text"></label>
       </div>
 
       <div class="card">
-        <h2>عن الأكاديمية</h2>
-        <label>العنوان
-          <input id="aboutTitle" type="text">
-        </label>
-        <label>الجملة التعريفية (الكبيرة)
-          <textarea id="aboutLead" rows="3"></textarea>
-        </label>
-        <label>الفقرة التانية
-          <textarea id="aboutText" rows="3"></textarea>
-        </label>
-        <label>تعليق الصورة
-          <input id="aboutCaption" type="text">
-        </label>
+        <h3><span class="num">٢</span> عن الأكاديمية</h3>
+        <label>العنوان<input id="aboutTitle" type="text"></label>
+        <label>الجملة التعريفية الكبيرة<textarea id="aboutLead" rows="3"></textarea></label>
+        <label>الفقرة التانية<textarea id="aboutText" rows="3"></textarea></label>
+        <label>تعليق الصورة<input id="aboutCaption" type="text"></label>
       </div>
 
       <div class="card">
-        <h2>البرامج التدريبية</h2>
-        <label>السطر التعريفي
-          <input id="programsSub" type="text">
-        </label>
+        <h3><span class="num">٣</span> البرامج التدريبية</h3>
+        <label>السطر التعريفي<input id="programsSub" type="text"></label>
+        <div class="divider"></div>
         <div id="programsEditor" class="subgrid"></div>
       </div>
 
       <div class="card">
-        <h2>الفيلم + الحجز والتواصل</h2>
-        <label>عنوان الفيلم
-          <input id="filmTitle" type="text">
-        </label>
-        <label>وصف الفيلم
-          <input id="filmSub" type="text">
-        </label>
-        <label>جملة الحجز
-          <input id="bookingLead" type="text">
-        </label>
+        <h3><span class="num">٤</span> الفيلم والحجز والتواصل</h3>
+        <label>عنوان الفيلم<input id="filmTitle" type="text"></label>
+        <label>وصف الفيلم<input id="filmSub" type="text"></label>
+        <div class="divider"></div>
+        <label>جملة الحجز<input id="bookingLead" type="text"></label>
         <div class="row3">
-          <label>هاتف الحجز
-            <input id="bookingPhone" type="tel">
-          </label>
-          <label>مواعيد الحصص
-            <input id="bookingHours" type="text">
-          </label>
-          <label>ملاحظة المواعيد
-            <input id="bookingHoursNote" type="text">
-          </label>
+          <label>هاتف الحجز<input id="bookingPhone" type="tel" inputmode="tel"></label>
+          <label>مواعيد الحصص<input id="bookingHours" type="text"></label>
+          <label>ملاحظة المواعيد<input id="bookingHoursNote" type="text"></label>
         </div>
-        <label>العنوان
-          <input id="bookingAddress" type="text">
-        </label>
-      </div>
-
-      <div class="savebar">
-        <button class="btn gold" id="saveTexts" type="button">حفظ النصوص</button>
-        <span class="save-state" id="textsState"></span>
+        <label>العنوان<input id="bookingAddress" type="text"></label>
       </div>
     </section>
 
-    <!-- بانر -->
+    <!-- ===== البانر ===== -->
     <section class="pane" data-pane="banner">
+      <div class="pane-head"><h2>العرض / البانر</h2><p>شريط ذهبي فوق الصفحة الرئيسية، مناسب للعروض والمناسبات.</p></div>
       <div class="card">
-        <h2>عرض / بانر أعلى الموقع</h2>
-        <p class="hint">شريط ذهبي بيظهر فوق الصفحة الرئيسية. مناسب للعروض والمناسبات.</p>
-        <label class="check"><input id="bannerOn" type="checkbox"> تشغيل البانر</label>
-        <label>الكلمة الصغيرة (مثال: عرض)
-          <input id="bannerLabel" type="text">
-        </label>
-        <label>نص العرض
-          <input id="bannerText" type="text">
-        </label>
-        <label>اللينك (اختياري)
-          <input id="bannerLink" type="url" placeholder="https://">
-        </label>
-        <div class="preview" id="bannerPreview"></div>
-      </div>
-      <div class="savebar">
-        <button class="btn gold" id="saveBanner" type="button">حفظ البانر</button>
-        <span class="save-state" id="bannerState"></span>
+        <label class="check"><input id="bannerOn" type="checkbox"> تشغيل البانر على الموقع</label>
+        <label>الكلمة الصغيرة <span class="hint">مثال: عرض / جديد</span><input id="bannerLabel" type="text"></label>
+        <label>نص العرض<input id="bannerText" type="text"></label>
+        <label>اللينك (اختياري)<input id="bannerLink" type="url" placeholder="https://" inputmode="url"></label>
+        <div class="divider"></div>
+        <p class="card-sub" style="margin:0 0 8px">معاينة:</p>
+        <div id="bannerPreview"></div>
       </div>
     </section>
 
-    <!-- فيديو -->
+    <!-- ===== الفيديو ===== -->
     <section class="pane" data-pane="video">
+      <div class="pane-head"><h2>فيديو الأكاديمية</h2><p>فيديو الهيرو في الصفحة الرئيسية.</p></div>
       <div class="card">
-        <h2>فيديو الأكاديمية</h2>
-        <p class="hint">حط لينك يوتيوب (عادي أو Shorts) أو لينك فيديو مباشر ينتهي بـ mp4. سيبه فاضي عشان يفضل الفيديو الحالي.</p>
-        <label>لينك الفيديو
-          <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        <label>لينك الفيديو <span class="hint">يوتيوب (عادي أو Shorts) أو ملف mp4. سيبه فاضي عشان يفضل الفيديو الحالي.</span>
+          <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." inputmode="url">
         </label>
-      </div>
-      <div class="savebar">
-        <button class="btn gold" id="saveVideo" type="button">حفظ الفيديو</button>
-        <span class="save-state" id="videoState"></span>
       </div>
     </section>
 
-    <!-- معرض -->
+    <!-- ===== المعرض ===== -->
     <section class="pane" data-pane="gallery">
+      <div class="pane-head"><h2>صور المعرض</h2><p>ارفع صورة من التليفون (بتتصغّر تلقائي)، والترتيب من فوق لتحت هو ترتيب الظهور.</p></div>
       <div class="card">
-        <h2>صور المعرض</h2>
-        <p class="hint">ارفع صورة من جهازك (بتتصغّر تلقائيًا) واكتب تعليق. الترتيب من فوق لتحت هو ترتيب الظهور.</p>
-        <div class="upload-row">
-          <input id="galleryFile" type="file" accept="image/*">
-          <input id="galleryCaption" type="text" placeholder="تعليق الصورة (اختياري)">
-          <button class="btn gold" id="addGallery" type="button">إضافة صورة</button>
+        <div class="upload-box">
+          <label style="margin:0">اختار صورة<input id="galleryFile" type="file" accept="image/*" class="file"></label>
+          <label style="margin:0">تعليق الصورة (اختياري)<input id="galleryCaption" type="text" placeholder="مثال: لحظة تدريب داخل الحلبة"></label>
+          <button class="btn navy block" id="addGallery" type="button">+ إضافة الصورة</button>
         </div>
         <div id="galleryList" class="gallery-list"></div>
-      </div>
-      <div class="savebar">
-        <button class="btn gold" id="saveGallery" type="button">حفظ المعرض</button>
-        <span class="save-state" id="galleryState"></span>
+        <p class="empty" id="galleryEmpty" hidden>مفيش صور في المعرض لسه.</p>
       </div>
     </section>
 
-    <!-- متجر -->
+    <!-- ===== المتجر ===== -->
     <section class="pane" data-pane="store">
+      <div class="pane-head"><h2>منتجات المتجر</h2><p>اضغط على أي منتج عشان تفتحه وتعدّل. السعر بالجنيه.</p></div>
       <div class="card">
-        <h2>منتجات المتجر</h2>
-        <p class="hint">أضف أو عدّل أو امسح منتج. السعر بالجنيه. صورة المنتج اختيارية (لو مفيش، بتظهر صورة القسم).</p>
         <div id="productsList" class="products-list"></div>
-        <button class="btn gold" id="addProduct" type="button">+ منتج جديد</button>
-      </div>
-      <div class="savebar">
-        <button class="btn gold" id="saveProducts" type="button">حفظ المتجر</button>
-        <span class="save-state" id="storeState"></span>
+        <p class="empty" id="productsEmpty" hidden>مفيش منتجات لسه — ابدأ بإضافة منتج.</p>
+        <div style="margin-top:14px"><button class="btn ghost block" id="addProduct" type="button">+ إضافة منتج جديد</button></div>
       </div>
     </section>
 
+    <!-- ===== مساعدة ===== -->
     <section class="pane" data-pane="help">
+      <div class="pane-head"><h2>مساعدة</h2><p>طريقة الاستخدام في ٥ خطوات.</p></div>
       <div class="card">
-        <h2>طريقة الاستخدام في ٥ خطوات</h2>
         <ol class="help">
-          <li>افتح التاب اللي عايز تعدّله (نصوص / بانر / فيديو / معرض / متجر).</li>
-          <li>غيّر اللي تحبه، وبعدين اضغط زر «حفظ» اللي تحت الصفحة.</li>
-          <li>أول ما تظهر رسالة «تم الحفظ»، التغيير بيبقى ظاهر لكل الزوار على لينك الموقع على طول.</li>
-          <li>الصور بتتصغّر تلقائيًا وقت الرفع، فممكن ترفع صور من الموبايل عادي.</li>
-          <li>لو عايز تلغي عرض أو منتج مؤقتًا، شيل علامة «متاح» أو اقفل البانر — مش لازم تمسح.</li>
+          <li>افتح التاب اللي عايز تعدّله (النصوص / العرض / الفيديو / المعرض / المتجر).</li>
+          <li>غيّر اللي تحبه — هتلاقي زر «حفظ» ثابت تحت الشاشة.</li>
+          <li>أول ما تظهر رسالة «تم الحفظ»، التغيير بيبقى ظاهر لكل الزوار على لينك الموقع.</li>
+          <li>الصور بتتصغّر تلقائي وقت الرفع، فممكن ترفع صور من الموبايل عادي.</li>
+          <li>عشان تلغي عرض أو منتج مؤقتًا: اقفل البانر أو شيل علامة «متاح» — مش لازم تمسح.</li>
         </ol>
+        <div class="divider"></div>
+        <button class="btn ghost block" id="passBtn" type="button">تغيير باسورد الحساب</button>
       </div>
     </section>
   </main>
+
+  <div class="savebar" id="savebar">
+    <div class="state" id="saveState"><span class="dot"></span><span id="saveText">مفيش تغييرات</span></div>
+    <button class="btn gold" id="saveBtn" type="button" disabled>حفظ</button>
+  </div>
 
   <div id="toast" class="toast" hidden></div>
 </div>
@@ -310,9 +314,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(218,165,75,.6);bo
 window.RAMAH_FIREBASE = { apiKey: "AIzaSyA2tp7I1bzuBpnPv0vsCQAWyPeZOBVbesw", authDomain: "rimah-academy.firebaseapp.com", projectId: "rimah-academy", storageBucket: "rimah-academy.firebasestorage.app", messagingSenderId: "962151615430", appId: "1:962151615430:web:d28a8dfba98743ee8440c7" };
 </script>
 <script type="module">
-/* لوحة تحكم أكاديمية رماح */
+/* لوحة تحكم أكاديمية رماح — v2 */
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
 const cfg = window.RAMAH_FIREBASE;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const GROUPS = ['عدة الحصان', 'ملابس وأمان الفارس', 'العناية والإسطبل', 'التغذية والمكملات'];
 
 const [{ initializeApp }, authMod, fsMod] = await Promise.all([
   import(SDK + 'firebase-app.js'),
@@ -320,31 +327,88 @@ const [{ initializeApp }, authMod, fsMod] = await Promise.all([
   import(SDK + 'firebase-firestore.js')
 ]);
 const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, updatePassword } = authMod;
-const { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, deleteDoc, writeBatch } = fsMod;
+const { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, writeBatch } = fsMod;
 
 const app = initializeApp(cfg);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => Array.from(document.querySelectorAll(s));
-const GROUPS = ['عدة الحصان', 'ملابس وأمان الفارس', 'العناية والإسطبل', 'التغذية والمكملات'];
+const state = {
+  site: {}, products: [], gallery: [], user: null,
+  dirty: { texts: false, banner: false, video: false, gallery: false, store: false },
+  active: 'texts', saving: false
+};
 
-const state = { site: {}, products: [], gallery: [], user: null };
-
-/* ---------- أدوات ---------- */
-function toast(msg, isErr) {
+/* ---------- أدوات واجهة ---------- */
+let toastTimer;
+function toast(msg, type = 'ok') {
   const t = $('#toast');
-  t.textContent = msg;
-  t.className = 'toast' + (isErr ? ' err' : '');
+  t.className = 'toast ' + type;
+  t.textContent = (type === 'ok' ? '✓ ' : '! ') + msg;
   t.hidden = false;
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => { t.hidden = true; }, 3800);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 3600);
 }
-function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
-function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; }
-function stateMsg(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt || ''; }
+function busy(btn, on, label) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.label = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>' + (label || ' جاري الحفظ…');
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+  }
+}
+function confirmDialog(title, text, danger = true) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'modal';
+    wrap.innerHTML = `<div class="modal-box"><h3></h3><p></p><div class="modal-actions">
+      <button class="btn ghost" data-no>إلغاء</button>
+      <button class="btn ${danger ? 'danger' : 'navy'}" data-yes>${danger ? 'حذف' : 'تأكيد'}</button></div></div>`;
+    wrap.querySelector('h3').textContent = title;
+    wrap.querySelector('p').textContent = text;
+    document.body.appendChild(wrap);
+    const done = (v) => { wrap.remove(); resolve(v); };
+    wrap.querySelector('[data-no]').onclick = () => done(false);
+    wrap.querySelector('[data-yes]').onclick = () => done(true);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) done(false); });
+  });
+}
+const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
 
+/* ---------- حالة الحفظ ---------- */
+function anyDirty() { return Object.values(state.dirty).some(Boolean); }
+function refreshSavebar() {
+  const btn = $('#saveBtn'), st = $('#saveState'), txt = $('#saveText');
+  const labels = { texts: 'حفظ النصوص', banner: 'حفظ العرض', video: 'حفظ الفيديو', gallery: 'حفظ المعرض', store: 'حفظ المتجر', help: 'حفظ' };
+  const dirty = state.dirty[state.active];
+  st.className = 'state' + (dirty ? '' : ' ok');
+  if (state.saving) { txt.textContent = 'جاري الحفظ…'; btn.disabled = true; return; }
+  if (state.active === 'help') { txt.textContent = 'مفيش حاجة للحفظ هنا'; btn.disabled = true; btn.textContent = 'حفظ'; return; }
+  txt.textContent = dirty ? 'فيه تعديلات لسه متحفظتش' : 'كل حاجة متحفظة';
+  btn.textContent = labels[state.active] || 'حفظ';
+  btn.disabled = !dirty;
+  $$('#tabs .tab').forEach((t) => t.classList.toggle('has-changes', !!state.dirty[t.dataset.tab]));
+}
+function markDirty(pane) {
+  if (pane) state.dirty[pane] = true;
+  refreshSavebar();
+}
+function clearDirty(pane) {
+  state.dirty[pane] = false;
+  refreshSavebar();
+}
+window.addEventListener('beforeunload', (e) => { if (anyDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- الصور ---------- */
+function imgSrc(src) {
+  const s = String(src || '');
+  if (!s || s.startsWith('data:') || /^https?:/i.test(s)) return s;
+  return '../' + s.replace(/^\.\//, '').replace(/^\//, '');
+}
 async function compressImage(file, maxSide = 1280, quality = 0.82) {
   const bitmap = await createImageBitmap(file);
   let { width, height } = bitmap;
@@ -354,7 +418,6 @@ async function compressImage(file, maxSide = 1280, quality = 0.82) {
   canvas.width = width; canvas.height = height;
   canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height);
   let out = canvas.toDataURL('image/webp', quality);
-  if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', quality);
   let q = quality;
   while (out.length > 620000 && q > 0.4) {
     q -= 0.12;
@@ -363,71 +426,52 @@ async function compressImage(file, maxSide = 1280, quality = 0.82) {
   return out;
 }
 
-/* ---------- تسجيل الدخول ---------- */
+/* ---------- الدخول ---------- */
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const err = $('#loginErr');
-  err.hidden = true;
-  $('#loginBtn').disabled = true;
+  const err = $('#loginErr'); const btn = $('#loginBtn');
+  err.hidden = true; busy(btn, true, ' جاري الدخول…');
   try {
     await signInWithEmailAndPassword(auth, val('loginEmail'), document.getElementById('loginPass').value);
   } catch (ex) {
     err.hidden = false;
     const code = (ex && ex.code) || '';
-    err.textContent = /wrong-password|invalid-credential|invalid-login/.test(code)
-      ? 'الإيميل أو الباسورد غلط.'
-      : /too-many-requests/.test(code)
-        ? 'محاولات كتير. استنى شوية وحاول تاني.'
-        : 'مش قادر أسجل الدخول. اتأكد من النت وحاول تاني.';
-  } finally {
-    $('#loginBtn').disabled = false;
-  }
+    err.textContent = /wrong-password|invalid-credential|invalid-login/.test(code) ? 'الإيميل أو الباسورد غلط.'
+      : /too-many-requests/.test(code) ? 'محاولات كتير — استنى شوية وحاول تاني.'
+      : 'مش قادر أسجل الدخول — اتأكد من النت وحاول تاني.';
+  } finally { busy(btn, false); }
 });
-
-$('#logoutBtn').addEventListener('click', () => signOut(auth));
-
+$('#logoutBtn').addEventListener('click', async () => {
+  if (anyDirty() && !(await confirmDialog('فيه تعديلات متحفظتش', 'لو خرجت هتضيع. تحب تخرج؟', false))) return;
+  signOut(auth);
+});
 $('#passBtn').addEventListener('click', async () => {
   const np = prompt('باسورد جديد (٦ حروف على الأقل):');
   if (!np) return;
-  if (np.length < 6) return toast('الباسورد لازم ٦ حروف على الأقل', true);
+  if (np.length < 6) return toast('الباسورد لازم ٦ حروف على الأقل', 'err');
   try { await updatePassword(state.user, np); toast('تم تغيير الباسورد'); }
-  catch (ex) { toast('محتاج تسجل خروج ودخول تاني وبعدها غيّر الباسورد', true); }
+  catch (ex) { toast('محتاج تسجل خروج ودخول تاني وبعدها غيّر الباسورد', 'err'); }
 });
 
 onAuthStateChanged(auth, async (user) => {
   state.user = user;
   $('#boot').hidden = true;
-  if (!user) {
-    $('#loginView').hidden = false;
-    $('#appView').hidden = true;
-    return;
-  }
-  $('#loginView').hidden = true;
-  $('#appView').hidden = false;
+  if (!user) { $('#loginView').hidden = false; $('#appView').hidden = true; return; }
+  $('#loginView').hidden = true; $('#appView').hidden = false;
   $('#whoami').textContent = user.email || '';
   await loadAll();
 });
 
 /* ---------- قيم البداية من الموقع الحالي ---------- */
-function imgSrc(src) {
-  const s = String(src || '');
-  if (!s || s.startsWith('data:') || /^https?:/i.test(s)) return s;
-  return '../' + s.replace(/^\.\.\//, '').replace(/^\//, '');
-}
-
 function mergeDeep(base, over) {
   const out = Object.assign({}, base || {});
   Object.keys(over || {}).forEach((k) => {
     const v = over[k];
-    if (v && typeof v === 'object' && !Array.isArray(v) && base && typeof base[k] === 'object' && !Array.isArray(base[k])) {
-      out[k] = mergeDeep(base[k], v);
-    } else if (v !== undefined && v !== null && v !== '') {
-      out[k] = v;
-    }
+    if (v && typeof v === 'object' && !Array.isArray(v) && base && typeof base[k] === 'object' && !Array.isArray(base[k])) out[k] = mergeDeep(base[k], v);
+    else if (v !== undefined && v !== null && v !== '') out[k] = v;
   });
   return out;
 }
-
 async function loadDefaults() {
   const out = { site: {}, products: [], gallery: [] };
   try {
@@ -455,17 +499,12 @@ async function loadDefaults() {
       }
     };
     out.gallery = Array.from(d.querySelectorAll('.ramah-gallery [data-lightbox]')).map((b, i) => ({
-      src: b.getAttribute('data-lightbox') || '',
-      caption: b.getAttribute('data-caption') || '',
-      order: i
+      src: b.getAttribute('data-lightbox') || '', caption: b.getAttribute('data-caption') || '', order: i
     }));
   } catch (e) {}
   try {
     const list = await (await fetch('../assets/store.json', { cache: 'no-store' })).json();
-    out.products = list.map((p, i) => ({
-      name: p.ar || '', group: p.group || GROUPS[0], price: p.price || 0,
-      desc: '', url: p.url || '', image: '', available: true, order: i
-    }));
+    out.products = list.map((p, i) => ({ name: p.ar || '', group: p.group || GROUPS[0], price: p.price || 0, desc: '', url: p.url || '', image: '', available: true, order: i }));
   } catch (e) {}
   return out;
 }
@@ -479,15 +518,15 @@ async function loadAll() {
       getDocs(query(collection(db, 'gallery'), orderBy('order'))).catch(() => getDocs(collection(db, 'gallery'))),
       loadDefaults()
     ]);
-    state.defaults = defaults;
     state.site = mergeDeep(defaults.site, siteSnap.exists() ? siteSnap.data() : {});
     const fsProducts = prodSnap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
     const fsGallery = galSnap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
     state.products = fsProducts.length ? fsProducts : defaults.products;
     state.gallery = fsGallery.length ? fsGallery : defaults.gallery;
     renderAll();
+    refreshSavebar();
   } catch (e) {
-    toast('مش قادر أحمّل البيانات: ' + (e.message || e), true);
+    toast('مش قادر أحمّل البيانات: ' + (e.message || e), 'err');
   }
 }
 
@@ -519,16 +558,19 @@ function renderPrograms(cards) {
   ];
   base.forEach((c, i) => {
     const box = document.createElement('div');
-    box.className = 'subcard';
-    box.innerHTML = `
-      <h3>البرنامج ${i + 1}</h3>
-      <label>العنوان<input type="text" data-p="title" data-i="${i}" value=""></label>
-      <label>الوصف<textarea rows="2" data-p="text" data-i="${i}"></textarea></label>
-      <label>النقاط (سطر لكل نقطة)<textarea rows="3" data-p="points" data-i="${i}"></textarea></label>`;
+    box.className = 'card';
+    box.style.boxShadow = 'none';
+    box.style.margin = '0 0 12px';
+    box.style.background = '#FCFBF7';
+    box.innerHTML = `<h3><span class="num">${i + 1}</span> البرنامج ${i + 1}</h3>
+      <label>العنوان<input type="text" data-p="title"></label>
+      <label>الوصف<textarea rows="2" data-p="text"></textarea></label>
+      <label>النقاط <span class="hint">سطر لكل نقطة</span><textarea rows="3" data-p="points"></textarea></label>`;
     host.appendChild(box);
     box.querySelector('[data-p="title"]').value = c.title || '';
     box.querySelector('[data-p="text"]').value = c.text || '';
     box.querySelector('[data-p="points"]').value = (c.points || []).join('\n');
+    box.querySelectorAll('input,textarea').forEach((el) => el.addEventListener('input', () => markDirty('texts')));
   });
 }
 
@@ -536,100 +578,96 @@ function renderBannerPreview() {
   const p = $('#bannerPreview');
   const on = $('#bannerOn').checked, text = val('bannerText'), label = val('bannerLabel');
   p.innerHTML = '';
-  if (!on || !text) { p.innerHTML = '<p class="hint">البانر مقفول أو فاضي.</p>'; return; }
+  if (!on || !text) { p.innerHTML = '<p class="empty">البانر مقفول أو فاضي</p>'; return; }
   const bar = document.createElement('div');
-  bar.className = 'bar';
+  bar.style.cssText = 'display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px;background:linear-gradient(90deg,#DAA54B,#F0C877);color:#231a06;font-weight:800;border-radius:12px';
   bar.textContent = (label ? label + ': ' : '') + text;
   p.appendChild(bar);
 }
-['bannerOn', 'bannerText', 'bannerLabel'].forEach((id) => document.getElementById(id).addEventListener('input', renderBannerPreview));
-$('#bannerOn').addEventListener('change', renderBannerPreview);
+['bannerOn', 'bannerText', 'bannerLabel'].forEach((id) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => { renderBannerPreview(); markDirty('banner'); });
+  el.addEventListener('change', () => { renderBannerPreview(); markDirty('banner'); });
+});
 
 /* ---------- المعرض ---------- */
 function renderGallery() {
   const host = $('#galleryList');
   host.innerHTML = '';
+  $('#galleryEmpty').hidden = state.gallery.length > 0;
   state.gallery.forEach((g, i) => {
     const el = document.createElement('div');
     el.className = 'gitem';
     el.innerHTML = `<img src="${imgSrc(g.src)}" alt="">
       <div class="gbody">
-        <input type="text" placeholder="تعليق" value="">
+        <input type="text" placeholder="تعليق الصورة" value="">
         <div class="grow">
-          <button class="btn small ghost" style="color:#05272F;border-color:rgba(5,39,47,.3)" data-act="up">↑</button>
-          <button class="btn small ghost" style="color:#05272F;border-color:rgba(5,39,47,.3)" data-act="down">↓</button>
+          <button class="btn small ghost" data-act="up" title="لأعلى">↑</button>
+          <button class="btn small ghost" data-act="down" title="لأسفل">↓</button>
           <button class="btn small danger" data-act="del">حذف</button>
         </div>
       </div>`;
     host.appendChild(el);
     const cap = el.querySelector('input');
     cap.value = g.caption || '';
-    cap.addEventListener('input', () => { state.gallery[i].caption = cap.value; });
-    el.querySelector('[data-act="up"]').addEventListener('click', () => { if (i > 0) { const t = state.gallery[i - 1]; state.gallery[i - 1] = state.gallery[i]; state.gallery[i] = t; renderGallery(); } });
-    el.querySelector('[data-act="down"]').addEventListener('click', () => { if (i < state.gallery.length - 1) { const t = state.gallery[i + 1]; state.gallery[i + 1] = state.gallery[i]; state.gallery[i] = t; renderGallery(); } });
-    el.querySelector('[data-act="del"]').addEventListener('click', () => { if (confirm('تحذف الصورة؟')) { state.gallery.splice(i, 1); renderGallery(); } });
+    cap.addEventListener('input', () => { state.gallery[i].caption = cap.value; markDirty('gallery'); });
+    el.querySelector('[data-act="up"]').addEventListener('click', () => { if (i > 0) { const t = state.gallery[i - 1]; state.gallery[i - 1] = state.gallery[i]; state.gallery[i] = t; renderGallery(); markDirty('gallery'); } });
+    el.querySelector('[data-act="down"]').addEventListener('click', () => { if (i < state.gallery.length - 1) { const t = state.gallery[i + 1]; state.gallery[i + 1] = state.gallery[i]; state.gallery[i] = t; renderGallery(); markDirty('gallery'); } });
+    el.querySelector('[data-act="del"]').addEventListener('click', async () => {
+      if (await confirmDialog('حذف الصورة', 'الصورة هتتشال من المعرض بعد الحفظ. تحب تكمل؟')) {
+        state.gallery.splice(i, 1); renderGallery(); markDirty('gallery');
+      }
+    });
   });
 }
 
 $('#addGallery').addEventListener('click', async () => {
   const input = $('#galleryFile');
-  if (!input.files || !input.files[0]) return toast('اختار صورة الأول', true);
+  if (!input.files || !input.files[0]) return toast('اختار صورة الأول', 'err');
+  const btn = $('#addGallery'); busy(btn, true, ' جاري التجهيز…');
   try {
     const src = await compressImage(input.files[0]);
     state.gallery.push({ src, caption: val('galleryCaption'), order: state.gallery.length });
     input.value = ''; $('#galleryCaption').value = '';
-    renderGallery();
-    toast('الصورة اتضافت — اضغط «حفظ المعرض»');
-  } catch (e) { toast('مش قادر أقرا الصورة', true); }
-});
-
-$('#saveGallery').addEventListener('click', async () => {
-  try {
-    stateMsg('galleryState', 'جاري الحفظ…');
-    const existing = await getDocs(collection(db, 'gallery'));
-    const keep = new Set(state.gallery.filter((g) => g.id).map((g) => g.id));
-    const batch = writeBatch(db);
-    existing.docs.forEach((d) => { if (!keep.has(d.id)) batch.delete(d.ref); });
-    await batch.commit();
-    for (let i = 0; i < state.gallery.length; i++) {
-      const g = state.gallery[i];
-      const ref = g.id ? doc(db, 'gallery', g.id) : doc(collection(db, 'gallery'));
-      await setDoc(ref, { src: g.src, caption: g.caption || '', order: i }, { merge: true });
-      state.gallery[i].id = ref.id;
-    }
-    renderGallery();
-    stateMsg('galleryState', 'تم الحفظ ✓');
-    toast('تم حفظ المعرض');
-  } catch (e) { stateMsg('galleryState', ''); toast('فشل الحفظ: ' + (e.message || e), true); }
+    renderGallery(); markDirty('gallery');
+    toast('الصورة اتضافت — اضغط حفظ');
+  } catch (e) { toast('مش قادر أقرا الصورة', 'err'); }
+  finally { busy(btn, false); }
 });
 
 /* ---------- المنتجات ---------- */
 function renderProducts() {
   const host = $('#productsList');
   host.innerHTML = '';
+  $('#productsEmpty').hidden = state.products.length > 0;
   state.products.forEach((p, i) => {
     const el = document.createElement('div');
-    el.className = 'pitem';
+    el.className = 'pitem' + (p._open ? ' open' : '');
     el.innerHTML = `
-      <div class="prow">
+      <div class="phead">
+        <img src="${imgSrc(p.image)}" alt="">
+        <div class="ptxt"><b></b><span></span></div>
+        <span class="pill ${p.available === false ? 'off' : ''}">${p.available === false ? 'موقوف' : 'متاح'}</span>
+      </div>
+      <div class="pbody">
         <label>اسم المنتج<input type="text" data-f="name"></label>
-        <label>القسم<select data-f="group">${GROUPS.map((g) => `<option>${g}</option>`).join('')}</select></label>
-        <label>السعر (ج.م)<input type="text" inputmode="numeric" data-f="price"></label>
-      </div>
-      <label>وصف قصير<input type="text" data-f="desc"></label>
-      <div class="prow">
-        <label>لينك المورد (اختياري)<input type="url" data-f="url"></label>
-        <label>صورة المنتج<input type="file" accept="image/*" data-f="file"></label>
-        <div class="pimg"><img src="${imgSrc(p.image)}" alt=""><label class="check"><input type="checkbox" data-f="available"> متاح</label></div>
-      </div>
-      <div class="pfoot"><span class="hint" style="margin:0">ترتيب ${i + 1}</span>
-        <span>
-          <button class="btn small ghost" style="color:#05272F;border-color:rgba(5,39,47,.3)" data-act="up">↑</button>
-          <button class="btn small ghost" style="color:#05272F;border-color:rgba(5,39,47,.3)" data-act="down">↓</button>
-          <button class="btn small danger" data-act="del">حذف</button>
-        </span>
+        <div class="row3">
+          <label>القسم<select data-f="group">${GROUPS.map((g) => `<option>${g}</option>`).join('')}</select></label>
+          <label>السعر (ج.م)<input type="text" inputmode="numeric" data-f="price"></label>
+          <label>لينك المورد (اختياري)<input type="url" data-f="url" inputmode="url"></label>
+        </div>
+        <label>وصف قصير<input type="text" data-f="desc"></label>
+        <label>صورة المنتج <span class="hint">بتتصغّر تلقائي</span><input type="file" accept="image/*" data-f="file" class="file"></label>
+        <label class="check"><input type="checkbox" data-f="available"> متاح للعرض</label>
+        <div class="pfoot">
+          <button class="btn small ghost" data-act="up">↑ لفوق</button>
+          <button class="btn small ghost" data-act="down">↓ لتحت</button>
+          <button class="btn small danger" data-act="del">حذف المنتج</button>
+        </div>
       </div>`;
     host.appendChild(el);
+    el.querySelector('.phead b').textContent = p.name || 'منتج بدون اسم';
+    el.querySelector('.ptxt span').textContent = (p.price ? Number(p.price).toLocaleString('en-US') + ' ج.م' : 'من غير سعر') + ' · ' + (p.group || '');
     const get = (f) => el.querySelector(`[data-f="${f}"]`);
     get('name').value = p.name || '';
     get('group').value = GROUPS.includes(p.group) ? p.group : GROUPS[0];
@@ -637,105 +675,139 @@ function renderProducts() {
     get('desc').value = p.desc || '';
     get('url').value = p.url || '';
     get('available').checked = p.available !== false;
-    get('name').addEventListener('input', () => { p.name = get('name').value; });
-    get('group').addEventListener('change', () => { p.group = get('group').value; });
-    get('price').addEventListener('input', () => { p.price = get('price').value; });
-    get('desc').addEventListener('input', () => { p.desc = get('desc').value; });
-    get('url').addEventListener('input', () => { p.url = get('url').value; });
-    get('available').addEventListener('change', () => { p.available = get('available').checked; });
+    el.querySelector('.phead').addEventListener('click', () => {
+      p._open = !p._open; el.classList.toggle('open', !!p._open);
+    });
+    get('name').addEventListener('input', () => { p.name = get('name').value; el.querySelector('.phead b').textContent = p.name || 'منتج بدون اسم'; markDirty('store'); });
+    get('group').addEventListener('change', () => { p.group = get('group').value; markDirty('store'); });
+    get('price').addEventListener('input', () => { p.price = get('price').value; markDirty('store'); });
+    get('desc').addEventListener('input', () => { p.desc = get('desc').value; markDirty('store'); });
+    get('url').addEventListener('input', () => { p.url = get('url').value; markDirty('store'); });
+    get('available').addEventListener('change', () => {
+      p.available = get('available').checked;
+      const pill = el.querySelector('.pill');
+      pill.textContent = p.available ? 'متاح' : 'موقوف';
+      pill.classList.toggle('off', !p.available);
+      markDirty('store');
+    });
     get('file').addEventListener('change', async () => {
       const f = get('file').files[0];
       if (!f) return;
       try {
         p.image = await compressImage(f, 1000, 0.8);
-        el.querySelector('.pimg img').src = imgSrc(p.image);
-        toast('الصورة جاهزة — اضغط «حفظ المتجر»');
-      } catch (e) { toast('مش قادر أقرا الصورة', true); }
+        el.querySelector('.phead img').src = imgSrc(p.image);
+        markDirty('store');
+        toast('الصورة جاهزة — اضغط حفظ');
+      } catch (e) { toast('مش قادر أقرا الصورة', 'err'); }
     });
-    el.querySelector('[data-act="up"]').addEventListener('click', () => { if (i > 0) { const t = state.products[i - 1]; state.products[i - 1] = state.products[i]; state.products[i] = t; renderProducts(); } });
-    el.querySelector('[data-act="down"]').addEventListener('click', () => { if (i < state.products.length - 1) { const t = state.products[i + 1]; state.products[i + 1] = state.products[i]; state.products[i] = t; renderProducts(); } });
-    el.querySelector('[data-act="del"]').addEventListener('click', () => { if (confirm('تحذف المنتج؟')) { state.products.splice(i, 1); renderProducts(); } });
+    el.querySelector('[data-act="up"]').addEventListener('click', () => { if (i > 0) { const t = state.products[i - 1]; state.products[i - 1] = state.products[i]; state.products[i] = t; renderProducts(); markDirty('store'); } });
+    el.querySelector('[data-act="down"]').addEventListener('click', () => { if (i < state.products.length - 1) { const t = state.products[i + 1]; state.products[i + 1] = state.products[i]; state.products[i] = t; renderProducts(); markDirty('store'); } });
+    el.querySelector('[data-act="del"]').addEventListener('click', async () => {
+      if (await confirmDialog('حذف المنتج', 'المنتج هيتشال من المتجر بعد الحفظ. تحب تكمل؟')) {
+        state.products.splice(i, 1); renderProducts(); markDirty('store');
+      }
+    });
   });
 }
 
 $('#addProduct').addEventListener('click', () => {
-  state.products.push({ name: '', group: GROUPS[0], price: '', desc: '', url: '', image: '', available: true, order: state.products.length });
-  renderProducts();
+  state.products.push({ name: '', group: GROUPS[0], price: '', desc: '', url: '', image: '', available: true, order: state.products.length, _open: true });
+  renderProducts(); markDirty('store');
+  const last = document.querySelectorAll('#productsList .pitem');
+  if (last.length) last[last.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
-$('#saveProducts').addEventListener('click', async () => {
-  try {
-    stateMsg('storeState', 'جاري الحفظ…');
-    const existing = await getDocs(collection(db, 'products'));
-    const keep = new Set(state.products.filter((p) => p.id).map((p) => p.id));
-    const batch = writeBatch(db);
-    existing.docs.forEach((d) => { if (!keep.has(d.id)) batch.delete(d.ref); });
-    await batch.commit();
-    for (let i = 0; i < state.products.length; i++) {
-      const p = state.products[i];
-      const data = {
-        name: p.name || '', group: p.group || GROUPS[0],
-        price: Number(String(p.price).replace(/[^\d.]/g, '')) || 0,
-        desc: p.desc || '', url: p.url || '', image: p.image || '',
-        available: p.available !== false, order: i
-      };
-      const ref = p.id ? doc(db, 'products', p.id) : doc(collection(db, 'products'));
-      await setDoc(ref, data, { merge: true });
-      state.products[i].id = ref.id;
-    }
-    renderProducts();
-    stateMsg('storeState', 'تم الحفظ ✓');
-    toast('تم حفظ المتجر');
-  } catch (e) { stateMsg('storeState', ''); toast('فشل الحفظ: ' + (e.message || e), true); }
-});
-
-/* ---------- حفظ النصوص والبانر والفيديو ---------- */
-async function saveSite(partial, stateId) {
-  try {
-    stateMsg(stateId, 'جاري الحفظ…');
-    await setDoc(doc(db, 'site', 'main'), Object.assign(partial, { updatedAt: Date.now() }), { merge: true });
-    state.site = Object.assign(state.site, partial);
-    stateMsg(stateId, 'تم الحفظ ✓');
-    toast('تم الحفظ — التغيير ظاهر على الموقع');
-  } catch (e) { stateMsg(stateId, ''); toast('فشل الحفظ: ' + (e.message || e), true); }
+/* ---------- الحفظ ---------- */
+async function saveSite(partial) {
+  await setDoc(doc(db, 'site', 'main'), Object.assign(partial, { updatedAt: Date.now() }), { merge: true });
+  state.site = mergeDeep(state.site, partial);
 }
-
-$('#saveTexts').addEventListener('click', () => {
-  const cards = $$('#programsEditor .subcard').map((box) => ({
+async function saveTexts() {
+  const cards = $$('#programsEditor .card').map((box) => ({
     title: box.querySelector('[data-p="title"]').value.trim(),
     text: box.querySelector('[data-p="text"]').value.trim(),
     points: box.querySelector('[data-p="points"]').value.split('\n').map((x) => x.trim()).filter(Boolean)
   }));
-  saveSite({
+  await saveSite({
     hero: { title: val('heroTitle'), line: val('heroLine'), desc: val('heroDesc'), footnote: val('heroFootnote') },
     about: { title: val('aboutTitle'), lead: val('aboutLead'), text: val('aboutText'), caption: val('aboutCaption') },
     programs: { sub: val('programsSub'), cards },
     film: { title: val('filmTitle'), sub: val('filmSub') },
-    booking: {
-      lead: val('bookingLead'), phone: val('bookingPhone'), address: val('bookingAddress'),
-      hours: val('bookingHours'), hoursNote: val('bookingHoursNote')
-    }
-  }, 'textsState');
-});
+    booking: { lead: val('bookingLead'), phone: val('bookingPhone'), address: val('bookingAddress'), hours: val('bookingHours'), hoursNote: val('bookingHoursNote') }
+  });
+}
+async function saveGallery() {
+  const existing = await getDocs(collection(db, 'gallery'));
+  const keep = new Set(state.gallery.filter((g) => g.id).map((g) => g.id));
+  const batch = writeBatch(db);
+  existing.docs.forEach((d) => { if (!keep.has(d.id)) batch.delete(d.ref); });
+  await batch.commit();
+  for (let i = 0; i < state.gallery.length; i++) {
+    const g = state.gallery[i];
+    const ref = g.id ? doc(db, 'gallery', g.id) : doc(collection(db, 'gallery'));
+    await setDoc(ref, { src: g.src, caption: g.caption || '', order: i }, { merge: true });
+    state.gallery[i].id = ref.id;
+  }
+}
+async function saveProducts() {
+  const existing = await getDocs(collection(db, 'products'));
+  const keep = new Set(state.products.filter((p) => p.id).map((p) => p.id));
+  const batch = writeBatch(db);
+  existing.docs.forEach((d) => { if (!keep.has(d.id)) batch.delete(d.ref); });
+  await batch.commit();
+  for (let i = 0; i < state.products.length; i++) {
+    const p = state.products[i];
+    const data = {
+      name: p.name || '', group: p.group || GROUPS[0],
+      price: Number(String(p.price).replace(/[^\d.]/g, '')) || 0,
+      desc: p.desc || '', url: p.url || '', image: p.image || '',
+      available: p.available !== false, order: i
+    };
+    const ref = p.id ? doc(db, 'products', p.id) : doc(collection(db, 'products'));
+    await setDoc(ref, data, { merge: true });
+    state.products[i].id = ref.id;
+  }
+}
 
-$('#saveBanner').addEventListener('click', () => {
-  saveSite({
-    banner: { on: $('#bannerOn').checked, label: val('bannerLabel'), text: val('bannerText'), link: val('bannerLink') }
-  }, 'bannerState');
-});
-
-$('#saveVideo').addEventListener('click', () => {
-  saveSite({ video: { url: val('videoUrl') } }, 'videoState');
+$('#saveBtn').addEventListener('click', async () => {
+  const pane = state.active;
+  if (!state.dirty[pane] || state.saving) return;
+  const btn = $('#saveBtn');
+  state.saving = true; busy(btn, true, ' جاري الحفظ…'); refreshSavebar();
+  try {
+    if (pane === 'texts') await saveTexts();
+    else if (pane === 'banner') await saveSite({ banner: { on: $('#bannerOn').checked, label: val('bannerLabel'), text: val('bannerText'), link: val('bannerLink') } });
+    else if (pane === 'video') await saveSite({ video: { url: val('videoUrl') } });
+    else if (pane === 'gallery') await saveGallery();
+    else if (pane === 'store') await saveProducts();
+    state.saving = false; busy(btn, false); clearDirty(pane);
+    $('#saveState').className = 'state ok';
+    $('#saveText').textContent = 'تم الحفظ ✓ ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    toast('تم الحفظ — التغيير ظاهر على الموقع');
+  } catch (e) {
+    state.saving = false; busy(btn, false);
+    $('#saveState').className = 'state err';
+    $('#saveText').textContent = 'فشل الحفظ';
+    toast('فشل الحفظ: ' + (e.message || e), 'err');
+    refreshSavebar();
+  }
 });
 
 /* ---------- التابات ---------- */
 $$('#tabs .tab').forEach((tab) => {
   tab.addEventListener('click', () => {
+    state.active = tab.dataset.tab;
     $$('#tabs .tab').forEach((t) => t.classList.toggle('is-active', t === tab));
-    $$('.pane').forEach((p) => p.classList.toggle('is-active', p.dataset.pane === tab.dataset.tab));
+    $$('.pane').forEach((p) => p.classList.toggle('is-active', p.dataset.pane === state.active));
+    refreshSavebar();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
+
+/* ربط كل حقول النصوص بتتبع التغييرات */
+$$('[data-pane="texts"] input, [data-pane="texts"] textarea').forEach((el) => el.addEventListener('input', () => markDirty('texts')));
+$('#videoUrl').addEventListener('input', () => markDirty('video'));
+refreshSavebar();
 
 </script>
 </body>
