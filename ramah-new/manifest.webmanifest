@@ -1,0 +1,42 @@
+{
+  "id": "/ramah-new/",
+  "name": "RAMAH Academy",
+  "short_name": "RAMAH Academy",
+  "description": "تدريب قفز الحواجز — أكاديمية رماح للفروسية (رماح الصادق). حصص على أرض الحلبة، ومدربات للسيدات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ramah-new/?source=pwa",
+  "scope": "/ramah-new/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#0A1F1C",
+  "theme_color": "#0A1F1C",
+  "categories": [
+    "sports",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
