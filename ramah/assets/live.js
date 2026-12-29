@@ -3,7 +3,7 @@
    لو مفيش نت أو مفيش بيانات، الصفحة تفضل زي ما هي بالمحتوى الأصلي. */
 (() => {
   'use strict';
-  const CACHE_KEY = 'ramah-live-v1';
+  const CACHE_KEY = 'ramah-live-v2';
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
   /* إعدادات مشروع Firebase (عامة، آمنة للنشر) */
   const cfg = {
