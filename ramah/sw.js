@@ -1,4 +1,4 @@
-const CACHE = 'ramah-v22';
+const CACHE = 'ramah-v23';
 const CORE = [
   './',
   './index.html',

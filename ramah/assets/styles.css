@@ -1167,3 +1167,18 @@ body{background:#18363B;color:#FFF9ED}
  .hero-video-section{padding:30px 0}
  .hero-video-section .hero-media{aspect-ratio:16/9;border-radius:14px}
 }
+
+/* ---------- فريق رماح: الصور الجماعية الجديدة في المعرض ---------- */
+.ramah-gallery .shot.tall{aspect-ratio:7/10}
+.ramah-gallery .shot.pano3{grid-column:span 3;aspect-ratio:2.1}
+.ramah-gallery .shot.pano4{grid-column:span 4;aspect-ratio:3.35}
+@media(max-width:1080px){
+  .ramah-gallery .shot.pano3,.ramah-gallery .shot.pano4{grid-column:span 2}
+  .ramah-gallery .shot.pano3{aspect-ratio:2.1}
+  .ramah-gallery .shot.pano4{aspect-ratio:3}
+  .ramah-gallery .shot.tall{aspect-ratio:3/4}
+}
+@media(max-width:720px){
+  .ramah-gallery .shot.pano3{aspect-ratio:2.1}
+  .ramah-gallery .shot.pano4{aspect-ratio:2.4}
+}
