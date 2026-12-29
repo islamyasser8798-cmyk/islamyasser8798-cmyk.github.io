@@ -88,6 +88,258 @@ footer{border-top:1px solid rgba(216,180,90,.15);padding:26px 0 40px;color:var(-
 footer .iy{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-weight:800;margin-bottom:8px}
 footer .iy img{width:34px;height:34px;border-radius:9px;object-fit:cover}
 </style>
+<style id="glass-icons">
+
+/* ================= IY glass language (preview) =================
+   one material, three weights: primary / standard / quiet
+   ============================================================== */
+:root{
+  --gl-edge:rgba(255,255,255,.16);
+  --gl-edge-hot:rgba(216,180,90,.55);
+  --gl-hi:rgba(255,255,255,.34);
+  --gl-body:linear-gradient(160deg,rgba(255,255,255,.135) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.022) 100%);
+  --gl-shadow:0 16px 32px -20px rgba(0,0,0,.95);
+}
+
+/* header bar: faint red + gold bloom, not a colour wash */
+header{
+  background:
+    radial-gradient(64% 150% at 86% -55%,rgba(237,75,36,.16),rgba(237,75,36,0) 70%),
+    radial-gradient(55% 140% at 4% 145%,rgba(216,180,90,.13),rgba(216,180,90,0) 72%),
+    linear-gradient(105deg,#0a0a0d 0%,#111117 52%,#0a0a0d 100%)!important;
+  border-bottom:1px solid rgba(216,180,90,.16)!important;
+  box-shadow:0 10px 30px -24px #000!important}
+
+/* shared glass body */
+.nav .brand img,.nav .app-mini,.nav .wa-mini,.nav .pk-mini,.btn-ghost,.iy-cap-icon,.sound-btn,.modal .close,.sec-label .ic{
+  position:relative!important;overflow:hidden!important;
+  background:var(--gl-body)!important;
+  border:1px solid var(--gl-edge)!important;
+  box-shadow:var(--gl-shadow),inset 0 1px 0 var(--gl-hi),inset 0 -6px 14px rgba(0,0,0,.30)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(165%)!important;backdrop-filter:blur(14px) saturate(165%)!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease!important}
+
+/* thin lit top edge + specular corner */
+.nav .brand img::after,.nav .app-mini::after,.nav .wa-mini::after,.nav .pk-mini::after,
+.btn-ghost::after,.iy-cap-icon::after,.sound-btn::after,.modal .close::after,.sec-label .ic::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 62% at 28% -14%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+             linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 44%)}
+
+/* header tiles */
+.nav .brand img{width:36px!important;height:36px!important;border-radius:11px!important;padding:2px!important}
+.nav .app-mini,.nav .wa-mini,.nav .pk-mini{
+  width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;gap:0!important;
+  border-radius:13px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:#f4f1ea!important}
+.nav .app-mini svg,.nav .wa-mini svg,.nav .pk-mini svg{
+  position:relative;z-index:2;width:20px!important;height:20px!important;stroke-width:1.8!important}
+.nav .lbl{display:none!important}
+.nav{min-height:64px!important}
+.nav .brand{display:inline-flex!important;align-items:center!important;gap:9px!important;white-space:nowrap!important}
+/* primary weight: packages — red as a thin edge + soft bloom only */
+.nav .pk-mini{
+  background:linear-gradient(160deg,rgba(237,75,36,.30) 0%,rgba(237,75,36,.10) 52%,rgba(237,75,36,.04) 100%)!important;
+  border-color:rgba(237,75,36,.42)!important;color:#ffb9a4!important;
+  box-shadow:0 16px 34px -22px rgba(237,75,36,.75),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -6px 14px rgba(80,10,0,.35)!important}
+.nav .pk-mini::after{
+  background:radial-gradient(120% 62% at 28% -14%,rgba(255,190,170,.55),rgba(255,190,170,0) 60%),
+             linear-gradient(145deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 44%)}
+
+/* quiet weight: section-label icons */
+.sec-label{display:inline-flex!important;align-items:center!important;gap:8px!important}
+.sec-label .ic{width:26px!important;height:26px!important;padding:6px!important;box-sizing:border-box!important;
+  border-radius:8px!important;color:#f4f1ea!important;stroke-width:1.8!important}
+
+/* medium weight: capability icons */
+.iy-cap-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;height:44px!important;border-radius:13px!important;margin-bottom:14px!important;
+  color:#f4f1ea!important;font-size:19px!important;line-height:1!important}
+
+
+/* smoked glass for chips that sit on light (cream) surfaces */
+.iy-cap-icon,.sec-label .ic,.btn-ghost{
+  background:linear-gradient(160deg,rgba(26,26,33,.94) 0%,rgba(14,14,18,.94) 55%,rgba(10,10,13,.96) 100%)!important;
+  border:1px solid rgba(255,255,255,.18)!important;color:#f4f1ea!important;
+  box-shadow:0 14px 26px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -5px 12px rgba(0,0,0,.45)!important}
+.iy-cap-icon::after,.sec-label .ic::after,.btn-ghost::after{
+  background:radial-gradient(120% 60% at 28% -14%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),
+             linear-gradient(145deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 44%)}
+
+/* controls */
+.btn-ghost{color:var(--text)!important}
+.btn-ghost .ic,.sound-btn .ic,.modal .close .ic,.playbadge .ic{position:relative;z-index:2}
+.sound-btn{color:var(--text)!important}
+.modal .close{color:var(--text)!important}
+.playbadge{position:relative!important;overflow:hidden!important;
+  background:var(--gl-body)!important;border:1px solid var(--gl-edge)!important;
+  box-shadow:0 10px 22px -16px #000,inset 0 1px 0 rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(160%)!important;backdrop-filter:blur(10px) saturate(160%)!important}
+
+/* buttons: brand fill + glass sheen that sweeps on hover */
+.btn{position:relative!important;overflow:hidden!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 56%)}
+.btn::before{content:"";position:absolute;top:-10%;bottom:-10%;width:36%;left:-55%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));
+  transform:skewX(-18deg);transition:left .55s cubic-bezier(.4,0,.2,1)}
+.btn:hover::before{left:125%}
+.btn-gold{box-shadow:0 16px 32px -18px rgba(216,180,90,.95),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 10px rgba(120,80,0,.28)!important}
+.btn-site{box-shadow:0 14px 28px -16px rgba(216,180,90,.9),inset 0 1px 0 rgba(255,255,255,.55)!important}
+.btn-wa{box-shadow:0 16px 32px -18px rgba(37,211,102,.85),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 10px rgba(0,60,20,.28)!important}
+
+/* cards: same edge language, surface untouched */
+.svc,.card,.iy-cap-card{
+  box-shadow:0 30px 50px -36px rgba(0,0,0,1),inset 0 1px 0 rgba(255,255,255,.15),inset 0 0 0 1px rgba(255,255,255,.025)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+
+/* nav menu: packages link carries the material */
+.nav .pk-nav{border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;padding:6px 14px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  transition:border-color .18s ease,background .18s ease!important}
+
+/* interaction: lift, bloom, press */
+.nav .app-mini:hover,.nav .wa-mini:hover{
+  transform:translateY(-1px);border-color:rgba(216,180,90,.5)!important;
+  box-shadow:0 20px 36px -20px #000,inset 0 1px 0 rgba(255,255,255,.42),inset 0 -6px 14px rgba(0,0,0,.28)!important}
+.nav .pk-mini:hover{
+  transform:translateY(-1px);border-color:rgba(237,75,36,.7)!important;
+  box-shadow:0 20px 38px -20px rgba(237,75,36,.85),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.nav .app-mini:active,.nav .wa-mini:active,.nav .pk-mini:active,.btn:active,.iy-cap-icon:active,.sound-btn:active{transform:translateY(0) scale(.985)}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost:hover{border-color:var(--gl-edge-hot)!important;box-shadow:0 20px 38px -22px #000,inset 0 1px 0 rgba(255,255,255,.4)!important}
+.svc:hover,.card:hover,.iy-cap-card:hover{border-color:rgba(216,180,90,.28)!important}
+.nav .pk-nav:hover{border-color:rgba(216,180,90,.45)!important;background:linear-gradient(160deg,rgba(216,180,90,.14),rgba(216,180,90,.04))!important}
+
+/* fallbacks */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav .brand img,.nav .app-mini,.nav .wa-mini,.btn-ghost,.iy-cap-icon,.playbadge,.sound-btn,.modal .close,.sec-label .ic{background:#16161c!important}
+  .nav .pk-mini{background:#3a1810!important}
+}
+@media (max-width:640px){
+  .nav .app-mini,.nav .wa-mini,.nav .pk-mini,.btn-ghost,.iy-cap-icon,.sound-btn,.sec-label .ic,.playbadge{
+    -webkit-backdrop-filter:blur(9px) saturate(150%)!important;backdrop-filter:blur(9px) saturate(150%)!important}
+  .btn::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav .app-mini,.nav .wa-mini,.nav .pk-mini,.btn,.btn-ghost,.iy-cap-icon,.sound-btn,.svc,.card,.iy-cap-card{transition:none!important}
+  .btn::before{display:none}
+}
+
+/* ============ overlap + nav fixes (preview) ============ */
+/* 1) duplicate "الباقات": the pill inside .links duplicated the packages tile */
+.nav .links .pk-nav{display:none!important}
+/* 2) one size for the header tiles, all three equal */
+.nav .app-mini,.nav .wa-mini{
+ width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;gap:0!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:14px!important;font-size:0!important;line-height:0!important;flex:0 0 auto!important}
+.nav .app-mini .lbl,.nav .wa-mini .lbl{display:none!important}
+.nav .app-mini .ic,.nav .wa-mini .ic{width:21px!important;height:21px!important;margin:0!important}
+/* packages has no header entry any more: only the block at the end of the page */
+.nav .pk-mini{display:none!important}
+.nav{align-items:center!important}
+/* 2b) glass ghost button needs light text */
+.btn-ghost,.btn-ghost .ic{color:#f4f0e7!important}
+/* 3) floating install button: never sits over the hero/CTA at rest */
+body:not(.iy-scrolled) #installBtn{display:none!important}
+#installBtn{bottom:calc(16px + env(safe-area-inset-bottom))!important;z-index:70!important;max-width:calc(100% - 32px)}
+@media(max-width:640px){
+ .nav .app-mini,.nav .wa-mini{width:42px!important;height:42px!important;min-width:42px!important;border-radius:13px!important}
+ .nav .app-mini .ic,.nav .wa-mini .ic{width:19px!important;height:19px!important}
+ .nav .brand img{width:42px!important;height:42px!important;border-radius:13px!important}
+}
+
+/* ================= LIVE SITES SECTION (iy-sites-*) ================= */
+.iy-sites{position:relative;padding:96px 0 30px}
+.iy-sites-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px;align-items:stretch}
+.iy-site-card{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+ background:linear-gradient(165deg,rgba(30,30,38,.97),rgba(11,11,15,.99));
+ border:1px solid rgba(255,255,255,.10);
+ box-shadow:0 34px 64px -38px #000,inset 0 1px 0 rgba(255,255,255,.14),inset 0 -20px 44px rgba(0,0,0,.55);
+ transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.iy-site-card::after{content:'';position:absolute;inset:0 0 auto 0;height:1px;pointer-events:none;opacity:.6;
+ background:linear-gradient(90deg,transparent,rgba(216,180,90,.6),rgba(237,75,36,.55),transparent)}
+.iy-site-card:hover{transform:translateY(-4px);border-color:rgba(237,75,36,.42);
+ box-shadow:0 44px 74px -38px rgba(0,0,0,.92),0 24px 54px -32px rgba(237,75,36,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+.iy-site-shot{position:relative;background:#0a0a0d;border-bottom:1px solid rgba(255,255,255,.08)}
+.iy-site-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.015))}
+.iy-site-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.20)}
+.iy-site-bar i:first-child{background:rgba(237,75,36,.72)}
+.iy-site-bar span{margin-inline-start:auto;font-size:.7rem;color:rgba(255,255,255,.40);direction:ltr;font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:.3px}
+.iy-site-shot img{display:block;width:100%;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.iy-site-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.iy-site-body h3{margin:0;font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:.2px}
+.iy-site-body p{margin:0;color:rgba(255,255,255,.60);font-size:.9rem;line-height:1.75;flex:1}
+.iy-site-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.iy-site-tags span{font-size:.68rem;letter-spacing:.4px;padding:4px 10px;border-radius:999px;color:rgba(216,180,90,.95);
+ background:rgba(216,180,90,.10);border:1px solid rgba(216,180,90,.26)}
+.iy-site-open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;align-self:flex-start;min-height:44px;
+ padding:0 18px;border-radius:12px;font-weight:700;font-size:.88rem;color:#fff;text-decoration:none;
+ background:linear-gradient(165deg,rgba(237,75,36,.96),rgba(178,44,17,.96));border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 16px 28px -18px rgba(237,75,36,.95),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:transform .25s ease,box-shadow .25s ease}
+.iy-site-open svg{width:15px;height:15px}
+.iy-site-open:hover{transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(237,75,36,1),inset 0 1px 0 rgba(255,255,255,.45)}
+.iy-site-open:active{transform:translateY(0) scale(.985)}
+/* internal systems strip */
+.iy-internal{margin-top:26px;padding:18px 20px;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+ background:linear-gradient(165deg,rgba(24,24,30,.9),rgba(10,10,13,.95));border:1px solid rgba(255,255,255,.08);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 20px 40px -30px #000}
+.iy-internal .t{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:.86rem;font-weight:700}
+.iy-internal .t svg{width:15px;height:15px;color:rgba(216,180,90,.85)}
+.iy-internal .chips{display:flex;flex-wrap:wrap;gap:8px}
+.iy-internal .chips span{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;padding:6px 11px;border-radius:999px;
+ color:rgba(255,255,255,.62);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10)}
+.iy-internal .chips svg{width:12px;height:12px;opacity:.7}
+@media (max-width:760px){
+ .iy-sites{padding:72px 0 18px}
+ .iy-sites-grid{grid-template-columns:1fr!important;gap:18px}
+ .iy-site-body{padding:17px 16px 18px}
+ .iy-site-body h3{font-size:1.02rem}
+ .iy-internal{padding:15px 15px}
+}
+@media (prefers-reduced-motion:reduce){.iy-site-card,.iy-site-open{transition:none!important}}
+
+/* ================= PACKAGES BLOCK AT THE END OF THE PAGE ================= */
+.iy-pkg-cta{position:relative;padding:84px 0 100px;background:#0a0a0d}
+.iy-pkg-box{position:relative;overflow:hidden;border-radius:26px;padding:54px 48px;
+ display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
+ background:linear-gradient(165deg,rgba(33,33,42,.98),rgba(9,9,12,.99));
+ border:1px solid rgba(255,255,255,.11);
+ box-shadow:0 46px 84px -48px #000,inset 0 1px 0 rgba(255,255,255,.16),inset 0 -24px 50px rgba(0,0,0,.55)}
+.iy-pkg-box::before{content:'';position:absolute;inset:-60% 30% 20% -30%;pointer-events:none;
+ background:radial-gradient(circle at 32% 38%,rgba(237,75,36,.20),transparent 58%)}
+.iy-pkg-box::after{content:'';position:absolute;inset:0 0 auto 0;height:1px;pointer-events:none;opacity:.7;
+ background:linear-gradient(90deg,transparent,rgba(216,180,90,.7),rgba(237,75,36,.6),transparent)}
+.iy-pkg-copy{position:relative;z-index:2;max-width:640px}
+.iy-pkg-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 13px;border-radius:999px;
+ font-size:.74rem;font-weight:800;letter-spacing:.5px;color:rgba(216,180,90,.96);
+ background:rgba(216,180,90,.10);border:1px solid rgba(216,180,90,.28)}
+.iy-pkg-label svg{width:14px;height:14px}
+.iy-pkg-copy h2{margin:0 0 12px;font-size:clamp(1.55rem,3.4vw,2.45rem);line-height:1.18;font-weight:900;color:#fff}
+.iy-pkg-copy h2 em{font-style:normal;color:#ed4b24}
+.iy-pkg-copy p{margin:0;color:rgba(255,255,255,.62);font-size:1rem;line-height:1.85}
+.iy-pkg-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:58px;padding:0 30px;border-radius:14px;font-weight:800;font-size:1rem;color:#fff;text-decoration:none;
+ background:linear-gradient(165deg,rgba(237,75,36,.98),rgba(176,43,16,.98));border:1px solid rgba(255,255,255,.20);
+ box-shadow:0 24px 44px -22px rgba(237,75,36,.95),inset 0 1px 0 rgba(255,255,255,.38);
+ transition:transform .25s ease,box-shadow .25s ease}
+.iy-pkg-btn svg{width:16px;height:16px}
+.iy-pkg-btn:hover{transform:translateY(-2px);box-shadow:0 30px 52px -22px rgba(237,75,36,1),inset 0 1px 0 rgba(255,255,255,.5)}
+.iy-pkg-btn:active{transform:translateY(0) scale(.99)}
+@media (max-width:760px){
+ .iy-pkg-cta{padding:56px 0 74px}
+ .iy-pkg-box{padding:32px 22px;border-radius:20px;gap:24px}
+ .iy-pkg-copy h2{font-size:1.55rem}
+ .iy-pkg-copy p{font-size:.94rem}
+ .iy-pkg-btn{width:100%;min-height:54px;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){.iy-pkg-btn{transition:none!important}}
+
+</style>
 </head>
 <body>
 
@@ -101,8 +353,8 @@ footer .iy img{width:34px;height:34px;border-radius:9px;object-fit:cover}
         <a href="/#about">عن الشركة</a>
         <a href="/#contact">تواصل</a>
     </div>
-    <a class="app-mini" href="/ky/">التطبيق</a>
-    <a class="wa-mini" href="https://wa.me/201002114412" target="_blank" rel="noreferrer">واتساب</a>
+    <a class="app-mini" href="/ky/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 5.5h2"/><path d="M11.2 18.2h1.6"/></svg> <span class="lbl">التطبيق</span></a>
+    <a class="wa-mini" href="https://wa.me/201002114412" target="_blank" rel="noreferrer"><svg class="ic ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.2 7.5L3.6 20.6l1.4-4.5A8.4 8.4 0 1 1 20.5 11.7Z"/><path d="M9.1 8.9c.3-.5.6-.6.9-.5l1.1.8c.3.2.3.5.2.7l-.4.9c.6 1.1 1.4 1.9 2.5 2.4l.9-.4c.3-.1.5 0 .7.2l.8 1.1c.2.2.1.5-.2.8-.9.6-2.1.5-3.4-.3-1.3-.9-2.4-2.1-3.1-3.4-.6-1.1-.6-2-.3-2.8Z"/></svg> <span class="lbl">واتساب</span></a>
   </nav>
 </header>
 
@@ -304,5 +556,6 @@ footer .iy img{width:34px;height:34px;border-radius:9px;object-fit:cover}
   </div>
 </footer>
 
+<script id="iy-overlap-fix">(function(){function u(){document.body.classList.toggle('iy-scrolled',window.scrollY>340)}u();window.addEventListener('scroll',u,{passive:true});})();</script>
 </body>
 </html>
