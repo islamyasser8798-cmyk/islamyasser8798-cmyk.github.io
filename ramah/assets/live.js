@@ -37,6 +37,26 @@
     if (el) el.innerHTML = safeHtml(val);
   }
 
+
+  /* السطر التعريفي في الهيرو بقى 3 بطاقات صغيرة: نقسّم النص على البطاقات */
+  function setHeroFootnote(val) {
+    if (val == null || String(val).trim() === '') return;
+    const host = $('#heroChips');
+    if (!host) return;
+    const parts = String(val).split(/[·•|،]+/).map((t) => t.trim()).filter(Boolean);
+    if (!parts.length) return;
+    const chips = $$('.hero-chip', host);
+    chips.forEach((chip, i) => {
+      const label = chip.querySelector('span');
+      if (i < parts.length) {
+        if (label) label.textContent = parts[i];
+        chip.hidden = false;
+      } else {
+        chip.hidden = true;
+      }
+    });
+  }
+
   function setVideo(url) {
     if (!url) return;
     const video = $('#heroVideo');
@@ -81,7 +101,7 @@
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'ramahBanner';
-      bar.style.cssText = 'position:relative;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,#DAA54B,#f0c877);color:#0A0A0B;font-family:inherit;font-size:15px;font-weight:700;text-align:center';
+      bar.style.cssText = 'position:relative;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,#D4AF37,#E7CE7A);color:#0A1F1C;font-family:inherit;font-size:15px;font-weight:700;text-align:center';
       const main = $('main') || document.body;
       main.insertBefore(bar, main.firstChild);
     }
@@ -97,7 +117,7 @@
       const a = document.createElement('a');
       a.href = b.link;
       a.textContent = 'اعرف أكثر ↗';
-      a.style.cssText = 'color:#0A0A0B;text-decoration:underline;font-weight:800';
+      a.style.cssText = 'color:#0A1F1C;text-decoration:underline;font-weight:800';
       bar.appendChild(a);
     }
   }
@@ -162,7 +182,7 @@
       setHtml('.hero-copy h1', s.hero.title);
       setText('.hero-line', s.hero.line);
       setText('.hero-description', s.hero.desc);
-      setText('.hero-footnote', s.hero.footnote);
+      setHeroFootnote(s.hero.footnote);
     }
     if (s.about) {
       setText('#about h2', s.about.title);
@@ -253,7 +273,10 @@
   const writeQ = (q) => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-80))); } catch (e) {} };
   let flushing = false;
 
+  const TRIAL_BUILD = false; /* النسخة الحيّة: العدّادات بتتكتب على قاعدة البيانات الحيّة */
+
   async function flushStats() {
+    if (TRIAL_BUILD) return;
     if (flushing || !navigator.onLine) return;
     const q = readQ();
     let vid = null, vidPending = false;

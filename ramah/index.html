@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أكاديمية رماح للفروسية — قفز الحواجز | رماح الصادق</title>
 <meta name="description" content="أكاديمية رماح للفروسية (رماح الصادق): تدريب قفز الحواجز من الأساس، وضعية الفارس والتوازن والإيقاع ومسافة الإقلاع، مع مدربات للسيدات وحصص أسبوعية على أرض الحلبة.">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0A1F1C">
 <link rel="canonical" href="https://islamyasser8798-cmyk.github.io/ramah/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="أكاديمية رماح للفروسية — قفز الحواجز">
@@ -15,10 +15,12 @@
 <meta property="og:image" content="https://islamyasser8798-cmyk.github.io/ramah/assets/ramah-film-poster.jpg">
 <meta property="og:image:alt" content="أكاديمية رماح للفروسية — الحلبة بالليل">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="icon" href="assets/icon-512.png" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180">
-<link rel="mask-icon" href="assets/icon-maskable-512.png" color="#0A0A0B">
+<link rel="icon" href="assets/submark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="icon" href="assets/icon-512.png?v=2" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2" sizes="180x180">
+<link rel="mask-icon" href="assets/icon-maskable-512.png?v=2" color="#0A1F1C">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,7 +37,9 @@
 <link rel="apple-touch-startup-image" href="assets/splash/apple-750x1334.jpg" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)">
 <link rel="apple-touch-startup-image" href="assets/splash/apple-2048x2732.jpg" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2)">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/styles.css?v=ramah-v17">
+<link rel="preload" as="image" href="assets/hero-bg-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-bg-2.webp">
+<link rel="stylesheet" href="assets/styles.css?v=ramah-new-2">
 </head>
 <body>
 
@@ -44,7 +48,7 @@
 <header class="site-head" id="siteHead">
   <div class="head-inner">
     <a class="brand" href="#top" aria-label="أكاديمية رماح للفروسية — الصفحة الرئيسية">
-      <img src="assets/ramah-emblem.webp" alt="شعار أكاديمية رماح للفروسية" class="brand-mark" width="900" height="607">
+      <img src="assets/ramah-emblem-white.webp" alt="أكاديمية رماح للفروسية" class="brand-mark brand-mark--full" width="760" height="513">
     </a>
 
     <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
@@ -75,10 +79,10 @@
   <section class="hero" id="hero">
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-slides">
-        <img src="assets/gallery/gallery-01.jpg" alt="">
-        <img src="assets/gallery/gallery-02.jpg" alt="">
-        <img src="assets/gallery/gallery-03.jpg" alt="">
-        <img src="assets/gallery/gallery-04.jpg" alt="">
+        <img class="is-on" src="assets/hero-bg-1.webp" alt="" width="1000" height="1428" fetchpriority="high">
+        <img src="assets/hero-bg-2.webp" alt="" width="1700" height="808">
+        <img src="assets/hero-bg-3.webp" alt="" width="1700" height="508" loading="lazy">
+        <img src="assets/hero-bg-4.webp" alt="" width="1700" height="978" loading="lazy">
       </div>
       <div class="hero-grain"></div>
     </div>
@@ -103,9 +107,22 @@
         <p class="hero-description">من أول خطوة على أرض الحلبة إلى لحظة عبور الحاجز. تدريب عملي يصنع الثقة، ويصقل المهارة، ويبني علاقة حقيقية بين الفارس والحصان.</p>
         <div class="hero-actions">
           <a class="hero-btn" href="#booking"><span>احجز تجربتك الآن</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></a>
-          <a class="hero-secondary" href="#programs">اكتشف البرامج <span>↙</span></a>
+          <a class="hero-secondary" href="#programs">اكتشف البرامج <span>↓</span></a>
         </div>
-        <p class="hero-footnote">تأسيس الفارس · قفز الحواجز · حصص السيدات</p>
+        <div class="hero-chips hero-footnote" id="heroChips" aria-label="برامج الأكاديمية">
+          <a class="hero-chip" href="#programs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 10.5c.6-1.4.4-3-.4-4.2-.6-.9-1.5-1.5-2.5-1.7"/><path d="M14.6 4.6 15 2.2l-2.4 1.3"/><path d="M12.6 3.5 12 1.8l-1.6 1.9"/><path d="M10.4 3.7C8.6 5.6 7.4 8.1 6.6 11c-.5 1.8-.8 3.7-.9 5.5"/><path d="M17.5 10.5c0 1.1-.8 2-1.9 2.1-1.5.1-2.9-.6-3.8-1.8-.5 1.6-1 3.5-1.3 5.4"/></svg>
+            <span>تأسيس الفارس</span>
+          </a>
+          <a class="hero-chip" href="#programs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9M21 20V9"/><path d="M3 12h18M3 16h18"/><path d="M6 20v-4M18 20v-4"/></svg>
+            <span>قفز الحواجز</span>
+          </a>
+          <a class="hero-chip" href="#programs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17.5 15.2c2 .6 3.4 2.4 3.4 4.8"/></svg>
+            <span>حصص السيدات</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -116,9 +133,9 @@
         <h2>شاهد أجواء التدريب</h2>
       </div>
       <figure class="hero-media">
-        <img class="hero-poster" src="assets/hero-jump.webp" alt="فارس على حصان أبيض في حلبة أكاديمية رماح" width="978" height="910">
+        <img class="hero-poster" src="assets/ramah-film-poster.webp" alt="فارس على حصان أبيض في حلبة أكاديمية رماح ليلًا" width="1280" height="720">
         <video class="hero-video" id="heroVideo" muted autoplay loop playsinline preload="auto"
-               poster="assets/hero-jump.webp" src="assets/hero-loop.mp4" data-src="assets/hero-loop.mp4"
+               poster="assets/ramah-film-poster.webp" src="assets/hero-loop.mp4" data-src="assets/hero-loop.mp4"
                aria-label="فيديو من تدريبات أكاديمية رماح للفروسية"></video>
         <button class="hero-play" id="heroPlay" type="button" aria-label="شغّل فيديو الأكاديمية" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>
@@ -173,16 +190,28 @@
     <div class="sec-bg" aria-hidden="true"><img src="assets/bg-about.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap grid-2">
       <div class="col-text">
-        <p class="chapter reveal"><b>٠٢</b> الأكاديمية</p>
+        <p class="chapter reveal">الأكاديمية</p>
         <h2 class="reveal">مدرسة على أرض الحلبة</h2>
         <p class="lead reveal">أكاديمية رماح للفروسية (رماح الصادق) بتشتغل على الفارس قبل الحصان: الوضعية، التوازن، والإحساس بالمسافة. القفزة عندنا مش حاجز بيتعدّى، هي نتيجة تدريب متكرر وتصحيح في كل مرحلة.</p>
         <p class="reveal">التدريب عملي على أرض الحلبة تحت إشراف المدرب، ومعانا مدربات للسيدات، والحصص بتناسب المبتدئين والصغار اللي بيبدأوا من أول خطوة.</p>
 
         <dl class="facts reveal">
-          <div><dt>التخصص</dt><dd>قفز الحواجز</dd></div>
-          <div><dt>نظام الحصص</dt><dd>٨ حصص شهريًا · الخميس والجمعة</dd></div>
-          <div><dt>التدريب</dt><dd>عملي في الحلبة</dd></div>
-          <div><dt>مدربات</dt><dd>حصص للسيدات</dd></div>
+          <div>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V9M21 20V9"/><path d="M3 12h18M3 16h18"/><path d="M6 20v-4M18 20v-4"/></svg></span>
+            <dt>التخصص</dt><dd>قفز الحواجز</dd>
+          </div>
+          <div>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h3M7.5 17.5h6"/></svg></span>
+            <dt>نظام الحصص</dt><dd>٨ حصص شهريًا · الخميس والجمعة</dd>
+          </div>
+          <div>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v2.2a2 2 0 0 0 .6 1.4l.8.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.8a2 2 0 0 1 .6-1.4l.8-.8A2 2 0 0 0 9 6.2Z"/><path d="M9.2 14.4l1.8 1.8 3.8-3.8"/></svg></span>
+            <dt>التدريب</dt><dd>عملي في الحلبة</dd>
+          </div>
+          <div>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17.5 15.2c2 .6 3.4 2.4 3.4 4.8"/></svg></span>
+            <dt>مدربات</dt><dd>حصص للسيدات</dd>
+          </div>
         </dl>
       </div>
 
@@ -198,7 +227,7 @@
     <div class="sec-bg" aria-hidden="true"><img src="assets/bg-programs.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="section-head">
-        <p class="chapter reveal"><b>٠٣</b> البرامج</p>
+        <p class="chapter reveal">البرامج</p>
         <h2 class="reveal">من أول خطوة لحد المضمار</h2>
         <p class="section-sub reveal">مسار واحد واضح، بيمشي على مراحل، وكل مرحلة ليها تدريب وتصحيح.</p>
       </div>
@@ -207,7 +236,6 @@
         <article class="card reveal">
           <img class="card-img" src="assets/prog-1.webp" alt="المدرب مع مجموعة المتدربين في حلبة أكاديمية رماح" width="1200" height="750" loading="lazy">
           <div class="card-in">
-            <span class="card-num">٠١</span>
             <h3>تأسيس الفارس</h3>
             <p>أول تعامل مع الحصان: الوقفة، الإمساك باللجام، السيطرة، والثقة قبل أي قفزة.</p>
             <ul>
@@ -221,7 +249,6 @@
         <article class="card reveal">
           <img class="card-img" src="assets/prog-2.webp" alt="فارس على حصان أبيض داخل حلبة التدريب" width="1200" height="750" loading="lazy">
           <div class="card-in">
-            <span class="card-num">٠٢</span>
             <h3>قفز الحواجز</h3>
             <p>من الحاجز الأول للمضمار الكامل، بالتركيز على الأساسيات الست وتصحيح الأخطاء في كل مرحلة.</p>
             <ul>
@@ -235,7 +262,6 @@
         <article class="card reveal">
           <img class="card-img" src="assets/prog-3.webp" alt="متدربات في حصة تدريب بأكاديمية رماح" width="1200" height="750" loading="lazy">
           <div class="card-in">
-            <span class="card-num">٠٣</span>
             <h3>حصص السيدات</h3>
             <p>حصص مع مدربات، بنفس منهج التأسيس والقفز، من أول حصة لحد أول مضمار.</p>
             <ul>
@@ -256,7 +282,7 @@
     <div class="sec-bg" aria-hidden="true"><img src="assets/bg-basics.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="section-head">
-        <p class="chapter reveal"><b>٠٤</b> الأساسيات الست</p>
+        <p class="chapter reveal">الأساسيات الست</p>
         <h2 class="reveal">قفزة واحدة… ست تفاصيل بتفرق</h2>
         <p class="section-sub reveal">قفز الحواجز ليس مجرد عبور الحصان فوق الحاجز، بل هو توافق كامل بين الفارس والحصان. نجاح القفزة يعتمد على عدة عوامل أساسية.</p>
       </div>
@@ -282,7 +308,7 @@
   <section class="section film" id="film">
     <div class="wrap">
       <div class="section-head">
-        <p class="chapter reveal"><b>٠٥</b> الفيلم</p>
+        <p class="chapter reveal">الفيلم</p>
         <h2 class="reveal">شوف الحلبة</h2>
         <p class="section-sub reveal">فيلم الأكاديمية بتعليق صوتي، ومونتاج تدريبي بيشرح الأساسيات على الحصان.</p>
       </div>
@@ -315,7 +341,7 @@
   <section class="section gallery" id="gallery">
     <div class="wrap">
       <div class="section-head">
-        <p class="chapter reveal"><b>٠٦</b> المعرض</p>
+        <p class="chapter reveal">المعرض</p>
         <h2 class="reveal">من الحلبة</h2>
       </div>
 
@@ -352,7 +378,7 @@
     <div class="sec-bg" aria-hidden="true"><img src="assets/bg-booking.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap grid-2">
       <div class="col-text">
-        <p class="chapter reveal"><b>٠٧</b> الحجز</p>
+        <p class="chapter reveal">الحجز</p>
         <h2 class="reveal">احجز حصتك</h2>
         <p class="lead reveal">اكتب بياناتك واختار البرنامج، وهنرجعلك بتأكيد الميعاد على نفس الرقم.</p>
 
@@ -481,13 +507,25 @@
 </div>
 
 <script src="assets/live.js" defer></script>
-<script src="assets/main.js?v=ramah-v12" defer></script>
+<script src="assets/main.js?v=ramah-new-2" defer></script>
 
   <nav class="mobilebar" aria-label="تنقل سريع">
-    <a href="#hero">الرئيسية</a>
-    <a href="store.html">المتجر</a>
-    <a href="#gallery">المعرض</a>
-    <a href="#booking">احجز</a>
+    <a href="#hero" data-target="hero">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></svg>
+      <span>الرئيسية</span>
+    </a>
+    <a href="store.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>المتجر</span>
+    </a>
+    <a href="#gallery" data-target="gallery">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-2.5 4 3.5"/></svg>
+      <span>المعرض</span>
+    </a>
+    <a href="#booking" data-target="booking">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
+      <span>احجز</span>
+    </a>
   </nav>
 </body>
 </html>

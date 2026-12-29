@@ -1,4 +1,4 @@
-const CACHE = 'ramah-v24';
+const CACHE = 'ramah-v25';
 const CORE = [
   './',
   './index.html',
@@ -8,7 +8,13 @@ const CORE = [
   './assets/store.js',
   './manifest.webmanifest',
   './assets/ramah-emblem.webp',
-  './assets/hero-jump.webp',
+  './assets/ramah-emblem-white.webp',
+  './assets/submark.svg',
+  './assets/hero-bg-1.webp',
+  './assets/hero-bg-2.webp',
+  './assets/hero-bg-3.webp',
+  './assets/hero-bg-4.webp',
+  './assets/video-poster-clean.webp',
   './assets/band-rider.webp',
   './assets/icon-horse.svg',
   './assets/icon-trophy.svg',

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="رمز أكاديمية رماح">
+  <defs>
+    <linearGradient id="ramahGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7CE7A"/>
+      <stop offset=".55" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#C5A028"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.2" y="1.2" width="97.6" height="97.6" rx="22" fill="#0A1F1C"/>
+  <rect x="1.2" y="1.2" width="97.6" height="97.6" rx="22" fill="none" stroke="url(#ramahGold)" stroke-width="1.6" opacity=".55"/>
+  <g fill="none" stroke="url(#ramahGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 90 L16 16"/>
+    <path d="M16 16 L26 19"/>
+    <path d="M16 16 L19 26"/>
+    <path d="M74 46 C76 40 73 32 67 27 C62 23 58 21 55 17"/>
+    <path d="M55 17 L58 6 L47 15"/>
+    <path d="M47 15 L45 5 L39 16"/>
+    <path d="M39 16 C32 27 28 44 25 64 C24 74 23 82 23 87"/>
+    <path d="M74 46 C74 51 70 54 65 54 C57 55 50 52 47 45 C45 55 42 70 40 85"/>
+  </g>
+  <circle cx="56" cy="30" r="2.2" fill="url(#ramahGold)"/>
+</svg>

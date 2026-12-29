@@ -352,3 +352,42 @@ if (heroVideo) {
     });
   }
 }
+
+/* ---------- ناف بار الموبايل: تحديد القسم النشط ---------- */
+const mbar = $(".mobilebar");
+if (mbar) {
+  const links = $$("a[data-target]", mbar);
+  const setActive = (id) => links.forEach(a => a.classList.toggle("is-active", a.dataset.target === id));
+  const targets = links.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  if (targets.length && "IntersectionObserver" in window) {
+    const barSpy = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
+    targets.forEach(t => barSpy.observe(t));
+  }
+  setActive("hero");
+}
+
+
+/* ---------- خلفية الهيرو المتحركة: تبديل ناعم بين صور الأكاديمية ---------- */
+const heroSlides = $$(".hero-slides img");
+if (heroSlides.length > 1) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const HOLD = 7000;
+  let slideIndex = 0;
+  let slideTimer = null;
+  const showSlide = (i) => { heroSlides.forEach((img, idx) => img.classList.toggle("is-on", idx === i)); };
+  const stopSlides = () => { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } };
+  const startSlides = () => {
+    stopSlides();
+    if (reduceMotion.matches) { showSlide(0); return; }
+    slideTimer = setInterval(() => {
+      slideIndex = (slideIndex + 1) % heroSlides.length;
+      showSlide(slideIndex);
+    }, HOLD);
+  };
+  showSlide(0);
+  startSlides();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopSlides(); else startSlides(); });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", () => { slideIndex = 0; startSlides(); });
+}
