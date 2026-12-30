@@ -1606,5 +1606,5 @@ a.cc-value{color:var(--gold-hi)}
   .brand-mark--full{height:clamp(42px,7.4vw,56px);max-width:min(46vw,190px)}
 }
 @media(max-width:720px){
-  .brand-mark--full{height:42px;max-width:min(44vw,150px)}
+  .brand-mark--full{height:55px;max-width:min(48vw,170px)}
 }
